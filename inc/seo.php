@@ -5,7 +5,14 @@ function kbm_has_seo_plugin() {
 	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || class_exists( 'The_SEO_Framework\Load' );
 }
 
+function kbm_is_start_landing() {
+	return function_exists( 'kbms_is_landing' ) && kbms_is_landing();
+}
+
 function kbm_meta_description() {
+	if ( kbm_is_start_landing() ) { // /start campaign landing prints its own meta description.
+		return 'Sesja startowa w KB Motion: 60 minut z trenerem personalnym – rozmowa i pierwszy trening. 99 zł, ul. Nyska 61A, Wrocław Tarnogaj.';
+	}
 	if ( is_front_page() ) {
 		$d = get_post_meta( (int) get_option( 'page_on_front' ), '_kbm_desc', true );
 		return $d ?: get_bloginfo( 'description' );
@@ -39,7 +46,7 @@ add_action( 'wp_head', function () {
 	if ( ! $img ) {
 		$img = (string) get_option( 'kbm_og_image' );
 	}
-	if ( $desc ) {
+	if ( $desc && ! kbm_is_start_landing() ) {
 		echo '<meta name="description" content="' . esc_attr( mb_substr( $desc, 0, 160 ) ) . '">' . "\n";
 	}
 	echo '<meta property="og:type" content="' . ( is_singular( 'post' ) ? 'article' : 'website' ) . '">' . "\n";
