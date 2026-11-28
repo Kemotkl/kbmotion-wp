@@ -225,6 +225,22 @@ function kbm_pages_content() {
 	$c .= kbm_section( kbm_sc( '[kbm_map]' ), 'is-tight' );
 	$p['kontakt'] = array( 'Kontakt', $c, 'page-landing', 'Kontakt z KB Motion: ul. Nyska 61A, 50-505 Wrocław, kontakt@kbmotion.pl. Otwarte codziennie 6:00–23:00. Formularz kontaktowy i mapa dojazdu.', 'Kontakt i dojazd | KB Motion Wrocław, Nyska 61A' );
 
+	/* ---------------- INSTRUKCJA WEJŚCIA ---------------- */
+	$in  = kbm_section(
+		kbm_html( '<div class="kbm-entry"><p class="kbm-eyebrow">ul. Nyska 61A · codziennie 6:00–23:00</p><h1>Instrukcja wejścia</h1><p class="kbm-lead">Masz aktywny karnet? Wejdź do studia kodem QR z aplikacji KB Motion.</p>'
+			. '<h2>Drzwi są zamknięte?</h2><p>Masz dwie możliwości:</p>'
+			. '<div class="kbm-consult" role="group" aria-label="Co zrobić, gdy studio jest zamknięte">'
+			. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Sposób 1</p><h3>Zamów jednorazową wejściówkę</h3><p>Kup wejściówkę na stronie, a otrzymasz jednorazowy kod dostępu do studia.</p><a class="kbm-btn kbm-btn--gold" href="#wejsciowka">Zamów wejściówkę</a></div>'
+			. '<div class="kbm-consult__card"><p class="kbm-eyebrow">Sposób 2</p><h3>Zadzwoń do nas</h3><p>Zadzwoń pod jeden z numerów, a pomożemy Ci wejść.</p><div class="kbm-entry__phones"><a class="kbm-btn kbm-btn--ghost" href="tel:+48606398142">Piotrek: +48 606 398 142</a><a class="kbm-btn kbm-btn--ghost" href="tel:+48517322649">Tomasz: +48 517 322 649</a></div></div>'
+			. '</div></div>' ),
+		'is-sand'
+	);
+	$in .= kbm_section(
+		kbm_html( '<div id="wejsciowka"></div>' ) . kbm_head( 'Jednorazowa wejściówka', 'Zamów wejściówkę', 'Po opłaceniu zamówienia otrzymasz jednorazowy kod dostępu.', true )
+		. kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:wejscie-jednorazowe}}"]' )
+	);
+	$p['instrukcja'] = array( 'Instrukcja wejścia', $in, 'page-landing', 'Jak wejść do studia KB Motion przy ul. Nyskiej 61A we Wrocławiu. Studio zamknięte? Zamów jednorazową wejściówkę z kodem dostępu albo zadzwoń.', 'Instrukcja wejścia | KB Motion Wrocław, Nyska 61A' );
+
 	/* ---------------- TRENING PRÓBNY ---------------- */
 	$tp  = kbm_section(
 		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Bez zobowiązań</p><h1>Bezpłatna konsultacja online</h1><p class="kbm-lead">Porozmawiaj z trenerem online o swoim celu. Konsultacja online jest <strong>bezpłatna</strong>. Konsultacja w studiu razem z pierwszym treningiem kosztuje <strong>99 zł</strong>.</p><ul class="kbm-checklist"><li>Rozmowa o celu, zdrowiu i dotychczasowych treningach</li><li>Wskazówki, od czego zacząć</li><li>Rekomendacja karnetu lub pakietu treningów</li><li>Zero presji i zobowiązań</li></ul><p>Chcesz od razu potrenować w studiu? Wybierz <a href="/treningi-personalne/#pakiety">konsultację z treningiem wdrożeniowym za 99 zł</a>.</p></div><div id="zapis"><h2 style="font-size:1.6rem">Zapisz się na konsultację online</h2>' ) . kbm_sc( '[kbm_form type="trial"]' ) . kbm_html( '</div></div>' ) . kbm_html( '<h2 style="margin-top:56px">Online czy w studiu?</h2>' ) . kbm_consult_compare_html()

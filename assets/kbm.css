@@ -187,3 +187,10 @@
 .kbm-consult__card .kbm-btn{margin-top:auto;align-self:flex-start}
 .kbm-consult__card.is-gold{border:2px solid var(--kbm-gold)}
 .kbm-consult__price{font-family:var(--wp--preset--font-family--display,inherit);font-size:2.6rem;line-height:1;margin:6px 0 8px;font-weight:600}
+
+/* Instrukcja wejścia */
+.kbm-entry{max-width:880px;margin-inline:auto}
+.kbm-entry h2{margin-top:1.6em}
+.kbm-entry__phones{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.kbm-entry__phones .kbm-btn{justify-content:center;width:100%}
+.kbm-entry__phones .kbm-btn{margin-top:0;align-self:stretch}
