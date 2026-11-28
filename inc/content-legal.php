@@ -18,7 +18,7 @@ function kbm_legal_pages() {
 	$r  = '<p><strong>Regulamin studia treningowego KB MOTION</strong><br>KB MOTION – Studio Treningowe, ul. Nyska 61A, Wrocław</p>';
 	$r .= '<h2>§1. Postanowienia ogólne</h2>' . kbm_ol( array(
 		'Niniejszy regulamin określa zasady korzystania ze studia treningowego KB MOTION, zwanego dalej „Studiem”.',
-		'Właścicielem i podmiotem prowadzącym Studio jest ' . $org . ', zwany dalej „Organizatorem”.',
+		'Właścicielem i podmiotem prowadzącym Studio jest ' . $org . ', zwana dalej „Organizatorem”.',
 		'Regulamin obowiązuje wszystkie osoby przebywające na terenie Studia, w szczególności klientów korzystających z treningów personalnych, karnetów, zajęć grupowych oraz innych oferowanych usług.',
 		'Każda osoba korzystająca z usług Studia zobowiązana jest do zapoznania się z regulaminem i przestrzegania jego postanowień.',
 		'Korzystanie z usług Studia oznacza akceptację regulaminu.',

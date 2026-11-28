@@ -421,6 +421,18 @@ function kbm_install_trainers() {
 
 function kbm_install_pages() {
 	$log = array();
+	if ( '2' !== get_option( 'kbm_company_rev' ) ) { // legal entity changed to KB MOTION sp. z o.o. (2026-11-28).
+		$s = (array) get_option( 'kbm_settings', array() );
+		if ( $s ) {
+			$d = kbm_defaults();
+			foreach ( array( 'company', 'nip', 'company_address' ) as $k ) {
+				$s[ $k ] = $d[ $k ];
+			}
+			update_option( 'kbm_settings', $s );
+		}
+		update_option( 'kbm_company_rev', '2', false );
+		$log[] = 'Dane firmy zaktualizowane.';
+	}
 	$ids = (array) get_option( 'kbm_page_ids', array() );
 	foreach ( kbm_pages_content() as $slug => $pg ) {
 		list( $title, $content, $template, $desc, $seo ) = array_pad( $pg, 5, '' );
@@ -796,7 +808,7 @@ add_action( 'init', function () {
 	if ( version_compare( $v, KBM_VERSION, '>=' ) || ! get_option( 'kbm_installed' ) ) {
 		return;
 	}
-	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.31', '<' ) ? array( 'pages', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) );
+	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.32', '<' ) ? array( 'pages', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) );
 	$done  = array_values( array_diff( (array) get_option( 'kbm_auto_done', array() ), $rerun ) );
 	update_option( 'kbm_auto_done', $done, false );
 	update_option( 'kbm_auto_install', 1, false );

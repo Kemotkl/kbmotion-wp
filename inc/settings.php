@@ -4,9 +4,9 @@ defined( 'ABSPATH' ) || exit;
 /** Default settings – real business data of KB Motion. */
 function kbm_defaults() {
 	return array(
-		'company'          => 'Tomasz Kluzek KB Motion',
-		'nip'              => '8943242672',
-		'company_address'  => 'ul. Józefa Piłsudskiego 91 lok. 1, 50-019 Wrocław',
+		'company'          => 'KB MOTION SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ',
+		'nip'              => '8993060269',
+		'company_address'  => 'ul. Nyska 61A, 50-505 Wrocław',
 		'street'           => 'ul. Nyska 61A',
 		'postcode'         => '50-505',
 		'city'             => 'Wrocław',
