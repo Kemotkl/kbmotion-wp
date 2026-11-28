@@ -227,17 +227,23 @@ function kbm_pages_content() {
 
 	/* ---------------- INSTRUKCJA WEJŚCIA ---------------- */
 	$in  = kbm_section(
-		kbm_html( '<div class="kbm-entry"><p class="kbm-eyebrow">ul. Nyska 61A · codziennie 6:00–23:00</p><h1>Instrukcja wejścia</h1><p class="kbm-lead">Masz aktywny karnet? Wejdź do studia kodem QR z aplikacji KB Motion.</p>'
-			. '<h2>Drzwi są zamknięte?</h2><p>Masz dwie możliwości:</p>'
-			. '<div class="kbm-consult" role="group" aria-label="Co zrobić, gdy studio jest zamknięte">'
-			. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Sposób 1</p><h3>Zamów jednorazową wejściówkę</h3><p>Kup wejściówkę na stronie, a otrzymasz jednorazowy kod dostępu do studia.</p><a class="kbm-btn kbm-btn--gold" href="#wejsciowka">Zamów wejściówkę</a></div>'
-			. '<div class="kbm-consult__card"><p class="kbm-eyebrow">Sposób 2</p><h3>Zadzwoń do nas</h3><p>Zadzwoń pod jeden z numerów, a pomożemy Ci wejść.</p><div class="kbm-entry__phones"><a class="kbm-btn kbm-btn--ghost" href="tel:+48606398142">Piotrek: +48 606 398 142</a><a class="kbm-btn kbm-btn--ghost" href="tel:+48517322649">Tomasz: +48 517 322 649</a></div></div>'
-			. '</div></div>' ),
-		'is-sand'
+		kbm_html( '<div class="kbm-entry">'
+			. '<header class="kbm-entry__head"><p class="kbm-eyebrow">ul. Nyska 61A · 6:00–23:00</p><h1>Instrukcja wejścia</h1></header>'
+			. '<div class="kbm-entry__pass"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm2 2h2v2h-2zm-6 2h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/></svg><div><h2>Masz aktywny karnet?</h2><p>Wejdź do studia kodem QR z aplikacji KB Motion.</p></div></div>'
+			. '<h2 class="kbm-entry__title">Drzwi są zamknięte?</h2><p class="kbm-entry__sub">Masz dwie możliwości:</p>'
+			. '<ol class="kbm-entry__opts">'
+			. '<li class="kbm-entry__opt is-gold"><span class="kbm-entry__num" aria-hidden="true">1</span><h3>Zamów jednorazową wejściówkę</h3><p>Kup wejściówkę na stronie, a otrzymasz jednorazowy kod dostępu do studia.</p><a class="kbm-btn kbm-btn--gold kbm-entry__cta" href="#wejsciowka"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5zm6 0v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2z"/></svg>Zamów wejściówkę</a></li>'
+			. '<li class="kbm-entry__opt"><span class="kbm-entry__num" aria-hidden="true">2</span><h3>Zadzwoń do nas</h3><p>Zadzwoń pod jeden z numerów, a pomożemy Ci wejść.</p><div class="kbm-entry__phones">'
+			. '<a class="kbm-entry__tel" href="tel:+48606398142"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><b>Piotrek</b><span>+48 606 398 142</span></span></a>'
+			. '<a class="kbm-entry__tel" href="tel:+48517322649"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><b>Tomasz</b><span>+48 517 322 649</span></span></a>'
+			. '</div></li>'
+			. '</ol></div>' ),
+		'is-sand kbm-entry-sec'
 	);
 	$in .= kbm_section(
-		kbm_html( '<div id="wejsciowka"></div>' ) . kbm_head( 'Jednorazowa wejściówka', 'Zamów wejściówkę', 'Po opłaceniu zamówienia otrzymasz jednorazowy kod dostępu.', true )
-		. kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:wejscie-jednorazowe}}"]' )
+		kbm_html( '<div id="wejsciowka" class="kbm-entry-anchor"></div>' ) . kbm_head( 'Jednorazowa wejściówka', 'Zamów wejściówkę', 'Po opłaceniu zamówienia otrzymasz jednorazowy kod dostępu.', true )
+		. kbm_html( '<div class="kbm-entry-buy">' ) . kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:wejscie-jednorazowe}}"]' ) . kbm_html( '</div>' ),
+		'kbm-entry-sec'
 	);
 	$p['instrukcja'] = array( 'Instrukcja wejścia', $in, 'page-landing', 'Jak wejść do studia KB Motion przy ul. Nyskiej 61A we Wrocławiu. Studio zamknięte? Zamów jednorazową wejściówkę z kodem dostępu albo zadzwoń.', 'Instrukcja wejścia | KB Motion Wrocław, Nyska 61A' );
 
