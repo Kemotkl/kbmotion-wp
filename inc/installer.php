@@ -775,7 +775,7 @@ function kbm_stripe_state() {
 function kbm_stripe_public_settings( $o ) {
 	$out = array();
 	foreach ( $o as $k => $v ) {
-		if ( ! preg_match( '/^(express_checkout|payment_request|apple_pay|google_pay|upe_|is_|capture|enabled|testmode|title)/', $k ) || preg_match( '/key|secret|token/i', $k ) ) {
+		if ( ! preg_match( '/^(express_checkout|payment_request|apple_pay|google_pay|upe_|is_|capture|enabled|testmode|title|short_statement|statement_descriptor)/', $k ) || preg_match( '/key|secret|token/i', $k ) ) {
 			continue;
 		}
 		$out[ $k ] = is_scalar( $v ) ? substr( (string) $v, 0, 60 ) : ( is_array( $v ) ? implode( ',', array_filter( array_map( function ( $x ) { return is_scalar( $x ) ? substr( (string) $x, 0, 30 ) : ''; }, $v ) ) ) : '' );
@@ -946,6 +946,17 @@ add_action( 'init', function () {
 	}
 	$o['title_upe'] = $want;
 	$o['title']     = $want;
+	update_option( 'woocommerce_stripe_settings', $o );
+}, 21 );
+
+/* Card statements: the Stripe account is shared with kemotkl.com (account prefix KEMOTKL), so add a per-order suffix that names KB Motion: "KEMOTKL* KB MOTION". Site-only setting, no keys touched. */
+add_action( 'init', function () {
+	$o = get_option( 'woocommerce_stripe_settings', array() );
+	if ( ! is_array( $o ) || ! $o || ( ( $o['is_short_statement_descriptor_enabled'] ?? '' ) === 'yes' && ( $o['short_statement_descriptor'] ?? '' ) === 'KB MOTION' ) ) {
+		return;
+	}
+	$o['is_short_statement_descriptor_enabled'] = 'yes';
+	$o['short_statement_descriptor']            = 'KB MOTION';
 	update_option( 'woocommerce_stripe_settings', $o );
 }, 21 );
 
