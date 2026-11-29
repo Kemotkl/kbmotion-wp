@@ -5,7 +5,7 @@ defined( 'ABSPATH' ) || exit;
  * FAQ data (also used by the AI assistant and FAQPage schema)
  * ======================================================= */
 function kbm_faq_data() {
-	return array(
+	return ( function_exists( 'kbm_service_faq' ) ? kbm_service_faq() : array() ) + array(
 		'karnety'  => array(
 			array( 'Jaki karnet wybrać na start?', 'Jeśli chcesz trenować samodzielnie, wybierz karnet Siłownia: 399 zł miesięcznie bez zobowiązań albo taniej w umowie na 6 miesięcy (379 zł/mies.) lub 12 miesięcy (369 zł/mies.). Jeśli trenujesz z trenerem personalnym, wystarczy karnet Siłownia z trenerem za 219 zł miesięcznie, na czas nieokreślony i bez okresu wypowiedzenia.' ),
 			array( 'Jak wygląda wejście do studia po zakupie?', 'Po opłaceniu zamówienia aktywujemy Twój karnet w systemie klubowym (zwykle tego samego dnia) i wysyłamy zaproszenie do aplikacji KB Motion. Do studia wchodzisz na kod QR z aplikacji, w godzinach 06:00–23:00.' ),
@@ -130,9 +130,11 @@ add_shortcode( 'kbm_pricing', function ( $atts ) {
  * Trainers grid
  * ======================================================= */
 add_shortcode( 'kbm_trainers', function ( $atts ) {
-	$atts = shortcode_atts( array( 'owners' => '', 'limit' => -1 ), $atts );
+	$atts = shortcode_atts( array( 'owners' => '', 'limit' => -1, 'names' => '' ), $atts );
 	$args = array( 'post_type' => 'kbm_trainer', 'posts_per_page' => (int) $atts['limit'], 'orderby' => 'menu_order', 'order' => 'ASC' );
-	if ( '1' === $atts['owners'] ) {
+	if ( $atts['names'] ) {
+		$args['post_name__in'] = array_map( 'sanitize_title', array_map( 'trim', explode( ',', $atts['names'] ) ) );
+	} elseif ( '1' === $atts['owners'] ) {
 		$args['meta_query'] = array( array( 'key' => '_kbm_is_owner', 'value' => '1' ) );
 	} elseif ( '0' === $atts['owners'] ) {
 		$args['meta_query'] = array( 'relation' => 'OR', array( 'key' => '_kbm_is_owner', 'compare' => 'NOT EXISTS' ), array( 'key' => '_kbm_is_owner', 'value' => '1', 'compare' => '!=' ) );
@@ -331,10 +333,26 @@ add_filter( 'render_block_core/shortcode', function ( $content ) {
 	return do_shortcode( $content );
 } );
 
+/* Audit T6: header menu gets "Siłownia" and "Grafik" becomes "Zajęcia" (theme files are not redeployed). */
+add_filter( 'render_block_core/navigation-link', function ( $html, $block ) {
+	$url = $block['attrs']['url'] ?? '';
+	if ( '/karnety/' === $url ) {
+		$gym  = str_replace( array( 'href="/karnety/"', '>Karnety<' ), array( 'href="/silownia-wroclaw/"', '>Siłownia<' ), $html );
+		$html = $gym . $html;
+	} elseif ( '/grafik-zajec/' === $url ) {
+		$html = str_replace( array( 'href="/grafik-zajec/"', '>Grafik<' ), array( 'href="/zajecia-grupowe/"', '>Zajęcia<' ), $html );
+	}
+	return $html;
+}, 10, 2 );
+
 /* Theme footer label: make clear the free consultation is online (theme files are not redeployed separately). */
 add_filter( 'render_block', function ( $html, $block ) {
 	if ( 'core/template-part' === ( $block['blockName'] ?? '' ) && 'footer' === ( $block['attrs']['slug'] ?? '' ) ) {
 		$html = str_replace( '>Bezpłatna konsultacja<', '>Bezpłatna konsultacja online<', $html );
+		// Audit T6: service pages in the footer offer list.
+		if ( false === strpos( $html, 'href="/silownia-wroclaw/"' ) ) {
+			$html = str_replace( '<li><a href="/treningi-personalne/">Treningi personalne</a></li>', '<li><a href="/silownia-wroclaw/">Siłownia 6–23</a></li><li><a href="/treningi-personalne/">Treningi personalne</a></li><li><a href="/zajecia-grupowe/">Zajęcia grupowe</a></li><li><a href="/trening-biegowy-wroclaw/">Trening dla biegaczy</a></li><li><a href="/trening-dla-kobiet/">Trening dla kobiet</a></li>', $html );
+		}
 	}
 	return $html;
 }, 10, 2 );

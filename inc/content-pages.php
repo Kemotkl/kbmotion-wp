@@ -62,6 +62,10 @@ function kbm_pages_content() {
 		'is-sand'
 	);
 	$home .= kbm_section(
+		kbm_head( 'Oferta', 'Co u nas znajdziesz', 'Siłownia czynna codziennie od 6:00 do 23:00, trening personalny, zajęcia w małych grupach i trening dla biegaczy. Wszystko w jednym kameralnym studiu przy Nyskiej 61A.' )
+		. kbm_html( function_exists( 'kbm_service_links' ) ? kbm_service_links() : '' )
+	);
+	$home .= kbm_section(
 		kbm_head( 'Dlaczego KB Motion', 'Przestrzeń zaprojektowana<br>dla Twojego komfortu', 'Powstaliśmy z potrzeby stworzenia dyskretnego miejsca dla wymagających mieszkańców Wrocławia. Zamiast przepełnionych sal: spokój, porządek i trener, który zna Twoje cele.' )
 		. kbm_html( '<div class="kbm-features">'
 			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">01</span><h3>Profesjonalna kadra</h3><p>Trenerzy personalni, którzy uczą świadomego ruchu, pilnują techniki i układają plan pod Ciebie.</p></div>'
@@ -176,7 +180,8 @@ function kbm_pages_content() {
 	/* ---------------- GRAFIK ---------------- */
 	$g  = kbm_section(
 		kbm_head( 'Zajęcia grupowe · ul. Nyska 61A', 'Grafik zajęć grupowych', 'Małe grupy, uważny instruktor i miejsce, które rezerwujesz w aplikacji. Na zajęcia wchodzisz z karnetem na 4 lub 8 wejść albo z wejściem jednorazowym.', false, 'h1' )
-		. kbm_sc( '[kbm_schedule]' ),
+		. kbm_sc( '[kbm_schedule]' )
+		. kbm_html( '<p style="margin-top:24px">Grafik pokazuje stały plan tygodnia. Wolne miejsca i ewentualne zmiany sprawdzisz w aplikacji KB Motion. Opisy zajęć, ceny i zasady zapisów znajdziesz na stronie <a href="/zajecia-grupowe/">zajęcia grupowe</a>.</p>' ),
 		'is-sand'
 	);
 	$g .= kbm_section( kbm_head( 'Karnety na zajęcia', 'Wybierz pakiet wejść' ) . kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:zajecia-grupowe}},{{prod:wejscie-jednorazowe}}"]' ) );
@@ -270,5 +275,5 @@ function kbm_pages_content() {
 	foreach ( kbm_legal_pages() as $slug => $legal ) {
 		$p[ $slug ] = $legal;
 	}
-	return $p;
+	return array_merge( $p, function_exists( 'kbm_service_pages' ) ? kbm_service_pages() : array() );
 }

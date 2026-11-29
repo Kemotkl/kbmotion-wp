@@ -222,3 +222,10 @@
 @media (max-width:760px){.kbms-body .kbm-consent{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 /* SEO H1s are longer than the old slogans: keep them on screen at 320 px and less towering on desktop. */
 body .kbm-hero h1{max-width:18ch;font-size:clamp(2rem,9vw,5.4rem);overflow-wrap:break-word;hyphens:manual}
+/* Service page links (audit T6). */
+a.kbm-service-link{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none}
+a.kbm-service-link h3{margin:0}
+a.kbm-service-link p{margin:0 0 6px;flex:1}
+a.kbm-service-link .kbm-link-arrow{color:var(--kbm-gold-dark,#9a7a3a);font-weight:600}
+.is-dark a.kbm-service-link .kbm-link-arrow{color:var(--kbm-gold,#c8a25a)}
+a.kbm-service-link:focus-visible{outline:2px solid var(--kbm-gold,#c8a25a);outline-offset:3px}

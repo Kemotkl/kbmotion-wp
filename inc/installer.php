@@ -543,6 +543,20 @@ function kbm_install_finalize() {
 		update_option( 'kbm_seo_rev', '1', false );
 		$log[] = 'Schema: współrzędne i Instagram uzupełnione.';
 	}
+	if ( '1' !== get_option( 'kbm_classes_seed' ) && post_type_exists( 'kbm_class' ) ) { // audit T8: schedule as text (state from eFitness, 29.11.2026).
+		$any = get_posts( array( 'post_type' => 'kbm_class', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( ! $any ) {
+			$cid = wp_insert_post( array( 'post_type' => 'kbm_class', 'post_status' => 'publish', 'post_title' => 'HYROX' ) );
+			if ( $cid && ! is_wp_error( $cid ) ) {
+				update_post_meta( $cid, '_kbm_day', 4 );
+				update_post_meta( $cid, '_kbm_start', '18:00' );
+				update_post_meta( $cid, '_kbm_end', '18:55' );
+				update_post_meta( $cid, '_kbm_trainer', 'Agata Kublicka' );
+				$log[] = 'Grafik: dodano HYROX (czwartek 18:00).';
+			}
+		}
+		update_option( 'kbm_classes_seed', '1', false );
+	}
 	if ( function_exists( 'kbm_write_www_htaccess' ) && kbm_write_www_htaccess() ) {
 		$log[] = 'Przekierowanie www → domena główna zapisane w .htaccess.';
 	}
@@ -829,7 +843,7 @@ add_action( 'init', function () {
 	if ( version_compare( $v, KBM_VERSION, '>=' ) || ! get_option( 'kbm_installed' ) ) {
 		return;
 	}
-	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.33', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.35', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.38', '<' ) ? array( 'pages', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) ) ) );
+	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.33', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.35', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.39', '<' ) ? array( 'pages', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) ) ) );
 	$done  = array_values( array_diff( (array) get_option( 'kbm_auto_done', array() ), $rerun ) );
 	update_option( 'kbm_auto_done', $done, false );
 	update_option( 'kbm_auto_install', 1, false );
