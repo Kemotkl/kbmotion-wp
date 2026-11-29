@@ -74,3 +74,22 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 }, 1 ); // before WordPress's own 404 slug guessing (redirect_canonical, priority 10).
+
+/* Temporary diagnostic for the www redirect behind the Hostinger CDN: which host headers reach PHP. */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'kbm/v1', '/hostdiag', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function () {
+			$out = array();
+			foreach ( $_SERVER as $k => $v ) {
+				if ( is_string( $v ) && ( false !== stripos( $k, 'HOST' ) || false !== stripos( $k, 'FORWARD' ) || false !== stripos( $k, 'ORIGIN' ) ) && false === stripos( $k, 'ADDR' ) && ! preg_match( '/(_FOR|_IP)$/i', $k ) ) {
+					$out[ $k ] = sanitize_text_field( $v );
+				}
+			}
+			$res = new WP_REST_Response( $out, 200 );
+			$res->header( 'Cache-Control', 'no-store' );
+			return $res;
+		},
+	) );
+} );

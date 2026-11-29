@@ -85,6 +85,53 @@ add_filter( 'document_title_separator', function () {
 	return '|';
 } );
 
+/* Pages that carry the full ExerciseGym schema (audit T17: also the service landing pages). */
+function kbm_gym_schema_pages() {
+	return array( 'kontakt', 'o-nas', 'karnety', 'treningi-personalne', 'trenerzy', 'grafik-zajec', 'silownia-wroclaw', 'zajecia-grupowe', 'trening-biegowy-wroclaw', 'trening-dla-kobiet' );
+}
+
+/* Breadcrumb trail as [ name, url ] pairs (audit T17). */
+function kbm_breadcrumbs() {
+	if ( is_front_page() || is_404() || kbm_is_noindex_page() ) {
+		return array();
+	}
+	$trail = array( array( 'KB Motion', home_url( '/' ) ) );
+	$label = function ( $id ) {
+		$t = (string) get_post_meta( $id, '_kbm_crumb', true );
+		return $t ? $t : wp_strip_all_tags( get_the_title( $id ) );
+	};
+	if ( is_singular( 'post' ) ) {
+		$blog = (int) get_option( 'page_for_posts' );
+		if ( $blog ) {
+			$trail[] = array( $label( $blog ), get_permalink( $blog ) );
+		}
+	} elseif ( is_singular( 'kbm_trainer' ) ) {
+		$tr = function_exists( 'kbm_find_post' ) ? kbm_find_post( 'trenerzy', 'page' ) : 0;
+		if ( $tr ) {
+			$trail[] = array( $label( $tr ), get_permalink( $tr ) );
+		}
+	} elseif ( is_singular( 'product' ) ) {
+		$k = function_exists( 'kbm_find_post' ) ? kbm_find_post( 'karnety', 'page' ) : 0;
+		if ( $k ) {
+			$trail[] = array( $label( $k ), get_permalink( $k ) );
+		}
+	} elseif ( is_home() && get_option( 'page_for_posts' ) ) {
+		$trail[] = array( $label( (int) get_option( 'page_for_posts' ) ), get_permalink( (int) get_option( 'page_for_posts' ) ) );
+		return $trail;
+	} elseif ( is_category() || is_tag() ) {
+		$trail[] = array( single_term_title( '', false ), get_term_link( get_queried_object() ) );
+		return $trail;
+	}
+	if ( is_singular() ) {
+		$id = get_queried_object_id();
+		foreach ( array_reverse( get_post_ancestors( $id ) ) as $anc ) {
+			$trail[] = array( $label( $anc ), get_permalink( $anc ) );
+		}
+		$trail[] = array( $label( $id ), get_permalink( $id ) );
+	}
+	return $trail;
+}
+
 /* LocalBusiness / ExerciseGym schema. */
 function kbm_gym_schema() {
 	$s = array(
@@ -129,7 +176,7 @@ function kbm_gym_schema() {
 	if ( get_option( 'kbm_og_image' ) ) {
 		$s['image'] = get_option( 'kbm_og_image' );
 	}
-	$same = array_values( array_filter( array( kbm_opt( 'instagram' ), kbm_opt( 'facebook' ) ) ) );
+	$same = array_values( array_filter( array( kbm_opt( 'instagram' ), kbm_opt( 'facebook' ), kbm_opt( 'gbp_url' ) ) ) );
 	if ( $same ) {
 		$s['sameAs'] = $same;
 	}
@@ -147,8 +194,16 @@ function kbm_gym_schema() {
 
 add_action( 'wp_footer', function () {
 	$graph = array();
-	if ( is_front_page() || is_page( array( 'kontakt', 'o-nas', 'karnety', 'treningi-personalne' ) ) ) {
+	if ( is_front_page() || is_page( kbm_gym_schema_pages() ) ) {
 		$graph[] = kbm_gym_schema();
+	}
+	$crumbs = kbm_breadcrumbs();
+	if ( count( $crumbs ) > 1 ) {
+		$items = array();
+		foreach ( $crumbs as $i => $c ) {
+			$items[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => $c[1] );
+		}
+		$graph[] = array( '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $items );
 	}
 	if ( ! empty( $GLOBALS['kbm_faq_used'] ) ) {
 		$data  = kbm_faq_data();

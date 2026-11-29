@@ -454,8 +454,10 @@ function kbm_install_pages() {
 			continue;
 		}
 		update_post_meta( $id, '_wp_page_template', $template ?: 'default' );
-		update_post_meta( $id, '_kbm_desc', $desc );
-		update_post_meta( $id, '_kbm_title', $seo );
+		if ( ! get_post_meta( $id, '_kbm_seo_locked', true ) ) { // values edited in the SEO box win over code defaults.
+			update_post_meta( $id, '_kbm_desc', $desc );
+			update_post_meta( $id, '_kbm_title', $seo );
+		}
 		$ids[ $slug ] = $id;
 	}
 	update_option( 'kbm_page_ids', $ids, false );
@@ -500,7 +502,9 @@ function kbm_install_posts() {
 		if ( ! empty( $map[ $d['img'] ] ) ) {
 			set_post_thumbnail( $id, (int) $map[ $d['img'] ] );
 		}
-		update_post_meta( $id, '_kbm_desc', $d['desc'] );
+		if ( ! get_post_meta( $id, '_kbm_seo_locked', true ) ) {
+			update_post_meta( $id, '_kbm_desc', $d['desc'] );
+		}
 		$log[] = $d['title'];
 		$day++;
 	}
@@ -527,6 +531,18 @@ function kbm_install_finalize() {
 		update_option( 'wp_page_for_privacy_policy', $priv );
 	}
 	$log[] = 'Strona główna ustawiona, blog wyłączony.';
+	if ( '1' !== get_option( 'kbm_seo_rev' ) ) { // audit T4: fill geo + Instagram where still empty.
+		$s = (array) get_option( 'kbm_settings', array() );
+		$d = kbm_defaults();
+		foreach ( array( 'lat', 'lng', 'instagram' ) as $k ) {
+			if ( empty( $s[ $k ] ) ) {
+				$s[ $k ] = $d[ $k ];
+			}
+		}
+		update_option( 'kbm_settings', $s );
+		update_option( 'kbm_seo_rev', '1', false );
+		$log[] = 'Schema: współrzędne i Instagram uzupełnione.';
+	}
 	if ( function_exists( 'kbm_write_www_htaccess' ) && kbm_write_www_htaccess() ) {
 		$log[] = 'Przekierowanie www → domena główna zapisane w .htaccess.';
 	}
@@ -553,7 +569,9 @@ function kbm_install_finalize() {
 				$args['post_content'] = $pg[2];
 			}
 			wp_update_post( wp_slash( $args ) );
-			update_post_meta( $pid, '_kbm_title', $pg[0] . ' | KB Motion' );
+			if ( ! get_post_meta( $pid, '_kbm_seo_locked', true ) ) {
+				update_post_meta( $pid, '_kbm_title', $pg[0] . ' | KB Motion' );
+			}
 		}
 		$terms = kbm_find_post( 'regulamin-sklepu', 'page' );
 		if ( $terms ) {
@@ -811,7 +829,7 @@ add_action( 'init', function () {
 	if ( version_compare( $v, KBM_VERSION, '>=' ) || ! get_option( 'kbm_installed' ) ) {
 		return;
 	}
-	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.33', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.35', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.36', '<' ) ? array( 'pages', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) ) ) );
+	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.33', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.35', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.38', '<' ) ? array( 'pages', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) ) ) );
 	$done  = array_values( array_diff( (array) get_option( 'kbm_auto_done', array() ), $rerun ) );
 	update_option( 'kbm_auto_done', $done, false );
 	update_option( 'kbm_auto_install', 1, false );

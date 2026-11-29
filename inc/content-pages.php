@@ -51,7 +51,7 @@ function kbm_pages_content() {
 	$home  = kbm_hero(
 		'{{img:hero}}',
 		'Wrocław · ul. Nyska 61A',
-		'Twoje <em>kameralne</em> studio treningu personalnego',
+		'<em>Kameralna</em> siłownia i studio treningu personalnego we Wrocławiu',
 		'250 m² bez tłumów, profesjonalni trenerzy i wejście przez aplikację codziennie od 6:00 do 23:00.',
 		kbm_cta_html( 'Kup karnet', 'Umów trening' ),
 		'<span>Pierwsze wejście gratis</span><span>Treningi personalne od 150 zł</span><span>Otwarte codziennie 6–23</span>'
@@ -109,11 +109,11 @@ function kbm_pages_content() {
 		kbm_html( '<div class="kbm-split"><div><p class="kbm-eyebrow">Kontakt i dojazd</p><h2>Wpadnij na Nyską 61A</h2>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<div class="kbm-btn-row" style="margin-top:24px"><a class="kbm-btn kbm-btn--gold" href="/kontakt/">Napisz do nas</a><a class="kbm-btn kbm-btn--ghost" href="#czat">Zapytaj asystenta</a></div></div><div>' ) . kbm_sc( '[kbm_map]' ) . kbm_html( '</div></div>' ),
 		'is-dark'
 	);
-	$p['strona-glowna'] = array( 'Strona główna', $home, 'page-landing', 'KB Motion – kameralne studio treningu personalnego we Wrocławiu (ul. Nyska 61A). Treningi personalne, redukcja, siłownia i zajęcia grupowe. Kup karnet online.', 'Trening personalny Wrocław | Studio KB Motion – Nyska 61A' );
+	$p['strona-glowna'] = array( 'Strona główna', $home, 'page-landing', 'Kameralne studio na Nyskiej 61A: siłownia 6–23 bez recepcji, trening personalny i zajęcia w małych grupach. Pierwsze wejście za darmo.', 'Siłownia i trener personalny Wrocław Krzyki | KB Motion' );
 
 	/* ---------------- KARNETY ---------------- */
 	$k  = kbm_section(
-		kbm_head( 'Karnety i cennik', 'Wybierz karnet<br>i zacznij jeszcze dziś', 'Kupujesz online w trzech krokach. Po płatności aktywujemy karnet w aplikacji, a do studia wchodzisz na kod QR, codziennie od 6:00 do 23:00.', false, 'h1' )
+		kbm_head( 'Wybierz karnet i zacznij jeszcze dziś', 'Cennik i karnety KB Motion', 'Kupujesz online w trzech krokach. Po płatności aktywujemy karnet w aplikacji, a do studia wchodzisz na kod QR, codziennie od 6:00 do 23:00.', false, 'h1' )
 		. kbm_sc( '[kbm_pricing cat="karnety"]' ),
 		'is-sand'
 	);
@@ -128,13 +128,13 @@ function kbm_pages_content() {
 		kbm_html( '<div id="dla-trenerow"></div>' ) . kbm_head( 'Dla trenerów', 'Prowadź treningi w KB Motion', 'Karnet trenerski pozwala prowadzić treningi personalne z własnymi podopiecznymi na terenie studia.' ) . kbm_sc( '[kbm_pricing cat="dla-trenerow"]' ),
 		'is-dark'
 	);
-	$p['karnety'] = array( 'Karnety i cennik', $k, 'page-landing', 'Cennik karnetów KB Motion Wrocław: siłownia od 369 zł/mies., zajęcia grupowe, wejścia jednorazowe od 45 zł. Kup karnet online i płać BLIK-iem.', 'Karnety i cennik siłowni | KB Motion Wrocław' );
+	$p['karnety'] = array( 'Karnety i cennik', $k, 'page-landing', 'Cennik KB Motion: siłownia od 369 zł/mies., z trenerem 219 zł, zajęcia od 149 zł, wejście 45–49 zł, trening personalny od 150 zł.', 'Cennik i karnety – siłownia i treningi Wrocław | KB Motion' );
 
 	/* ---------------- TRENINGI PERSONALNE ---------------- */
 	$t  = kbm_hero(
 		'{{img:studio3}}',
 		'Treningi personalne Wrocław',
-		'Trener, który<br><em>prowadzi Cię do celu</em>',
+		'Trener personalny we Wrocławiu, <em>który zna Cię z imienia</em>',
 		'Redukcja tkanki tłuszczowej, budowa siły, przygotowanie motoryczne i zdrowy kręgosłup. Indywidualny plan, pełna uwaga trenera i kameralne warunki.',
 		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="#pakiety">Zobacz ceny</a><a class="kbm-btn kbm-btn--ghost" href="#rezerwacja">Zarezerwuj trenera</a></div>',
 		'<span>Pierwszy trening + konsultacja 99 zł</span><span>Treningi od 150 zł</span><span>Pakiet 10 treningów 1500 zł</span><span>Trening dla dwóch osób 250 zł</span>'
@@ -161,41 +161,41 @@ function kbm_pages_content() {
 		'is-sand'
 	);
 	$t .= kbm_section( kbm_head( 'FAQ', 'Pytania o treningi personalne' ) . kbm_sc( '[kbm_faq set="treningi"]' ) );
-	$p['treningi-personalne'] = array( 'Treningi personalne', $t, 'page-landing', 'Trening personalny we Wrocławiu od 150 zł, pierwszy trening wdrożeniowy z konsultacją 99 zł. Redukcja, siła, przygotowanie motoryczne, zdrowy kręgosłup. Pakiet 10 treningów 1500 zł. Wybierz trenera online.', 'Trener personalny Wrocław – treningi od 150 zł | KB Motion' );
+	$p['treningi-personalne'] = array( 'Treningi personalne', $t, 'page-landing', 'Trening personalny przy Nyskiej 61A: wybierasz trenera, cena 150 lub 200 zł. Start: konsultacja z treningiem 99 zł, online 0 zł. Pakiety.', 'Trener personalny Wrocław Krzyki – od 150 zł | KB Motion' );
 
 	/* ---------------- TRENERZY ---------------- */
 	$tr  = kbm_section(
-		kbm_head( 'Zespół KB Motion', 'Profesjonalna kadra.<br>Świadomy ruch.', 'Wierzymy, że świadomy ruch to klucz do trwałego zdrowia, komfortu i pełnej swobody w każdym aspekcie życia.', false, 'h1' )
+		kbm_head( 'Profesjonalna kadra. Świadomy ruch.', 'Trenerzy KB Motion', 'Wierzymy, że świadomy ruch to klucz do trwałego zdrowia, komfortu i pełnej swobody w każdym aspekcie życia.', false, 'h1' )
 		. kbm_html( '<h2 class="kbm-eyebrow" style="margin-top:12px">Właściciele</h2>' ) . kbm_sc( '[kbm_trainers owners="1"]' ),
 		'is-dark'
 	);
 	$tr .= kbm_section( kbm_head( 'Trenerzy', 'Nasi trenerzy', 'Każdy z naszych trenerów to ekspert w swojej dziedzinie, z pasją do świadomego ruchu i indywidualnego podejścia do podopiecznych.' ) . kbm_sc( '[kbm_trainers owners="0"]' ) );
 	$tr .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Gotów na zmianę?</p><h2>Umów pierwszą konsultację</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Wspólnie z trenerem stworzysz plan dopasowany do Twojego celu i kalendarza.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/trening-probny/">Konsultacja online 0 zł</a><a class="kbm-btn kbm-btn--ghost" href="/treningi-personalne/#rezerwacja">Zarezerwuj trenera</a></div></div>' ) );
-	$p['trenerzy'] = array( 'Trenerzy', $tr, 'page-landing', 'Poznaj trenerów personalnych KB Motion we Wrocławiu. Treningi personalne, zajęcia grupowe, przygotowanie motoryczne. Umów konsultację.', 'Trenerzy personalni Wrocław | KB Motion' );
+	$p['trenerzy'] = array( 'Trenerzy', $tr, 'page-landing', 'Poznaj trenerów KB Motion: doświadczenie, kwalifikacje, specjalizacje i ceny. Wybierz trenera i umów pierwszy trening na Nyskiej 61A.', 'Trenerzy personalni Wrocław – kadra KB Motion' );
 
 	/* ---------------- GRAFIK ---------------- */
 	$g  = kbm_section(
-		kbm_head( 'Zajęcia grupowe', 'Grafik zajęć', 'Małe grupy, uważny instruktor i miejsce, które rezerwujesz w aplikacji. Na zajęcia wchodzisz z karnetem na 4 lub 8 wejść albo z wejściem jednorazowym.', false, 'h1' )
+		kbm_head( 'Zajęcia grupowe · ul. Nyska 61A', 'Grafik zajęć grupowych', 'Małe grupy, uważny instruktor i miejsce, które rezerwujesz w aplikacji. Na zajęcia wchodzisz z karnetem na 4 lub 8 wejść albo z wejściem jednorazowym.', false, 'h1' )
 		. kbm_sc( '[kbm_schedule]' ),
 		'is-sand'
 	);
 	$g .= kbm_section( kbm_head( 'Karnety na zajęcia', 'Wybierz pakiet wejść' ) . kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:zajecia-grupowe}},{{prod:wejscie-jednorazowe}}"]' ) );
-	$p['grafik-zajec'] = array( 'Grafik zajęć', $g, 'page-landing', 'Grafik zajęć grupowych w KB Motion Wrocław. Małe grupy, zapisy w aplikacji, karnety na 4 lub 8 wejść i wejścia jednorazowe.', 'Grafik zajęć grupowych | KB Motion Wrocław' );
+	$p['grafik-zajec'] = array( 'Grafik zajęć', $g, 'page-landing', 'Aktualny grafik zajęć KB Motion: dni, godziny i prowadzący. Zapisy w aplikacji, małe grupy, studio przy Nyskiej 61A na Krzykach.', 'Grafik zajęć grupowych – KB Motion Wrocław, Nyska 61A' );
 
 	/* ---------------- BUFET ---------------- */
 	$b  = kbm_section(
-		kbm_head( 'Bufet KB Motion', 'Woda, kawa, odżywki', 'Zamów online i odbierz w studiu albo kup na miejscu. Odżywki i suplementy KFD, kawa, napoje i ręczniki KB Motion.', false, 'h1' )
+		kbm_head( 'Bufet KB Motion', 'Bufet: woda, kawa, odżywki', 'Zamów online i odbierz w studiu albo kup na miejscu. Odżywki i suplementy KFD, kawa, napoje i ręczniki KB Motion.', false, 'h1' )
 		. kbm_html( '<ul class="kbm-bufet-cats"><li><a href="/kategoria-produktu/bufet/napoje/">Napoje</a></li><li><a href="/kategoria-produktu/bufet/kawa/">Kawa</a></li><li><a href="/kategoria-produktu/bufet/suplementy/">Odżywki i suplementy</a></li><li><a href="/kategoria-produktu/bufet/akcesoria/">Akcesoria</a></li></ul>' )
 		. kbm_sc( '[products category="bufet" columns="4" limit="40" orderby="menu_order" order="ASC"]' ),
 		'is-sand'
 	);
-	$p['bufet'] = array( 'Bufet', $b, 'page-landing', 'Bufet KB Motion: woda, kawa, odżywki KFD (białko, kreatyna, EAA, witaminy) i ręczniki. Zamów online, odbierz w studiu przy Nyskiej 61A.', 'Bufet i odżywki KFD | KB Motion Wrocław' );
+	$p['bufet'] = array( 'Bufet', $b, 'page-landing', 'Woda, kawa, odżywki KFD i ręczniki KB Motion. Zamów online i odbierz w studiu przy Nyskiej 61A.', 'Bufet i odżywki KFD – KB Motion Wrocław' );
 
 	/* ---------------- O NAS ---------------- */
 	$o  = kbm_hero(
 		'{{img:studio1}}',
-		'O nas',
-		'Elegancja i spokój<br><em>zamiast zgiełku</em>',
+		'Elegancja i spokój zamiast zgiełku',
+		'O <em>KB Motion</em>',
 		'KB Motion powstało z potrzeby stworzenia dyskretnego miejsca dla wymagających mieszkańców Wrocławia. Zamiast przepełnionych sal proponujemy kameralną atmosferę, w której skupiasz się wyłącznie na swoich celach.',
 		kbm_cta_html( 'Zobacz karnety', 'Umów trening' )
 	);
@@ -207,7 +207,7 @@ function kbm_pages_content() {
 		'is-dark'
 	);
 	$o .= kbm_section( kbm_head( 'Zespół', 'Ludzie KB Motion' ) . kbm_sc( '[kbm_trainers limit="8"]' ) );
-	$p['o-nas'] = array( 'O nas', $o, 'page-landing', 'KB Motion to kameralne studio treningu personalnego we Wrocławiu: 250 m², strefa siłowa, sala fitness i wejście przez aplikację. Poznaj naszą historię.', 'O nas – studio treningu personalnego | KB Motion Wrocław' );
+	$p['o-nas'] = array( 'O nas', $o, 'page-landing', 'KB Motion założyli trenerzy Tomasz Kluzek i Piotr Brzóstowicz. 250 m² na Krzykach: siłownia, sala fitness, trening personalny.', 'O nas – kameralne studio treningowe we Wrocławiu | KB Motion' );
 
 	/* ---------------- GALERIA ---------------- */
 	$gal  = kbm_section(
@@ -215,15 +215,15 @@ function kbm_pages_content() {
 		. kbm_html( '<div class="kbm-gallery"><figure><img src="{{img:hero}}" alt="Studio KB Motion" loading="lazy"></figure><figure><img src="{{img:studio1}}" alt="Wnętrze KB Motion" loading="lazy"></figure><figure><img src="{{img:studio2}}" alt="Strefa siłowa" loading="lazy"></figure><figure><img src="{{img:studio3}}" alt="Stanowisko treningowe" loading="lazy"></figure><figure><img src="{{img:studio4}}" alt="Sprzęt KB Motion" loading="lazy"></figure><figure><img src="{{img:studio5}}" alt="Sala fitness" loading="lazy"></figure><figure><img src="{{img:studio6}}" alt="Strefa treningowa" loading="lazy"></figure><figure><img src="{{img:studio7}}" alt="Detale wnętrza" loading="lazy"></figure><figure><img src="{{img:studio8}}" alt="KB Motion Wrocław" loading="lazy"></figure></div>' )
 	);
 	$gal .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><h2>Zobacz to na żywo</h2><p>Przyjdź na konsultację z pierwszym treningiem w studiu (99 zł) albo zacznij od bezpłatnej konsultacji online.</p>' . kbm_cta_html( 'Kup karnet', 'Umów trening' ) . '</div>' ) );
-	$p['galeria'] = array( 'Galeria', $gal, 'page-landing', 'Zdjęcia studia treningu personalnego KB Motion we Wrocławiu: strefa siłowa, sala fitness, wnętrze.', 'Galeria studia | KB Motion Wrocław' );
+	$p['galeria'] = array( 'Galeria', $gal, 'page-landing', 'Zobacz wnętrze KB Motion przy Nyskiej 61A: strefa siłowa, sala fitness, sprzęt i wejście. Pierwsze wejście do studia jest darmowe.', 'Zdjęcia studia KB Motion – siłownia na Krzykach' );
 
 	/* ---------------- KONTAKT ---------------- */
 	$c  = kbm_section(
-		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Kontakt i lokalizacja</p><h1>Dyskretna przestrzeń treningowa</h1><p class="kbm-lead">Kameralne studio we Wrocławiu łączące nowoczesny wstęp przez aplikację z dedykowaną opieką trenerską.</p>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<p style="margin-top:20px">Masz szybkie pytanie? <a href="#czat">Zapytaj asystenta</a> – odpowiada od razu.</p></div><div><h2 style="font-size:1.6rem">Zadaj pytanie zespołowi</h2>' ) . kbm_sc( '[kbm_form type="contact"]' ) . kbm_html( '</div></div>' ),
+		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Dyskretna przestrzeń treningowa</p><h1>Kontakt i dojazd: ul. Nyska 61A, Wrocław</h1><p class="kbm-lead">Kameralne studio we Wrocławiu łączące nowoczesny wstęp przez aplikację z dedykowaną opieką trenerską.</p>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<p style="margin-top:20px">Masz szybkie pytanie? <a href="#czat">Zapytaj asystenta</a> – odpowiada od razu.</p></div><div><h2 style="font-size:1.6rem">Zadaj pytanie zespołowi</h2>' ) . kbm_sc( '[kbm_form type="contact"]' ) . kbm_html( '</div></div>' ),
 		'is-sand'
 	);
 	$c .= kbm_section( kbm_sc( '[kbm_map]' ), 'is-tight' );
-	$p['kontakt'] = array( 'Kontakt', $c, 'page-landing', 'Kontakt z KB Motion: ul. Nyska 61A, 50-505 Wrocław, kontakt@kbmotion.pl. Otwarte codziennie 6:00–23:00. Formularz kontaktowy i mapa dojazdu.', 'Kontakt i dojazd | KB Motion Wrocław, Nyska 61A' );
+	$p['kontakt'] = array( 'Kontakt', $c, 'page-landing', 'KB Motion, ul. Nyska 61A, 50-505 Wrocław (Krzyki, Tarnogaj). Czynne codziennie 6–23. Telefon, e-mail, mapa i wskazówki dojazdu.', 'Kontakt i dojazd – KB Motion, Nyska 61A Wrocław' );
 
 	/* ---------------- INSTRUKCJA WEJŚCIA ---------------- */
 	$in  = kbm_section(
@@ -245,17 +245,17 @@ function kbm_pages_content() {
 		. kbm_html( '<div class="kbm-entry-buy">' ) . kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:wejscie-jednorazowe}}"]' ) . kbm_html( '</div>' ),
 		'kbm-entry-sec'
 	);
-	$p['instrukcja'] = array( 'Instrukcja wejścia', $in, 'page-landing', 'Jak wejść do studia KB Motion przy ul. Nyskiej 61A we Wrocławiu. Studio zamknięte? Zamów jednorazową wejściówkę z kodem dostępu albo zadzwoń.', 'Instrukcja wejścia | KB Motion Wrocław, Nyska 61A' );
+	$p['instrukcja'] = array( 'Instrukcja wejścia', $in, 'page-landing', 'Jak wejść do studia KB Motion przy ul. Nyskiej 61A. Studio zamknięte? Zamów jednorazową wejściówkę z kodem albo zadzwoń.', 'Instrukcja wejścia – KB Motion Wrocław, Nyska 61A' );
 
 	/* ---------------- TRENING PRÓBNY ---------------- */
 	$tp  = kbm_section(
-		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Bez zobowiązań</p><h1>Bezpłatna konsultacja online</h1><p class="kbm-lead">Porozmawiaj z trenerem online o swoim celu. Konsultacja online jest <strong>bezpłatna</strong>. Konsultacja w studiu razem z pierwszym treningiem kosztuje <strong>99 zł</strong>.</p><ul class="kbm-checklist"><li>Rozmowa o celu, zdrowiu i dotychczasowych treningach</li><li>Wskazówki, od czego zacząć</li><li>Rekomendacja karnetu lub pakietu treningów</li><li>Zero presji i zobowiązań</li></ul><p>Chcesz od razu potrenować w studiu? Wybierz <a href="/treningi-personalne/#pakiety">konsultację z treningiem wdrożeniowym za 99 zł</a>.</p></div><div id="zapis"><h2 style="font-size:1.6rem">Zapisz się na konsultację online</h2>' ) . kbm_sc( '[kbm_form type="trial"]' ) . kbm_html( '</div></div>' ) . kbm_html( '<h2 style="margin-top:56px">Online czy w studiu?</h2>' ) . kbm_consult_compare_html()
+		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Bez zobowiązań</p><h1>Bezpłatna konsultacja z trenerem</h1><p class="kbm-lead">Porozmawiaj z trenerem online o swoim celu. Konsultacja online jest <strong>bezpłatna</strong>. Konsultacja w studiu razem z pierwszym treningiem kosztuje <strong>99 zł</strong>.</p><ul class="kbm-checklist"><li>Rozmowa o celu, zdrowiu i dotychczasowych treningach</li><li>Wskazówki, od czego zacząć</li><li>Rekomendacja karnetu lub pakietu treningów</li><li>Zero presji i zobowiązań</li></ul><p>Chcesz od razu potrenować w studiu? Wybierz <a href="/treningi-personalne/#pakiety">konsultację z treningiem wdrożeniowym za 99 zł</a>.</p></div><div id="zapis"><h2 style="font-size:1.6rem">Zapisz się na konsultację online</h2>' ) . kbm_sc( '[kbm_form type="trial"]' ) . kbm_html( '</div></div>' ) . kbm_html( '<h2 style="margin-top:56px">Online czy w studiu?</h2>' ) . kbm_consult_compare_html()
 	);
-	$p['trening-probny'] = array( 'Bezpłatna konsultacja online', $tp, 'page-landing', 'Bezpłatna konsultacja online z trenerem personalnym KB Motion Wrocław. Konsultacja z pierwszym treningiem w studiu: 99 zł.', 'Bezpłatna konsultacja online z trenerem | KB Motion Wrocław' );
+	$p['trening-probny'] = array( 'Bezpłatna konsultacja online', $tp, 'page-landing', 'Bezpłatna konsultacja online z trenerem KB Motion albo konsultacja z pierwszym treningiem w studiu na Krzykach za 99 zł.', 'Darmowa konsultacja z trenerem – Wrocław | KB Motion' );
 
 	/* ---------------- FAQ ---------------- */
 	$f  = kbm_section(
-		kbm_head( 'FAQ', 'Najczęstsze pytania', 'Nie znalazłeś odpowiedzi? Zapytaj asystenta w czacie albo napisz do nas.', false, 'h1' )
+		kbm_head( 'FAQ', 'Najczęstsze pytania o KB Motion', 'Nie znalazłeś odpowiedzi? Zapytaj asystenta w czacie albo napisz do nas.', false, 'h1' )
 		. kbm_html( '<h2 style="font-size:1.4rem;margin-top:32px">Studio</h2>' ) . kbm_sc( '[kbm_faq set="ogolne"]' )
 		. kbm_html( '<h2 style="font-size:1.4rem;margin-top:40px">Karnety i płatności</h2>' ) . kbm_sc( '[kbm_faq set="karnety"]' )
 		. kbm_html( '<h2 style="font-size:1.4rem;margin-top:40px">Treningi personalne</h2>' ) . kbm_sc( '[kbm_faq set="treningi"]' )
@@ -263,7 +263,7 @@ function kbm_pages_content() {
 		'',
 		'wide'
 	);
-	$p['faq'] = array( 'FAQ', $f, 'page-landing', 'Najczęstsze pytania o KB Motion Wrocław: karnety, płatności, wejście przez aplikację, treningi personalne, godziny otwarcia.', 'FAQ – pytania o karnety i treningi | KB Motion' );
+	$p['faq'] = array( 'FAQ', $f, 'page-landing', 'Odpowiedzi na pytania o KB Motion: godziny 6–23, wejście bez recepcji, ceny karnetów i treningów, płatności, pierwsza wizyta.', 'Pytania o siłownię, karnety i treningi | KB Motion Wrocław' );
 
 
 	/* ---------------- LEGAL ---------------- */

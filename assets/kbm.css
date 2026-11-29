@@ -220,3 +220,5 @@
 /* Overlays keep the site fonts on pages without theme styles (e.g. /start landing) */
 .kbm-consent,.kbm-chat,.kbm-chat-fab{font-family:var(--wp--preset--font-family--body,Manrope,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif)}
 @media (max-width:760px){.kbms-body .kbm-consent{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+/* SEO H1s are longer than the old slogans: keep them on screen at 320 px and less towering on desktop. */
+body .kbm-hero h1{max-width:18ch;font-size:clamp(2rem,9vw,5.4rem);overflow-wrap:break-word;hyphens:manual}

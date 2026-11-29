@@ -10,8 +10,8 @@ function kbm_defaults() {
 		'street'           => 'ul. Nyska 61A',
 		'postcode'         => '50-505',
 		'city'             => 'Wrocław',
-		'lat'              => '',
-		'lng'              => '',
+		'lat'              => '51.08582',
+		'lng'              => '17.0515386',
 		'email'            => 'kontakt@kbmotion.pl',
 		'phone'            => '',
 		'hours'            => 'Pon–Nd 06:00–23:00',
@@ -20,8 +20,9 @@ function kbm_defaults() {
 		'form_to'          => 'kontakt@kbmotion.pl',
 		'staff_email'      => 'kontakt@kbmotion.pl',
 		'efitness_url'     => 'https://kbmotion-wroclaw.cms.efitness.com.pl',
-		'instagram'        => '',
+		'instagram'        => 'https://www.instagram.com/kbmotionwroclaw/',
 		'facebook'         => '',
+		'gbp_url'          => '',
 		'ga4_id'           => '',
 		'pixel_id'         => '',
 		'turnstile_site'   => '',
@@ -64,7 +65,7 @@ add_action( 'admin_init', function () {
 					$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 				} elseif ( 'chat_extra' === $k ) {
 					$out[ $k ] = sanitize_textarea_field( $in[ $k ] ?? '' );
-				} elseif ( in_array( $k, array( 'efitness_url', 'instagram', 'facebook' ), true ) ) {
+				} elseif ( in_array( $k, array( 'efitness_url', 'instagram', 'facebook', 'gbp_url' ), true ) ) {
 					$out[ $k ] = esc_url_raw( $in[ $k ] ?? '' );
 				} elseif ( in_array( $k, array( 'form_to', 'staff_email', 'email' ), true ) ) {
 					$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
@@ -89,7 +90,7 @@ function kbm_settings_page() {
 			'lat' => 'Szerokość geogr.', 'lng' => 'Długość geogr.',
 			'email' => 'E-mail kontaktowy', 'phone' => 'Telefon (np. +48 500 000 000)',
 			'hours' => 'Godziny otwarcia (tekst)', 'opens' => 'Otwarcie (HH:MM)', 'closes' => 'Zamknięcie (HH:MM)',
-			'instagram' => 'Instagram URL', 'facebook' => 'Facebook URL',
+			'instagram' => 'Instagram URL', 'facebook' => 'Facebook URL', 'gbp_url' => 'Wizytówka Google (link do profilu)',
 		),
 		'Formularze i sklep' => array(
 			'form_to' => 'Formularze wysyłane na', 'staff_email' => 'Aktywacja karnetów (e-mail obsługi)',
