@@ -16,6 +16,7 @@ function kbm_start_landing_filter( $html ) {
 	$pid = function_exists( 'kbm_find_post' ) ? kbm_find_post( 'start-30-dni', 'product' ) : 0;
 	$buy = $pid ? get_permalink( $pid ) : home_url( '/treningi-personalne/#pakiety' );
 	$html = kbm_start_reel_inject( $html );
+	$html = kbm_start_photos( $html );
 	return strtr( $html, array(
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
@@ -123,4 +124,33 @@ function kbm_start_reel_inject( $html ) {
 		$css_at => $css_at . $css,
 		$anchor => $section . $anchor,
 	) );
+}
+
+
+/* "Dlaczego KB Motion" photos on /start: portrait studio shots (3:4 frames) instead of cropped landscape ones. */
+function kbm_start_photos( $html ) {
+	if ( ! function_exists( 'kbm_media_map' ) ) {
+		return $html;
+	}
+	$map  = kbm_media_map();
+	$swap = array(
+		'kb-motion-studio1-1024x768.jpg'   => array( 'g_dumbbells', 'Hantle i ławki w strefie siłowej KB Motion' ),
+		'kb-motion-studio5-1-1024x768.jpg' => array( 'g_functional', 'Strefa treningu funkcjonalnego w KB Motion' ),
+	);
+	foreach ( $swap as $file => $to ) {
+		if ( empty( $map[ $to[0] ] ) ) {
+			continue;
+		}
+		$src = wp_get_attachment_image_src( (int) $map[ $to[0] ], 'large' );
+		if ( ! $src ) {
+			continue;
+		}
+		$html = preg_replace(
+			'#<img src="[^"]*' . preg_quote( $file, '#' ) . '" alt="[^"]*"#',
+			'<img src="' . esc_url( $src[0] ) . '" width="' . (int) $src[1] . '" height="' . (int) $src[2] . '" alt="' . esc_attr( $to[1] ) . '"',
+			$html,
+			1
+		);
+	}
+	return $html;
 }
