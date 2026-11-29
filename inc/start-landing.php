@@ -18,6 +18,7 @@ function kbm_start_landing_filter( $html ) {
 	$html = kbm_start_reel_inject( $html );
 	$html = kbm_start_photos( $html );
 	$html = kbm_start_instagram( $html );
+	$html = kbm_start_team( $html );
 	return strtr( $html, array(
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
@@ -201,4 +202,38 @@ function kbm_start_instagram( $html ) {
 		$anchor => $band . $anchor,
 		'<span><a href="https://kbmotion.pl/polityka-prywatnosci/">Polityka prywatności</a>' => '<span><a href="' . $u . '" target="_blank" rel="noopener">Instagram</a> · <a href="https://kbmotion.pl/polityka-prywatnosci/">Polityka prywatności</a>',
 	) );
+}
+
+
+/* "Z kim możesz trenować": all personal trainers except Paweł (no photo) and Agata (group classes), plus a note that the team is bigger. */
+function kbm_start_team( $html ) {
+	if ( ! preg_match( '#(<div class="kbs-team">.*?</article>)(\s*</div>\s*<div class="kbs-reviews">)#s', $html, $m ) || ! function_exists( 'kbm_media_url' ) ) {
+		return $html;
+	}
+	$extra = array(
+		array( 'Patryk Górecki', 'studio9', 'Sylwetka, trening siłowy, dietetyka · 18 lat doświadczenia' ),
+		array( 'Kasia Górecka', 't_b', 'Trening dla kobiet, zdrowe nawyki, siła' ),
+		array( 'Gustave Cordonnier', 't_a', 'Sporty walki, kalistenika, trening funkcjonalny' ),
+		array( 'Aleksander Przychodzeń', 't_c', 'Trening funkcjonalny, przygotowanie motoryczne' ),
+	);
+	$cards = '';
+	foreach ( $extra as $t ) {
+		$img = kbm_media_url( $t[1], 'large' );
+		if ( ! $img ) {
+			continue;
+		}
+		$cards .= "\n        <article class=\"kbs-coach\">\n          <img src=\"" . esc_url( $img ) . '" alt="' . esc_attr( $t[0] . ', trener personalny KB Motion' ) . "\" loading=\"lazy\">\n          <div class=\"kbs-coach__body\"><h3>" . esc_html( $t[0] ) . '</h3><p>' . esc_html( $t[2] ) . "</p></div>\n        </article>";
+	}
+	$note = "\n      <p class=\"kbs-team__more\">To nie cały zespół. W KB Motion pracuje więcej trenerów i trenerek, a po rozmowie dobierzemy osobę do Twojego celu i godzin. <a href=\"" . esc_url( home_url( '/trenerzy/' ) ) . "\">Zobacz wszystkich trenerów →</a></p>";
+	$html = str_replace( $m[0], $m[1] . $cards . "\n      </div>" . $note . substr( $m[2], strpos( $m[2], '</div>' ) + 6 ), $html );
+	$css_at = '@media (prefers-reduced-motion:reduce){.kbs *{transition:none!important;animation:none!important}}';
+	$css = '
+/* Team: six coaches */
+.kbs .kbs-team{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+.kbs-team__more{margin-top:22px;color:var(--text-2);font-size:.98rem;max-width:44em}
+.kbs-team__more a{color:#7a5f2c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.kbs .kbs-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media (max-width:480px){.kbs .kbs-team{grid-template-columns:repeat(2,minmax(0,1fr))}.kbs-coach__body{padding:12px 12px 14px}.kbs-coach h3{font-size:1.05rem}.kbs-coach p{font-size:.8rem}}
+';
+	return str_replace( $css_at, $css_at . $css, $html );
 }
