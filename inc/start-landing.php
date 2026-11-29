@@ -15,9 +15,110 @@ add_action( 'template_redirect', function () {
 function kbm_start_landing_filter( $html ) {
 	$pid = function_exists( 'kbm_find_post' ) ? kbm_find_post( 'start-30-dni', 'product' ) : 0;
 	$buy = $pid ? get_permalink( $pid ) : home_url( '/treningi-personalne/#pakiety' );
+	$html = kbm_start_reel_inject( $html );
 	return strtr( $html, array(
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
 		'<a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od sesji</a>' => '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="kbs-btn kbs-btn--gold" href="' . esc_url( $buy ) . '" data-cta="start30">Kup Start 30 dni</a><a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od sesji</a></div>',
+	) );
+}
+
+
+/* Vertical studio reel (9:16, burned-in captions) between the facts strip and "Jak wygląda Sesja startowa". */
+function kbm_start_reel_inject( $html ) {
+	$anchor = '<section class="kbs-sec kbs-sec--sand" id="jak-wyglada">';
+	$css_at = '@media (prefers-reduced-motion:reduce){.kbs *{transition:none!important;animation:none!important}}';
+	$file   = KBM_DIR . 'assets/video/kbmotion-start.mp4';
+	if ( false === strpos( $html, $anchor ) || false === strpos( $html, $css_at ) || ! file_exists( $file ) ) {
+		return $html;
+	}
+	$ver    = (string) filemtime( $file );
+	$mp4    = esc_url( KBM_URL . 'assets/video/kbmotion-start.mp4?v=' . $ver );
+	$poster = esc_url( KBM_URL . 'assets/video/kbmotion-start-poster.webp?v=' . $ver );
+
+	$css = '
+/* Studio reel */
+.kbs-reel{background:radial-gradient(60% 70% at 22% 50%,rgba(200,161,90,.14) 0%,rgba(200,161,90,0) 70%),var(--ink);overflow:hidden}
+.kbs-reel__grid{display:grid;grid-template-columns:minmax(0,min(360px,calc(78svh * 9 / 16))) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.kbs-reel__frame{position:relative;width:100%;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;border:1px solid rgba(227,201,143,.35);box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 8px rgba(255,255,255,.03);justify-self:center}
+.kbs-reel__frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.kbs-reel__ctrl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:2}
+.kbs-reel__btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(11,11,12,.62);color:#fff;font:700 .8rem/1 var(--body);letter-spacing:.02em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
+.kbs-reel__btn:hover{background:rgba(11,11,12,.85);border-color:var(--gold)}
+.kbs-reel__btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.kbs-reel__btn svg{width:16px;height:16px;flex:none}
+.kbs-reel__btn--icon{width:44px;padding:0;justify-content:center}
+.kbs-reel__copy{display:grid;gap:18px;max-width:34em}
+.kbs-reel__copy>p{color:#c9c3b9;font-size:1.05rem}
+.kbs-reel__list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.kbs-reel__list li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:.97rem;color:#e4dfd6}
+.kbs-reel__list b{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-2);font-size:1rem}
+.kbs-reel__cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.kbs-reel__grid{grid-template-areas:"frame head" "frame body";grid-template-rows:auto auto;row-gap:18px}
+.kbs-reel__frame{grid-area:frame;align-self:center}
+.kbs-reel__head{grid-area:head;align-self:end;display:grid;gap:14px;max-width:34em}
+.kbs-reel__head h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+.kbs-reel__copy{grid-area:body;align-self:start}
+@media (max-width:860px){.kbs-reel__grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "frame" "body";row-gap:28px}.kbs-reel__frame{width:min(100%,340px,calc(72svh * 9 / 16))}}
+';
+
+	$play  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+	$pause = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+	$muted = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1z"/></svg>';
+	$sound = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+	$section = '<section class="kbs-sec kbs-reel" id="studio" aria-labelledby="kbs-reel-h">
+    <div class="kbs-wrap kbs-reel__grid">
+      <div class="kbs-reel__frame">
+        <video id="kbs-reel-v" muted loop playsinline preload="none" poster="' . $poster . '" aria-label="Film: trening w studiu KB Motion, z napisami">
+          <source src="' . $mp4 . '" type="video/mp4">
+        </video>
+        <div class="kbs-reel__ctrl">
+          <button type="button" class="kbs-reel__btn kbs-reel__btn--icon" id="kbs-reel-play" aria-label="Odtwórz film">' . $play . '</button>
+          <button type="button" class="kbs-reel__btn" id="kbs-reel-sound" aria-pressed="false">' . $muted . '<span>Włącz dźwięk</span></button>
+        </div>
+      </div>
+      <div class="kbs-reel__head">
+        <p class="kbs-eyebrow">Zobacz studio</p>
+        <h2 id="kbs-reel-h">Tak trenuje się w KB Motion</h2>
+      </div>
+      <div class="kbs-reel__copy">
+        <p>Siła, dynamika czy sylwetka: to trener dopasowuje trening do Ciebie, a nie odwrotnie. Zobacz salę przy Nyskiej 61A, zanim przyjdziesz na Sesję startową.</p>
+        <ul class="kbs-reel__list">
+          <li><b>Siła</b><span>technika przed ciężarem, progres pod okiem trenera</span></li>
+          <li><b>Dynamika</b><span>przygotowanie motoryczne i praca nad szybkością</span></li>
+          <li><b>Sylwetka</b><span>plan pod Twój cel i Twój tydzień</span></li>
+        </ul>
+        <div class="kbs-reel__cta">
+          <a class="kbs-btn kbs-btn--gold" href="#zapis" data-cta="reel">Zarezerwuj Sesję startową</a>
+        </div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var v=document.getElementById("kbs-reel-v"),pb=document.getElementById("kbs-reel-play"),sb=document.getElementById("kbs-reel-sound");
+      if(!v||!pb||!sb)return;
+      var I={play:' . wp_json_encode( $play ) . ',pause:' . wp_json_encode( $pause ) . ',muted:' . wp_json_encode( $muted ) . ',sound:' . wp_json_encode( $sound ) . '};
+      var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,userPaused=false,inView=false;
+      function sync(){var p=!v.paused;pb.innerHTML=p?I.pause:I.play;pb.setAttribute("aria-label",p?"Zatrzymaj film":"Odtwórz film");}
+      function syncSound(){var on=!v.muted;sb.setAttribute("aria-pressed",on?"true":"false");sb.innerHTML=(on?I.sound:I.muted)+"<span>"+(on?"Wycisz":"Włącz dźwięk")+"</span>";}
+      function play(){var r=v.play();if(r&&r.catch)r.catch(function(){sync();});}
+      v.addEventListener("play",sync);v.addEventListener("pause",sync);v.addEventListener("volumechange",syncSound);
+      pb.addEventListener("click",function(){if(v.paused){userPaused=false;play();}else{userPaused=true;v.pause();}});
+      sb.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted){userPaused=false;if(v.paused)play();}});
+      v.addEventListener("click",function(){pb.click();});
+      if(!reduce&&"IntersectionObserver" in window){
+        new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView&&!userPaused){play();}else if(!inView&&!v.paused){v.pause();}},{threshold:.45}).observe(v);
+      }
+      sync();syncSound();
+    })();
+    </script>
+  </section>
+
+  ';
+
+	return strtr( $html, array(
+		$css_at => $css_at . $css,
+		$anchor => $section . $anchor,
 	) );
 }
