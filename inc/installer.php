@@ -949,15 +949,18 @@ add_action( 'init', function () {
 	update_option( 'woocommerce_stripe_settings', $o );
 }, 21 );
 
-/* Card statements: the Stripe account is shared with kemotkl.com (account prefix KEMOTKL), so add a per-order suffix that names KB Motion: "KEMOTKL* KB MOTION". Site-only setting, no keys touched. */
+/* Undo 1.0.49: the shop is connected to its own "KB Motion" Stripe account, so no extra statement suffix is needed. One-shot. */
 add_action( 'init', function () {
-	$o = get_option( 'woocommerce_stripe_settings', array() );
-	if ( ! is_array( $o ) || ! $o || ( ( $o['is_short_statement_descriptor_enabled'] ?? '' ) === 'yes' && ( $o['short_statement_descriptor'] ?? '' ) === 'KB MOTION' ) ) {
+	if ( get_option( 'kbm_stmt_suffix_reverted' ) ) {
 		return;
 	}
-	$o['is_short_statement_descriptor_enabled'] = 'yes';
-	$o['short_statement_descriptor']            = 'KB MOTION';
-	update_option( 'woocommerce_stripe_settings', $o );
+	$o = get_option( 'woocommerce_stripe_settings', array() );
+	if ( is_array( $o ) && $o && 'KB MOTION' === ( $o['short_statement_descriptor'] ?? '' ) ) {
+		$o['is_short_statement_descriptor_enabled'] = 'no';
+		$o['short_statement_descriptor']            = '';
+		update_option( 'woocommerce_stripe_settings', $o );
+	}
+	update_option( 'kbm_stmt_suffix_reverted', 1, false );
 }, 21 );
 
 /* One-shot URL fix after the domain switch: rewrite leftover absolute links to the temporary domain in content (serialized values are skipped). */
