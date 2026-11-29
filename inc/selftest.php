@@ -6,7 +6,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'KBM_SELFTEST_REV', 12 );
+define( 'KBM_SELFTEST_REV', 13 );
 
 function kbm_st_get( $url, $args = array() ) {
 	$args = wp_parse_args( $args, array( 'timeout' => 20, 'redirection' => 0, 'sslverify' => false, 'user-agent' => 'KBM-Selftest' ) );
@@ -171,9 +171,22 @@ function kbm_selftest_run() {
 	}
 	$cart = array_merge( kbm_selftest_cart(), array( '', '== ZAKUP PRZEZ PRZYCISK KUP TERAZ ==' ), kbm_selftest_checkout() );
 	$rest = array();
-	foreach ( array( 'kbm/v1/form', 'kbm/v1/chat' ) as $route ) {
+	foreach ( array( 'kbm/v1/form', 'kbm/v1/chat', 'kbm/v1/start' ) as $route ) {
 		list( $code, $b ) = kbm_st_get( rest_url( $route ), array( 'method' => 'POST', 'body' => array() ) );
-		$rest[] = $route . ': HTTP ' . $code . ' ' . substr( wp_strip_all_tags( $b ), 0, 160 );
+		$rest[] = $route . ' (pusty POST): HTTP ' . $code . ' ' . substr( wp_strip_all_tags( $b ), 0, 160 );
+	}
+	list( $code, $b, $h ) = kbm_st_get( rest_url( 'kbm/v1/start/token' ) );
+	$rest[] = 'kbm/v1/start/token: HTTP ' . $code . ' ' . substr( $b, 0, 60 ) . ' cache: ' . ( is_object( $h ) || is_array( $h ) ? (string) ( $h['cache-control'] ?? '' ) : '' );
+	try {
+		$gw = array();
+		foreach ( WC()->payment_gateways()->payment_gateways() as $id => $g ) {
+			if ( 'yes' === $g->enabled ) {
+				$gw[] = $id . ' (' . wp_strip_all_tags( $g->get_title() ) . ')';
+			}
+		}
+		$rest[] = 'Bramki płatności włączone: ' . ( $gw ? implode( ', ', $gw ) : 'BRAK' );
+	} catch ( Throwable $e ) {
+		$rest[] = 'Bramki płatności: błąd odczytu ' . $e->getMessage();
 	}
 	$out  = 'SELFTEST ' . gmdate( 'c' ) . ' wersja ' . KBM_VERSION . ' czas ' . ( time() - $t0 ) . "s\n";
 	$out .= 'Strony: ' . count( $pages ) . ', pliki/obrazy: ' . $checked_assets . '/' . count( $assets ) . "\n\n== PROBLEMY (" . count( $issues ) . ") ==\n" . implode( "\n", array_unique( $issues ) ) . "\n\n== KOSZYK ==\n" . implode( "\n", $cart ) . "\n\n== REST ==\n" . implode( "\n", $rest ) . "\n\n== STRONY ==\n";
@@ -189,7 +202,7 @@ function kbm_selftest_snapshot( $bodies, $assets ) {
 	$dir = trailingslashit( wp_upload_dir()['basedir'] ) . 'kbm-snap/';
 	wp_mkdir_p( $dir );
 	$home = untrailingslashit( home_url() );
-	$keep = array( '/', '/karnety/', '/treningi-personalne/', '/trenerzy/', '/grafik-zajec/', '/bufet/', '/o-nas/', '/kontakt/', '/galeria/', '/faq/', '/trening-probny/', '/sklep/', '/koszyk/', '/regulamin-studia/', '/produkt/silownia/', '/produkt/trening-personalny/', '/produkt/woda-naleczowianka-niegazowana-0-5-l/', '/moje-konto/' );
+	$keep = array( '/', '/karnety/', '/treningi-personalne/', '/trenerzy/', '/grafik-zajec/', '/bufet/', '/o-nas/', '/kontakt/', '/galeria/', '/faq/', '/trening-probny/', '/sklep/', '/koszyk/', '/regulamin-studia/', '/produkt/silownia/', '/produkt/trening-personalny/', '/produkt/woda-naleczowianka-niegazowana-0-5-l/', '/moje-konto/', '/start/', '/silownia-wroclaw/', '/zajecia-grupowe/', '/trening-biegowy-wroclaw/', '/trening-dla-kobiet/', '/blog/', '/pierwszy-trening-na-silowni-co-zabrac/', '/instrukcja/', '/produkt/trening-rodzic-z-dzieckiem/', '/produkt/trening-personalny-dla-dwoch-osob/', '/produkt/start-30-dni/', '/polityka-prywatnosci/' );
 	$idx  = array();
 	foreach ( $keep as $i => $path ) {
 		$b = $bodies[ $home . $path ] ?? null;
@@ -259,6 +272,8 @@ function kbm_selftest_cart() {
 		array( 'silownia-z-trenerem', 1, array() ),
 		array( 'trening-wdrozeniowy-konsultacja', 1, array() ),
 		array( 'pakiet-10-treningow-personalnych', 1, array() ),
+		array( 'trening-rodzic-z-dzieckiem', 1, array() ),
+		array( 'start-30-dni', 1, array() ),
 	);
 	foreach ( $tests as $t ) {
 		$pid = kbm_find_post( $t[0], 'product' );
