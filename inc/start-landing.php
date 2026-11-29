@@ -17,6 +17,7 @@ function kbm_start_landing_filter( $html ) {
 	$buy = $pid ? get_permalink( $pid ) : home_url( '/treningi-personalne/#pakiety' );
 	$html = kbm_start_reel_inject( $html );
 	$html = kbm_start_photos( $html );
+	$html = kbm_start_instagram( $html );
 	return strtr( $html, array(
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
@@ -153,4 +154,51 @@ function kbm_start_photos( $html ) {
 		);
 	}
 	return $html;
+}
+
+
+/* Instagram band above the footer of /start: group class news, stories from the studio. */
+function kbm_start_instagram( $html ) {
+	$anchor = '<footer class="kbs-foot">';
+	$css_at = '@media (prefers-reduced-motion:reduce){.kbs *{transition:none!important;animation:none!important}}';
+	if ( false === strpos( $html, $anchor ) || false === strpos( $html, $css_at ) ) {
+		return $html;
+	}
+	$url = function_exists( 'kbm_opt' ) ? (string) kbm_opt( 'instagram' ) : '';
+	$url = $url ?: 'https://www.instagram.com/kbmotionwroclaw/';
+	$handle = '@' . trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	$u   = esc_url( $url );
+	$ico = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>';
+	$css = '
+/* Instagram band */
+.kbs-ig{background:var(--coal);border-top:1px solid var(--line)}
+.kbs-ig__grid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(44px,6vw,72px)}
+.kbs-ig__icon{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;color:#111;background:linear-gradient(135deg,var(--gold-2),var(--gold))}
+.kbs-ig__icon svg{width:36px;height:36px}
+.kbs-ig h2{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:8px 0 10px}
+.kbs-ig p{color:#c9c3b9;max-width:40em}
+.kbs-ig__tags{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.kbs-ig__tags li{font-size:.82rem;font-weight:700;padding:.45em .9em;border:1px solid var(--line);border-radius:999px;color:#e4dfd6}
+.kbs-ig .kbs-btn svg{width:18px;height:18px}
+@media (max-width:860px){.kbs-ig__grid{grid-template-columns:1fr}.kbs-ig__icon{width:60px;height:60px;border-radius:16px}.kbs-ig .kbs-btn{justify-self:start}}
+';
+	$band = '<section class="kbs-ig" aria-labelledby="kbs-ig-h">
+    <div class="kbs-wrap kbs-ig__grid">
+      <a class="kbs-ig__icon" href="' . $u . '" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">' . $ico . '</a>
+      <div>
+        <p class="kbs-eyebrow">Instagram ' . esc_html( $handle ) . '</p>
+        <h2 id="kbs-ig-h">Bądź na bieżąco z KB Motion</h2>
+        <p>Na Instagramie publikujemy informacje o zajęciach grupowych, zmiany w grafiku, relacje z treningów i nowości ze studia przy Nyskiej 61A.</p>
+        <ul class="kbs-ig__tags"><li>Zajęcia grupowe</li><li>Grafik i zmiany</li><li>Relacje z treningów</li><li>Nowości ze studia</li></ul>
+      </div>
+      <a class="kbs-btn kbs-btn--gold" href="' . $u . '" target="_blank" rel="noopener" data-cta="instagram">' . $ico . 'Obserwuj ' . esc_html( $handle ) . '</a>
+    </div>
+  </section>
+
+  ';
+	return strtr( $html, array(
+		$css_at => $css_at . $css,
+		$anchor => $band . $anchor,
+		'<span><a href="https://kbmotion.pl/polityka-prywatnosci/">Polityka prywatności</a>' => '<span><a href="' . $u . '" target="_blank" rel="noopener">Instagram</a> · <a href="https://kbmotion.pl/polityka-prywatnosci/">Polityka prywatności</a>',
+	) );
 }
