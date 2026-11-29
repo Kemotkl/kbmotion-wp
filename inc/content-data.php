@@ -105,6 +105,9 @@ function kbm_products_data() {
 		array( 'slug' => 'pakiet-10-treningow-personalnych-dla-dwoch-osob', 'name' => 'Pakiet 10 treningów personalnych dla dwóch osób', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 2500, 'unit' => '', 'order' => 5,
 			'short' => $ul( array( '10 wspólnych treningów dla 2 osób', 'Z trenerem klubowym, trenera dobiera klub', 'Każda osoba potrzebuje aktywnego karnetu' ) ),
 			'desc' => '<p>Pakiet 10 treningów personalnych dla dwóch osób z trenerem klubowym. Warunki są takie same jak w pakiecie dla jednej osoby: trenera dobiera klub, dopasowując go do Waszego celu i dostępnych terminów. Każda z osób potrzebuje aktywnego karnetu (np. Siłownia z trenerem). Jeśli chcecie trenować z konkretną osobą, wybierzcie pojedynczy trening personalny dla dwóch osób z wybranym trenerem.</p>' ),
+		array( 'slug' => 'start-30-dni', 'name' => 'Start 30 dni', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 1390, 'unit' => '', 'order' => 6, 'sold_ind' => 1, 'cta' => 'Kup Start 30 dni',
+			'short' => $ul( array( '8 treningów personalnych 1:1', 'Miesiąc karnetu Siłownia z trenerem w cenie', 'Plan na dni bez trenera', 'Pomiary na koniec' ) ),
+			'desc' => '<p>Start 30 dni to najprostszy sposób, żeby wejść w regularny trening. W pakiecie dostajesz 8 treningów personalnych 1:1, miesiąc karnetu Siłownia z trenerem, plan na dni bez trenera oraz pomiary na koniec, żeby zobaczyć efekty. Trenera dobieramy do Twojego celu i dostępnych godzin. Po zakupie aktywujemy karnet w aplikacji KB Motion, a pierwszy termin ustalamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
 
 		/* ----- Bufet ----- */
 		array( 'slug' => 'woda-naleczowianka-niegazowana-0-5-l', 'name' => 'Woda Nałęczowianka niegazowana 0,5 l', 'cat' => 'napoje', 'type' => 'simple', 'price' => 4, 'img' => 'p_woda05', 'stock' => 10, 'deposit' => 1, 'order' => 1,
