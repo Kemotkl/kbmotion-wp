@@ -108,7 +108,7 @@ function kbm_handle_form( array $in ) {
 	$valid = 2 === count( $tok ) && hash_equals( substr( hash_hmac( 'sha256', $tok[0], wp_salt( 'nonce' ) ), 0, 16 ), $tok[1] );
 	$age   = $valid ? time() - (int) $tok[0] : -1;
 	if ( ! $valid || $age < 3 || $age > DAY_IN_SECONDS ) {
-		return array( false, 'Formularz wygasł lub został wysłany zbyt szybko. Odśwież stronę i spróbuj ponownie.' );
+		return array( false, 'Formularz wygasł lub został wysłany zbyt szybko. Odśwież stronę i spróbuj ponownie.', 'token' );
 	}
 	// Rate limit: 5 submissions / 10 min per IP.
 	$ip  = sanitize_text_field( $_SERVER['REMOTE_ADDR'] ?? '' );
@@ -207,8 +207,25 @@ add_action( 'rest_api_init', function () {
 		'methods'             => 'POST',
 		'permission_callback' => '__return_true',
 		'callback'            => function ( WP_REST_Request $r ) {
-			list( $ok, $msg ) = kbm_handle_form( $r->get_params() );
-			return new WP_REST_Response( array( 'ok' => $ok, 'message' => $msg ), $ok ? 200 : 422 );
+			$res = kbm_handle_form( $r->get_params() );
+			$out = array( 'ok' => $res[0], 'message' => $res[1] );
+			if ( ! empty( $res[2] ) ) {
+				$out['code'] = $res[2];
+			}
+			$resp = new WP_REST_Response( $out, $res[0] ? 200 : 422 );
+			$resp->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
+			return $resp;
+		},
+	) );
+	/* Fresh anti-spam token: pages may be served from the page cache for days, so the token baked into the HTML can expire. */
+	register_rest_route( 'kbm/v1', '/form/token', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function () {
+			$resp = new WP_REST_Response( array( 'token' => kbm_form_token() ), 200 );
+			$resp->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
+			$resp->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
+			return $resp;
 		},
 	) );
 } );

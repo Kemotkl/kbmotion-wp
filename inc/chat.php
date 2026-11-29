@@ -232,3 +232,11 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 } );
+
+/* Without the chat widget, "Zapytaj asystenta" links (#czat) would do nothing – send them to the contact page instead. */
+add_filter( 'the_content', function ( $html ) {
+	if ( kbm_opt( 'chat_enabled' ) || false === strpos( $html, 'href="#czat"' ) ) {
+		return $html;
+	}
+	return str_replace( 'href="#czat"', 'href="' . esc_url( kbm_url( 'kontakt' ) ) . '"', $html );
+}, 20 );

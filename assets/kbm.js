@@ -28,10 +28,29 @@ document.addEventListener('DOMContentLoaded', function () {
 	});
 
 	/* ---------- Forms ---------- */
-	document.querySelectorAll('[data-kbm-form]').forEach(function (form) {
+	var kbmForms = document.querySelectorAll('[data-kbm-form]');
+	var tokenAt = 0;
+	function refreshTokens() {
+		tokenAt = Date.now();
+		return fetch(C.rest + 'form/token', { cache: 'no-store' })
+			.then(function (r) { return r.json(); })
+			.then(function (j) {
+				if (j && j.token) document.querySelectorAll('[data-kbm-form] input[name="kbm_token"]').forEach(function (i) { i.value = j.token; });
+			})
+			.catch(function () {});
+	}
+	if (kbmForms.length) {
+		refreshTokens(); // the page itself may come from the page cache with an old token
+		document.addEventListener('visibilitychange', function () {
+			if (!document.hidden && Date.now() - tokenAt > 6 * 3600 * 1000) refreshTokens();
+		});
+	}
+	kbmForms.forEach(function (form) {
 		var status = form.querySelector('.kbm-form__status');
+		var retried = false;
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
+			if (form.classList.contains('is-loading') || form.classList.contains('is-done')) return;
 			var bad = null;
 			form.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
 			form.querySelectorAll('[required]').forEach(function (el) {
@@ -47,14 +66,23 @@ document.addEventListener('DOMContentLoaded', function () {
 				bad.focus();
 				return;
 			}
-			var data = {};
-			new FormData(form).forEach(function (v, k) { data[k] = v; });
 			form.classList.add('is-loading');
 			status.className = 'kbm-form__status';
 			status.textContent = 'Wysyłanie…';
+			send();
+		});
+		function send() {
+			var data = {};
+			new FormData(form).forEach(function (v, k) { data[k] = v; });
 			fetch(C.rest + 'form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
 				.then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
 				.then(function (res) {
+					if (!res.ok && res.j.code === 'token' && !retried) {
+						// expired or too-fresh token: get a new one and resend once, without bothering the visitor
+						retried = true;
+						refreshTokens().then(function () { setTimeout(send, 3300); });
+						return;
+					}
 					form.classList.remove('is-loading');
 					status.textContent = res.j.message || (res.ok ? 'Dziękujemy!' : 'Coś poszło nie tak.');
 					status.className = 'kbm-form__status ' + (res.ok ? 'is-ok' : 'is-error');
@@ -67,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					form.classList.remove('is-loading');
 					form.submit(); // no-JS style fallback via admin-post.php
 				});
-		});
+		}
 	});
 
 	/* ---------- Map: click to load ---------- */

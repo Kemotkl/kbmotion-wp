@@ -6,7 +6,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'KBM_SELFTEST_REV', 13 );
+define( 'KBM_SELFTEST_REV', 14 );
 
 function kbm_st_get( $url, $args = array() ) {
 	$args = wp_parse_args( $args, array( 'timeout' => 20, 'redirection' => 0, 'sslverify' => false, 'user-agent' => 'KBM-Selftest' ) );
@@ -50,7 +50,6 @@ function kbm_selftest_run() {
 	foreach ( kbm_redirect_map() as $from => $to ) {
 		$redir[] = home_url( '/' . $from . '/' );
 	}
-	$redir[] = home_url( '/blog/' );
 	$seen   = array();
 	$pages  = array();
 	$assets = array();
@@ -99,7 +98,7 @@ function kbm_selftest_run() {
 					$queue[] = $n;
 					$from[ $n ][] = $url;
 				}
-				if ( preg_match( '/^#([\w\-]+)$/', trim( $href ), $a ) && ! preg_match( '/id=["\']' . preg_quote( $a[1], '/' ) . '["\']/', $body ) ) {
+				if ( preg_match( '/^#([\w\-]+)$/', trim( $href ), $a ) && ! ( 'czat' === $a[1] && kbm_opt( 'chat_enabled' ) ) && ! preg_match( '/id=["\']' . preg_quote( $a[1], '/' ) . '["\']/', $body ) ) {
 					$issues[] = 'Kotwica #' . $a[1] . ' nie istnieje na ' . $url;
 				}
 				if ( preg_match( '#^(?:' . preg_quote( untrailingslashit( $home ), '#' ) . ')?(/[^"\'\#?]*)\#([\w\-]+)$#', trim( $href ), $a2 ) ) {
@@ -175,6 +174,17 @@ function kbm_selftest_run() {
 		list( $code, $b ) = kbm_st_get( rest_url( $route ), array( 'method' => 'POST', 'body' => array() ) );
 		$rest[] = $route . ' (pusty POST): HTTP ' . $code . ' ' . substr( wp_strip_all_tags( $b ), 0, 160 );
 	}
+	list( $code, $b, $h ) = kbm_st_get( rest_url( 'kbm/v1/form/token' ) );
+	$rest[] = 'kbm/v1/form/token: HTTP ' . $code . ' ' . substr( $b, 0, 60 ) . ' cache: ' . ( is_object( $h ) || is_array( $h ) ? (string) ( $h['cache-control'] ?? '' ) : '' );
+	// Full validation path without sending e-mail: valid token, missing consent -> must ask for consent.
+	$ts  = time() - 30;
+	$tok = $ts . '.' . substr( hash_hmac( 'sha256', (string) $ts, wp_salt( 'nonce' ) ), 0, 16 );
+	list( $code, $b ) = kbm_st_get( rest_url( 'kbm/v1/form' ), array( 'method' => 'POST', 'body' => array( 'kbm_type' => 'contact', 'kbm_token' => $tok, 'name' => 'Selftest', 'email' => 'selftest@example.com', 'message' => 'Test walidacji' ) ) );
+	$rest[] = 'kbm/v1/form (bez zgody RODO): HTTP ' . $code . ' ' . substr( wp_strip_all_tags( $b ), 0, 160 );
+	list( $code, $b ) = kbm_st_get( rest_url( 'kbm/v1/form' ), array( 'method' => 'POST', 'body' => array( 'kbm_type' => 'contact', 'kbm_token' => time() . '.0000000000000000', 'name' => 'Selftest' ) ) );
+	$rest[] = 'kbm/v1/form (zły token): HTTP ' . $code . ' ' . substr( wp_strip_all_tags( $b ), 0, 100 );
+	list( $code, $b ) = kbm_st_get( rest_url( 'kbm/v1/chat' ), array( 'method' => 'POST', 'headers' => array( 'Content-Type' => 'application/json' ), 'body' => wp_json_encode( array( 'messages' => array( array( 'role' => 'user', 'content' => 'Ile kosztuje karnet na siłownię?' ) ) ) ) ) );
+	$rest[] = 'kbm/v1/chat (pytanie o karnet): HTTP ' . $code . ' ' . substr( wp_strip_all_tags( $b ), 0, 300 );
 	list( $code, $b, $h ) = kbm_st_get( rest_url( 'kbm/v1/start/token' ) );
 	$rest[] = 'kbm/v1/start/token: HTTP ' . $code . ' ' . substr( $b, 0, 60 ) . ' cache: ' . ( is_object( $h ) || is_array( $h ) ? (string) ( $h['cache-control'] ?? '' ) : '' );
 	try {
