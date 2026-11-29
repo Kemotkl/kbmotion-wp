@@ -36,7 +36,7 @@ add_action( 'wp_head', function () {
 	if ( kbm_has_seo_plugin() ) {
 		return;
 	}
-	$desc  = trim( preg_replace( '/\s+/', ' ', (string) kbm_meta_description() ) );
+	$desc  = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( str_replace( '</li>', '. </li>', (string) kbm_meta_description() ) ) ) );
 	$title = wp_get_document_title();
 	$url   = is_singular() ? get_permalink() : home_url( add_query_arg( array(), $GLOBALS['wp']->request ?? '' ) );
 	$img   = '';
