@@ -180,15 +180,56 @@ add_filter( 'wp_sitemaps_post_types', function ( $types ) {
 } );
 add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
 	if ( 'page' === $post_type && function_exists( 'wc_get_page_id' ) ) {
-		$args['post__not_in'] = array_filter( array( wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ) ) );
+		$args['post__not_in'] = array_filter( array( wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ), wc_get_page_id( 'shop' ) ) );
+	}
+	if ( 'page' === $post_type && function_exists( 'kbms_page_id' ) && kbms_page_id() ) {
+		$args['post__not_in']   = (array) ( $args['post__not_in'] ?? array() );
+		$args['post__not_in'][] = kbms_page_id();
 	}
 	return $args;
 }, 10, 2 );
 
-/* robots.txt hint for the sitemap. */
+/* robots.txt: one clean group, no duplicate lines, a single Sitemap line at the end (audit T19). */
 add_filter( 'robots_txt', function ( $out, $public ) {
-	if ( $public ) {
-		$out .= "Disallow: /koszyk/\nDisallow: /zamowienie/\nDisallow: /moje-konto/\nDisallow: /*?add-to-cart=*\n";
+	if ( ! $public ) {
+		return $out;
 	}
-	return $out;
-}, 10, 2 );
+	$rules = array();
+	foreach ( preg_split( '/\r?\n/', (string) $out ) as $line ) {
+		$line = trim( $line );
+		if ( '' === $line || 0 === stripos( $line, 'user-agent:' ) || 0 === stripos( $line, 'sitemap:' ) ) {
+			continue;
+		}
+		$rules[] = $line;
+	}
+	foreach ( array( 'Disallow: /koszyk/', 'Disallow: /zamowienie/', 'Disallow: /moje-konto/' ) as $line ) {
+		$rules[] = $line;
+	}
+	$seen = array();
+	$uniq = array();
+	foreach ( $rules as $line ) {
+		$key = strtolower( preg_replace( '/\s+/', '', $line ) );
+		if ( ! isset( $seen[ $key ] ) ) {
+			$seen[ $key ] = 1;
+			$uniq[]       = $line;
+		}
+	}
+	return "User-agent: *\n" . implode( "\n", $uniq ) . "\n\nSitemap: " . home_url( '/wp-sitemap.xml' ) . "\n";
+}, 99, 2 );
+
+/* noindex for the campaign landing /start/ and the WooCommerce shop archive /sklep/ (audit T15). */
+function kbm_is_noindex_page() {
+	if ( kbm_is_start_landing() || ( function_exists( 'is_shop' ) && is_shop() ) ) {
+		return true;
+	}
+	$start = function_exists( 'kbms_page_id' ) ? kbms_page_id() : 0;
+	return $start && is_page( $start );
+}
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( kbm_is_noindex_page() ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+		unset( $robots['max-image-preview'] );
+	}
+	return $robots;
+}, 99 );

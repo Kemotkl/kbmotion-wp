@@ -1,6 +1,33 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+/* Audit T2: one host only. www.* → apex with 301 (PHP fallback; the installer also writes an .htaccess rule
+ * so cached pages redirect before WordPress/LiteSpeed even run). */
+add_action( 'plugins_loaded', function () {
+	$host = strtolower( (string) ( $_SERVER['HTTP_HOST'] ?? '' ) );
+	if ( 0 !== strpos( $host, 'www.' ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return;
+	}
+	$home = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	if ( substr( $host, 4 ) !== $home ) {
+		return;
+	}
+	header( 'Location: https://' . $home . ( $_SERVER['REQUEST_URI'] ?? '/' ), true, 301 );
+	exit;
+}, 0 );
+
+function kbm_write_www_htaccess() {
+	$file = ABSPATH . '.htaccess';
+	$home = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( ! $home || 0 === strpos( $home, 'www.' ) || in_array( $home, array( 'localhost', '127.0.0.1' ), true ) || ! is_readable( $file ) || ! is_writable( $file ) ) {
+		return false;
+	}
+	$cur   = (string) file_get_contents( $file );
+	$cur   = preg_replace( '/# BEGIN KBM www.*?# END KBM www\s*/s', '', $cur );
+	$block = "# BEGIN KBM www\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{HTTP_HOST} ^www\\." . preg_quote( $home, '/' ) . "$ [NC]\nRewriteRule ^ https://" . $home . "%{REQUEST_URI} [R=301,L]\n</IfModule>\n# END KBM www\n\n";
+	return false !== file_put_contents( $file, $block . $cur, LOCK_EX );
+}
+
 /* 301 redirects from the old kbmotion.pl (Hostinger Builder) URLs, so Google rankings carry over. */
 function kbm_redirect_map() {
 	return array(

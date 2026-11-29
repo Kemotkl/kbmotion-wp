@@ -527,6 +527,9 @@ function kbm_install_finalize() {
 		update_option( 'wp_page_for_privacy_policy', $priv );
 	}
 	$log[] = 'Strona główna ustawiona, blog wyłączony.';
+	if ( function_exists( 'kbm_write_www_htaccess' ) && kbm_write_www_htaccess() ) {
+		$log[] = 'Przekierowanie www → domena główna zapisane w .htaccess.';
+	}
 
 	if ( class_exists( 'WooCommerce' ) ) {
 		// Make sure Woo pages exist, then give them Polish slugs + classic shortcodes
