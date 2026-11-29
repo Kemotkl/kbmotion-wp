@@ -487,7 +487,7 @@ function kbm_install_posts() {
 			'post_type'     => 'post',
 			'post_title'    => $d['title'],
 			'post_name'     => $d['slug'],
-			'post_status'   => 'draft', // blog is switched off; posts kept as drafts.
+			'post_status'   => empty( $d['publish'] ) ? 'draft' : 'publish', // audit T13: only reviewed articles go live.
 			'post_content'  => kbm_replace_tokens( $d['body'] ),
 			'post_excerpt'  => $d['desc'],
 			'post_category' => array( $cat ),
@@ -495,7 +495,7 @@ function kbm_install_posts() {
 		);
 		if ( $id ) {
 			$args['ID'] = $id;
-		} else {
+		} elseif ( empty( $d['fresh'] ) ) {
 			$args['post_date'] = gmdate( 'Y-m-d H:i:s', current_time( 'timestamp' ) - DAY_IN_SECONDS * ( 2 + 9 * $day ) );
 		}
 		$id = wp_insert_post( wp_slash( $args ) );
@@ -504,7 +504,11 @@ function kbm_install_posts() {
 		}
 		if ( ! get_post_meta( $id, '_kbm_seo_locked', true ) ) {
 			update_post_meta( $id, '_kbm_desc', $d['desc'] );
+			if ( ! empty( $d['seo'] ) ) {
+				update_post_meta( $id, '_kbm_title', $d['seo'] );
+			}
 		}
+		update_post_meta( $id, '_kbm_auto_post', 1 );
 		$log[] = $d['title'];
 		$day++;
 	}
@@ -519,18 +523,32 @@ function kbm_install_finalize() {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $front );
 	}
-	if ( $blog && 'draft' !== get_post_status( $blog ) ) {
-		wp_update_post( array( 'ID' => $blog, 'post_status' => 'draft' ) ); // blog removed from the site.
+	if ( $blog ) { // audit T13: blog is back as the posts page; only articles marked 'publish' in kbm_posts_data() are live.
+		if ( 'publish' !== get_post_status( $blog ) ) {
+			wp_update_post( array( 'ID' => $blog, 'post_status' => 'publish' ) );
+		}
+		update_option( 'page_for_posts', $blog );
+		if ( ! get_post_meta( $blog, '_kbm_seo_locked', true ) ) {
+			update_post_meta( $blog, '_kbm_title', 'Blog KB Motion – trening we Wrocławiu' );
+			update_post_meta( $blog, '_kbm_desc', 'Porady trenerów KB Motion z Wrocławia: pierwszy trening, ceny, siłownia bez recepcji, bieganie i trening dla kobiet.' );
+		}
 	}
-	update_option( 'page_for_posts', 0 );
-	foreach ( get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) ) as $pid ) {
-		wp_update_post( array( 'ID' => $pid, 'post_status' => 'draft' ) );
+	$live = array();
+	foreach ( kbm_posts_data() as $d ) {
+		if ( ! empty( $d['publish'] ) ) {
+			$live[] = $d['slug'];
+		}
+	}
+	foreach ( get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $po ) {
+		if ( ! in_array( $po->post_name, $live, true ) && get_post_meta( $po->ID, '_kbm_auto_post', true ) ) {
+			wp_update_post( array( 'ID' => $po->ID, 'post_status' => 'draft' ) );
+		}
 	}
 	$priv = kbm_find_post( 'polityka-prywatnosci', 'page' );
 	if ( $priv ) {
 		update_option( 'wp_page_for_privacy_policy', $priv );
 	}
-	$log[] = 'Strona główna ustawiona, blog wyłączony.';
+	$log[] = 'Strona główna i blog ustawione.';
 	if ( '1' !== get_option( 'kbm_seo_rev' ) ) { // audit T4: fill geo + Instagram where still empty.
 		$s = (array) get_option( 'kbm_settings', array() );
 		$d = kbm_defaults();
@@ -843,7 +861,7 @@ add_action( 'init', function () {
 	if ( version_compare( $v, KBM_VERSION, '>=' ) || ! get_option( 'kbm_installed' ) ) {
 		return;
 	}
-	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.33', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.35', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.39', '<' ) ? array( 'pages', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) ) ) );
+	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.33', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.35', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.39', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.40', '<' ) ? array( 'posts', 'pages', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) ) ) ) );
 	$done  = array_values( array_diff( (array) get_option( 'kbm_auto_done', array() ), $rerun ) );
 	update_option( 'kbm_auto_done', $done, false );
 	update_option( 'kbm_auto_install', 1, false );

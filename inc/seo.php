@@ -17,6 +17,10 @@ function kbm_meta_description() {
 		$d = get_post_meta( (int) get_option( 'page_on_front' ), '_kbm_desc', true );
 		return $d ?: get_bloginfo( 'description' );
 	}
+	if ( is_home() && get_option( 'page_for_posts' ) ) {
+		$d = get_post_meta( (int) get_option( 'page_for_posts' ), '_kbm_desc', true );
+		return $d ?: get_bloginfo( 'description' );
+	}
 	if ( is_singular() ) {
 		$id = get_queried_object_id();
 		$d  = get_post_meta( $id, '_kbm_desc', true );
@@ -75,10 +79,10 @@ add_action( 'init', function () {
 
 /* Custom document titles. */
 add_filter( 'pre_get_document_title', function ( $t ) {
-	if ( kbm_has_seo_plugin() || ! is_singular() ) {
+	if ( kbm_has_seo_plugin() || ! ( is_singular() || ( is_home() && get_option( 'page_for_posts' ) && ! is_paged() ) ) ) {
 		return $t;
 	}
-	$custom = get_post_meta( get_queried_object_id(), '_kbm_title', true );
+	$custom = get_post_meta( is_home() ? (int) get_option( 'page_for_posts' ) : get_queried_object_id(), '_kbm_title', true );
 	return $custom ? $custom : $t;
 } );
 add_filter( 'document_title_separator', function () {
@@ -217,6 +221,29 @@ add_action( 'wp_footer', function () {
 			$graph[] = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $items );
 		}
 	}
+	if ( is_singular( 'post' ) ) {
+		$pid  = get_queried_object_id();
+		$post = array(
+			'@context'         => 'https://schema.org',
+			'@type'            => 'BlogPosting',
+			'headline'         => wp_strip_all_tags( get_the_title( $pid ) ),
+			'description'      => wp_strip_all_tags( (string) get_post_meta( $pid, '_kbm_desc', true ) ),
+			'datePublished'    => get_the_date( 'c', $pid ),
+			'dateModified'     => get_the_modified_date( 'c', $pid ),
+			'mainEntityOfPage' => get_permalink( $pid ),
+			'inLanguage'       => 'pl-PL',
+			'publisher'        => array( '@id' => home_url( '/#gym' ) ),
+		);
+		if ( false !== strpos( (string) get_post_field( 'post_content', $pid ), 'Piotr Brzóstowicz' ) ) {
+			$post['author'] = array( '@type' => 'Person', 'name' => 'Piotr Brzóstowicz', 'jobTitle' => 'Trener personalny', 'worksFor' => array( '@id' => home_url( '/#gym' ) ) );
+		} else {
+			$post['author'] = array( '@type' => 'Organization', 'name' => 'KB Motion', 'url' => home_url( '/' ) );
+		}
+		if ( has_post_thumbnail( $pid ) ) {
+			$post['image'] = get_the_post_thumbnail_url( $pid, 'large' );
+		}
+		$graph[] = $post;
+	}
 	if ( is_singular( 'kbm_trainer' ) ) {
 		$graph[] = array( '@context' => 'https://schema.org', '@type' => 'Person', 'name' => get_the_title(), 'jobTitle' => get_post_meta( get_the_ID(), '_kbm_role', true ) ?: 'Trener personalny', 'worksFor' => array( '@id' => home_url( '/#gym' ) ) );
 	}
@@ -288,3 +315,19 @@ add_filter( 'wp_robots', function ( $robots ) {
 	}
 	return $robots;
 }, 99 );
+
+/* Audit T10: never cache WooCommerce cart, checkout and account pages, whatever cache layer is on. */
+add_action( 'template_redirect', function () {
+	if ( ! function_exists( 'is_cart' ) ) {
+		return;
+	}
+	if ( is_cart() || is_checkout() || is_account_page() || ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url() ) ) {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		nocache_headers();
+		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		header( 'CDN-Cache-Control: no-store' );
+		do_action( 'litespeed_control_set_nocache', 'kbm: woocommerce cart/checkout/account' );
+	}
+}, 0 );

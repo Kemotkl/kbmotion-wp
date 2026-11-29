@@ -8,19 +8,21 @@ defined( 'ABSPATH' ) || exit;
  * (external links and the /start landing still point at some of them) but are no longer referenced.
  */
 
-define( 'KBM_IMG_REV', '1' );
+define( 'KBM_IMG_REV', '2' ); // 2: max 1920 px, quality 72, so full-size photos land around 200–300 KB.
 
 function kbm_img_candidates() {
 	$ids = get_posts( array(
 		'post_type'      => 'attachment',
 		'post_status'    => 'inherit',
-		'post_mime_type' => array( 'image/jpeg', 'image/png' ),
+		'post_mime_type' => array( 'image/jpeg', 'image/png', 'image/webp' ),
 		'numberposts'    => -1,
 		'fields'         => 'ids',
-		'meta_query'     => array( array( 'key' => '_kbm_img_opt', 'compare' => 'NOT EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 	) );
 	$out = array();
 	foreach ( $ids as $id ) {
+		if ( KBM_IMG_REV === get_post_meta( $id, '_kbm_img_opt', true ) ) {
+			continue;
+		}
 		$path = function_exists( 'wp_get_original_image_path' ) ? wp_get_original_image_path( $id ) : get_attached_file( $id );
 		if ( ! $path || ! file_exists( $path ) ) {
 			continue;
@@ -34,15 +36,28 @@ function kbm_img_candidates() {
 	return $out;
 }
 
+/* Best source for re-encoding: the untouched upload next to an optimised copy, if it is still on disk. */
+function kbm_img_source( $id ) {
+	$src = function_exists( 'wp_get_original_image_path' ) ? wp_get_original_image_path( $id ) : get_attached_file( $id );
+	if ( $src && preg_match( '/^(.*)-opt\d*\.webp$/', $src, $m ) ) {
+		foreach ( array( '.jpg', '.jpeg', '.png', '.JPG', '.JPEG', '.PNG' ) as $ext ) {
+			if ( file_exists( $m[1] . $ext ) ) {
+				return $m[1] . $ext;
+			}
+		}
+	}
+	return $src;
+}
+
 function kbm_img_max_edge( $id ) {
 	$logo = (int) get_theme_mod( 'custom_logo' );
 	$map  = function_exists( 'kbm_media_map' ) ? kbm_media_map() : array();
-	return ( $logo === $id || (int) ( $map['logo'] ?? 0 ) === $id ) ? 800 : 2000;
+	return ( $logo === $id || (int) ( $map['logo'] ?? 0 ) === $id ) ? 800 : 1920;
 }
 
 function kbm_img_optimize( $id ) {
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	$src = function_exists( 'wp_get_original_image_path' ) ? wp_get_original_image_path( $id ) : get_attached_file( $id );
+	$src = kbm_img_source( $id );
 	if ( ! $src || ! file_exists( $src ) ) {
 		update_post_meta( $id, '_kbm_img_opt', 'missing' );
 		return false;
@@ -63,10 +78,10 @@ function kbm_img_optimize( $id ) {
 	$webp = wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) );
 	$mime = $webp ? 'image/webp' : ( 'image/png' === get_post_mime_type( $id ) ? 'image/png' : 'image/jpeg' );
 	$ext  = array( 'image/webp' => 'webp', 'image/png' => 'png', 'image/jpeg' => 'jpg' )[ $mime ];
-	$ed->set_quality( 'image/png' === $mime ? 90 : 78 );
+	$ed->set_quality( 'image/png' === $mime ? 90 : 72 );
 	$info = pathinfo( $src );
-	$base = preg_replace( '/-scaled$/', '', $info['filename'] );
-	$dest = trailingslashit( $info['dirname'] ) . $base . '-opt.' . $ext;
+	$base = preg_replace( '/(-scaled|-opt\d*)$/', '', $info['filename'] );
+	$dest = trailingslashit( $info['dirname'] ) . $base . '-opt' . ( '1' === KBM_IMG_REV ? '' : KBM_IMG_REV ) . '.' . $ext;
 	$saved = $ed->save( $dest, $mime );
 	if ( is_wp_error( $saved ) || empty( $saved['path'] ) ) {
 		update_post_meta( $id, '_kbm_img_opt', 'save-failed' );

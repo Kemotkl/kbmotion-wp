@@ -227,7 +227,16 @@ function kbm_pages_content() {
 		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Dyskretna przestrzeń treningowa</p><h1>Kontakt i dojazd: ul. Nyska 61A, Wrocław</h1><p class="kbm-lead">Kameralne studio we Wrocławiu łączące nowoczesny wstęp przez aplikację z dedykowaną opieką trenerską.</p>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<p style="margin-top:20px">Masz szybkie pytanie? <a href="#czat">Zapytaj asystenta</a> – odpowiada od razu.</p></div><div><h2 style="font-size:1.6rem">Zadaj pytanie zespołowi</h2>' ) . kbm_sc( '[kbm_form type="contact"]' ) . kbm_html( '</div></div>' ),
 		'is-sand'
 	);
-	$c .= kbm_section( kbm_sc( '[kbm_map]' ), 'is-tight' );
+	$c .= kbm_section(
+		kbm_head( 'Dojazd', 'Jak dojechać na Nyską 61A', 'Studio KB Motion działa przy ul. Nyskiej 61A, 50-505 Wrocław, na Krzykach (Tarnogaj), blisko Hub, Gaju i Borku. Najszybszą trasę komunikacją miejską, samochodem, rowerem lub pieszo wyznaczysz z Twojego adresu przyciskiem „Wyznacz trasę”.' )
+		. kbm_sc( '[kbm_map]' ),
+		'is-tight'
+	);
+	$c .= kbm_section(
+		kbm_head( 'Wejście', 'Jak wejść do studia' )
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Otwierasz drzwi kodem QR z aplikacji KB Motion, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze wejście, żeby zobaczyć studio, jest darmowe: napisz do nas przez formularz powyżej.</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
+		'is-sand'
+	);
 	$p['kontakt'] = array( 'Kontakt', $c, 'page-landing', 'KB Motion, ul. Nyska 61A, 50-505 Wrocław (Krzyki, Tarnogaj). Czynne codziennie 6–23. Telefon, e-mail, mapa i wskazówki dojazdu.', 'Kontakt i dojazd – KB Motion, Nyska 61A Wrocław' );
 
 	/* ---------------- INSTRUKCJA WEJŚCIA ---------------- */

@@ -345,10 +345,21 @@ add_filter( 'render_block_core/navigation-link', function ( $html, $block ) {
 	return $html;
 }, 10, 2 );
 
+/* Audit T13: blog index H1 from the audit sheet (home.html lives in the theme). */
+add_filter( 'render_block_core/heading', function ( $html ) {
+	if ( is_home() && false !== strpos( $html, '>Trening, dieta i zdrowy ruch<' ) ) {
+		$html = str_replace( '>Trening, dieta i zdrowy ruch<', '>Blog KB Motion<', $html );
+	}
+	return $html;
+} );
+
 /* Theme footer label: make clear the free consultation is online (theme files are not redeployed separately). */
 add_filter( 'render_block', function ( $html, $block ) {
 	if ( 'core/template-part' === ( $block['blockName'] ?? '' ) && 'footer' === ( $block['attrs']['slug'] ?? '' ) ) {
 		$html = str_replace( '>Bezpłatna konsultacja<', '>Bezpłatna konsultacja online<', $html );
+		if ( false === strpos( $html, 'href="/blog/"' ) ) { // audit T13
+			$html = str_replace( '<li><a href="/faq/">FAQ</a></li>', '<li><a href="/faq/">FAQ</a></li><li><a href="/blog/">Blog</a></li>', $html );
+		}
 		// Audit T6: service pages in the footer offer list.
 		if ( false === strpos( $html, 'href="/silownia-wroclaw/"' ) ) {
 			$html = str_replace( '<li><a href="/treningi-personalne/">Treningi personalne</a></li>', '<li><a href="/silownia-wroclaw/">Siłownia 6–23</a></li><li><a href="/treningi-personalne/">Treningi personalne</a></li><li><a href="/zajecia-grupowe/">Zajęcia grupowe</a></li><li><a href="/trening-biegowy-wroclaw/">Trening dla biegaczy</a></li><li><a href="/trening-dla-kobiet/">Trening dla kobiet</a></li>', $html );
