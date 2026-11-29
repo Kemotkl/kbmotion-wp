@@ -24,7 +24,7 @@ function kbm_start_landing_filter( $html ) {
 }
 
 
-/* Vertical studio reel (9:16, burned-in captions) between the facts strip and "Jak wygląda Sesja startowa". */
+/* Vertical studio tour video (9:16, ~55 s, spoken) between the facts strip and "Jak wygląda Sesja startowa". */
 function kbm_start_reel_inject( $html ) {
 	$anchor = '<section class="kbs-sec kbs-sec--sand" id="jak-wyglada">';
 	$css_at = '@media (prefers-reduced-motion:reduce){.kbs *{transition:none!important;animation:none!important}}';
@@ -47,11 +47,13 @@ function kbm_start_reel_inject( $html ) {
 .kbs-reel__btn:hover{background:rgba(11,11,12,.85);border-color:var(--gold)}
 .kbs-reel__btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .kbs-reel__btn svg{width:16px;height:16px;flex:none}
+.kbs-reel__btn[aria-pressed="false"]:not(.kbs-reel__btn--icon){background:var(--gold);border-color:var(--gold);color:#111}
+.kbs-reel__btn[aria-pressed="false"]:not(.kbs-reel__btn--icon):hover{background:var(--gold-2)}
 .kbs-reel__btn--icon{width:44px;padding:0;justify-content:center}
 .kbs-reel__copy{display:grid;gap:18px;max-width:34em}
 .kbs-reel__copy>p{color:#c9c3b9;font-size:1.05rem}
 .kbs-reel__list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
-.kbs-reel__list li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:.97rem;color:#e4dfd6}
+.kbs-reel__list li{display:grid;grid-template-columns:6.6em 1fr;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:.97rem;color:#e4dfd6}
 .kbs-reel__list b{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-2);font-size:1rem}
 .kbs-reel__cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
 .kbs-reel__grid{grid-template-areas:"frame head" "frame body";grid-template-rows:auto auto;row-gap:18px}
@@ -70,7 +72,7 @@ function kbm_start_reel_inject( $html ) {
 	$section = '<section class="kbs-sec kbs-reel" id="studio" aria-labelledby="kbs-reel-h">
     <div class="kbs-wrap kbs-reel__grid">
       <div class="kbs-reel__frame">
-        <video id="kbs-reel-v" muted loop playsinline preload="none" poster="' . $poster . '" aria-label="Film: trening w studiu KB Motion, z napisami">
+        <video id="kbs-reel-v" muted loop playsinline preload="none" poster="' . $poster . '" aria-label="Film: oprowadzamy po studiu KB Motion">
           <source src="' . $mp4 . '" type="video/mp4">
         </video>
         <div class="kbs-reel__ctrl">
@@ -80,14 +82,14 @@ function kbm_start_reel_inject( $html ) {
       </div>
       <div class="kbs-reel__head">
         <p class="kbs-eyebrow">Zobacz studio</p>
-        <h2 id="kbs-reel-h">Tak trenuje się w KB Motion</h2>
+        <h2 id="kbs-reel-h">Wejdź z nami do studia</h2>
       </div>
       <div class="kbs-reel__copy">
-        <p>Siła, dynamika czy sylwetka: to trener dopasowuje trening do Ciebie, a nie odwrotnie. Zobacz salę przy Nyskiej 61A, zanim przyjdziesz na Sesję startową.</p>
+        <p>Minuta spaceru po KB Motion przy Nyskiej 61A. Zobacz, gdzie odbędzie się Twoja Sesja startowa, zanim przyjdziesz pierwszy raz. Włącz dźwięk, opowiadamy po drodze.</p>
         <ul class="kbs-reel__list">
-          <li><b>Siła</b><span>technika przed ciężarem, progres pod okiem trenera</span></li>
-          <li><b>Dynamika</b><span>przygotowanie motoryczne i praca nad szybkością</span></li>
-          <li><b>Sylwetka</b><span>plan pod Twój cel i Twój tydzień</span></li>
+          <li><b>Sprzęt</b><span>hantle, stojaki, ławki, kettlebelle i skrzynie</span></li>
+          <li><b>Przestrzeń</b><span>loftowa sala z cegłą i dużymi oknami</span></li>
+          <li><b>Zaplecze</b><span>szatnia i łazienka na miejscu</span></li>
         </ul>
         <div class="kbs-reel__cta">
           <a class="kbs-btn kbs-btn--gold" href="#zapis" data-cta="reel">Zarezerwuj Sesję startową</a>
