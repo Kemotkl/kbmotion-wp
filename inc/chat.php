@@ -238,7 +238,7 @@ add_action( 'rest_api_init', function () {
 			if ( ! kbm_opt( 'chat_enabled' ) ) {
 				return new WP_REST_Response( array( 'error' => 'disabled' ), 403 );
 			}
-			$ip  = sanitize_text_field( $_SERVER['REMOTE_ADDR'] ?? '' );
+			$ip  = kbm_client_ip();
 			$key = 'kbm_chat_' . md5( $ip );
 			$cnt = (int) get_transient( $key );
 			if ( $cnt >= 40 ) {

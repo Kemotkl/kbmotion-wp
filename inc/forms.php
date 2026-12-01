@@ -111,7 +111,7 @@ function kbm_handle_form( array $in ) {
 		return array( false, 'Formularz wygasł lub został wysłany zbyt szybko. Odśwież stronę i spróbuj ponownie.', 'token' );
 	}
 	// Rate limit: 5 submissions / 10 min per IP.
-	$ip  = sanitize_text_field( $_SERVER['REMOTE_ADDR'] ?? '' );
+	$ip  = kbm_client_ip();
 	$key = 'kbm_rl_' . md5( $ip );
 	$cnt = (int) get_transient( $key );
 	if ( $cnt >= 5 ) {
