@@ -246,9 +246,9 @@ function kbm_start_offer_choices() {
 }
 
 function kbm_start_offer( $html ) {
-	$ticket = '<aside class="kbs-ticket" aria-label="Jak zacząć w skrócie"><p class="kbs-eyebrow">Na start do wyboru</p><p class="kbs-ticket__price">0 zł <small>/ konsultacja</small></p><ul><li>Rozmowa o celu, zdrowiu i Twoim tygodniu</li><li>Dobór trenera do celu i godzin</li></ul><p class="kbs-ticket__note"><b style="color:#fff">Albo od razu 99 zł:</b> konsultacja + trening wdrożeniowy z trenerem, około 60 minut.</p></aside>';
+	$ticket = '<aside class="kbs-ticket" aria-label="Jak zacząć w skrócie"><p class="kbs-eyebrow">Na start do wyboru</p><p class="kbs-ticket__price">0 zł <small>/ konsultacja</small></p><ul><li>Rozmowa o Twoim celu</li><li>Rozmowa o zdrowiu i dawnych kontuzjach</li><li>Propozycja możliwych opcji treningu</li></ul><p class="kbs-ticket__note"><b style="color:#fff">Albo od razu 99 zł:</b> konsultacja + trening wdrożeniowy z trenerem, około 60 minut.</p></aside>';
 	$html   = preg_replace( '#<aside class="kbs-ticket".*?</aside>#s', $ticket, $html, 1 );
-	$promise = '<ul class="kbs-promise"><li><b>Dziś</b>oddzwonimy tego samego dnia</li><li><b>0 zł</b>bezpłatna konsultacja i dobór trenera</li><li><b>99 zł</b>od razu konsultacja + trening wdrożeniowy</li></ul>';
+	$promise = '<ul class="kbs-promise"><li><b>Dziś</b>oddzwonimy tego samego dnia</li><li><b>0 zł</b>bezpłatna konsultacja: cel, zdrowie i możliwe opcje</li><li><b>99 zł</b>od razu konsultacja + trening wdrożeniowy</li></ul>';
 	$html    = preg_replace( '#<ul class="kbs-promise">.*?</ul>#s', $promise, $html, 1 );
 	$html    = preg_replace( '#<title>[^<]*</title>#', '<title>Bezpłatna konsultacja lub trening wdrożeniowy 99 zł – trener personalny Wrocław | KB Motion</title>', $html, 1 );
 	$html    = preg_replace( '#(<meta name="description" content=")[^"]*(")#', '$1Zacznij w KB Motion od bezpłatnej konsultacji z trenerem albo od razu od konsultacji z treningiem wdrożeniowym za 99 zł. Studio przy ul. Nyskiej 61A, Wrocław Tarnogaj.$2', $html, 1 );
@@ -262,7 +262,7 @@ function kbm_start_offer( $html ) {
 		'<a class="kbs-btn kbs-btn--ghost" href="#jak-wyglada">Jak wygląda sesja</a>' => '<a class="kbs-btn kbs-btn--ghost" href="#jak-wyglada">Jak zaczynamy</a>',
 		'>Jak wygląda Sesja startowa</p>' => '>Jak zaczynamy</p>',
 		'<p>Zaczynamy od jednej sesji, a nie od pakietu. Po niej wiesz,' => '<p>Zaczynasz od bezpłatnej konsultacji albo od razu od konsultacji z treningiem wdrożeniowym za 99 zł, a nie od pakietu. Potem wiesz,',
-		'<h3>Rozmowa</h3><p>Cel, zdrowie, dawne kontuzje i to, ile masz czasu w tygodniu.</p>' => '<h3>Bezpłatna konsultacja</h3><p>Cel, zdrowie, dawne kontuzje i to, ile masz czasu w tygodniu. Za rozmowę nic nie płacisz.</p>',
+		'<h3>Rozmowa</h3><p>Cel, zdrowie, dawne kontuzje i to, ile masz czasu w tygodniu.</p>' => '<h3>Bezpłatna konsultacja</h3><p>Rozmowa o celu i zdrowiu, w tym o dawnych kontuzjach, a na koniec propozycja możliwych opcji. Za rozmowę nic nie płacisz.</p>',
 		'<span class="kbs-steps__time">ok. 45 min</span><h3>Pierwszy trening</h3><p>Dopasowany do Twojego poziomu.</p>' => '<span class="kbs-steps__time">ok. 45 min · 99 zł</span><h3>Trening wdrożeniowy</h3><p>Dopasowany do Twojego poziomu. Możesz go zrobić od razu po konsultacji, razem za 99 zł.</p>',
 		'<h3>Co po sesji? Start 30 dni</h3>' => '<h3>Co dalej? Start 30 dni</h3>',
 		'Większość osób przychodzi na Sesję startową po przerwie' => 'Większość osób przychodzi na konsultację po przerwie',
