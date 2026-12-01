@@ -57,11 +57,11 @@ function kbm_trainers_data() {
 		array( 'Tomasz Kluzek', 'Właściciel · trener personalny', 'redukcja, siła, dietetyka', 1, 2, 200, 'tr_tomasz' ),
 		array( 'Kasia Górecka', 'Treningi personalne', '', 0, 3, 200, 't_b' ),
 		array( 'Agata Szewczuk', 'Treningi personalne', 'trening siłowy, trójbój, dietetyka', 0, 4, 150, 'tr_agata_s' ),
-		array( 'Agata Kublicka', 'Zajęcia grupowe', '', 0, 5, 0, 't_d' ),
-		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 6, 200, 'studio9' ),
-		array( 'Gustave Cordonnier', 'Treningi personalne', '', 0, 7, 150, 't_a' ),
-		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 8, 150, 't_c' ),
-		array( 'Paweł', 'Treningi personalne', '', 0, 9, 150 ),
+		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 5, 200, 'studio9' ),
+		array( 'Gustave Cordonnier', 'Treningi personalne', '', 0, 6, 150, 't_a' ),
+		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 7, 150, 't_c' ),
+		array( 'Paweł', 'Treningi personalne', '', 0, 8, 150 ),
+		array( 'Agata Kublicka', 'Zajęcia grupowe', '', 0, 9, 0, 't_d' ),
 	);
 }
 
