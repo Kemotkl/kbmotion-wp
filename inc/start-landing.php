@@ -252,6 +252,8 @@ function kbm_start_offer( $html ) {
 	$html    = preg_replace( '#<ul class="kbs-promise">.*?</ul>#s', $promise, $html, 1 );
 	$html    = preg_replace( '#<title>[^<]*</title>#', '<title>Bezpłatna konsultacja lub trening wdrożeniowy 99 zł – trener personalny Wrocław | KB Motion</title>', $html, 1 );
 	$html    = preg_replace( '#(<meta name="description" content=")[^"]*(")#', '$1Zacznij w KB Motion od bezpłatnej konsultacji z trenerem albo od razu od konsultacji z treningiem wdrożeniowym za 99 zł. Studio przy ul. Nyskiej 61A, Wrocław Tarnogaj.$2', $html, 1 );
+	$html    = preg_replace( '#(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")#', '$1Bezpłatna konsultacja z trenerem albo od razu konsultacja z treningiem wdrożeniowym za 99 zł. KB Motion, ul. Nyska 61A, Wrocław Tarnogaj.$2', $html, 2 );
+	$html    = preg_replace( '#(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")#', '$1Bezpłatna konsultacja lub trening wdrożeniowy 99 zł | KB Motion$2', $html, 2 );
 	$html    = preg_replace( '#(<meta property="og:title" content=")[^"]*(")#', '$1Bezpłatna konsultacja lub trening wdrożeniowy 99 zł | KB Motion$2', $html, 1 );
 	$choice = '<div class="kbs-field kbs-field--full"><fieldset><legend>Na start wybieram</legend><div class="kbs-chips"><label class="kbs-chip"><input type="radio" name="start_option" value="Bezpłatna konsultacja" checked><span>Bezpłatna konsultacja</span></label><label class="kbs-chip"><input type="radio" name="start_option" value="Konsultacja + trening wdrożeniowy 99 zł"><span>Konsultacja + trening wdrożeniowy 99 zł</span></label></div></fieldset></div>';
 	return strtr( $html, array(
