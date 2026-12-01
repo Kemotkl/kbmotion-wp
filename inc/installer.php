@@ -831,6 +831,13 @@ function kbm_write_status() {
 		'domain_migrated' => get_option( 'kbm_domain_migrated_log', '' ),
 		'blog_public' => get_option( 'blog_public' ),
 		'applepay'    => get_option( 'kbm_applepay_result', '' ),
+		'chat'        => array(
+			'enabled' => (int) kbm_opt( 'chat_enabled' ),
+			'key_set' => kbm_opt( 'anthropic_key' ) ? 'yes' : 'no',
+			'model'   => kbm_opt( 'anthropic_model' ),
+			'keytest' => get_option( 'kbm_chat_keytest', '' ) ? array( 'time' => get_option( 'kbm_chat_keytest' )['time'] ?? '', 'ok' => ! empty( get_option( 'kbm_chat_keytest' )['ok'] ) ) : '',
+			'log'     => get_option( 'kbm_chat_log', array() ),
+		),
 		'php'         => PHP_VERSION,
 		'wp'          => get_bloginfo( 'version' ),
 	);

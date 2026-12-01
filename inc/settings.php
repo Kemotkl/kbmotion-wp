@@ -122,6 +122,9 @@ function kbm_settings_page() {
 					<?php elseif ( in_array( $key, array( 'anthropic_key', 'turnstile_secret' ), true ) ) : ?>
 						<input type="password" id="kbm-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="" class="regular-text" autocomplete="new-password" placeholder="<?php echo $val ? esc_attr( '•••••••• zapisany' ) : ''; ?>">
 						<p class="description">Pozostaw puste, aby zachować zapisaną wartość.</p>
+						<?php if ( 'anthropic_key' === $key && ( $kt = get_option( 'kbm_chat_keytest' ) ) ) : ?>
+							<p class="description" style="color:<?php echo ! empty( $kt['ok'] ) ? '#0a7d2c' : '#b32d2e'; ?>"><?php echo esc_html( ( ! empty( $kt['ok'] ) ? '✓ ' : '✗ ' ) . $kt['msg'] ); ?></p>
+						<?php endif; ?>
 					<?php else : ?>
 						<input type="text" id="kbm-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $val ); ?>" class="regular-text">
 					<?php endif; ?>

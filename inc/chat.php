@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 function kbm_knowledge() {
 	$k   = array();
-	$k[] = 'STUDIO: KB Motion – kameralne studio treningu personalnego, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Powierzchnia 250 m², strefa siłowa i sala fitness. Godziny: ' . kbm_opt( 'hours' ) . '. E-mail: ' . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? '. Telefon: ' . kbm_opt( 'phone' ) : '' ) . '. Wejście do studia na kod QR w aplikacji KB Motion (eFitness).';
+	$k[] = 'STUDIO: KB Motion – siłownia i studio treningu personalnego, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Powierzchnia 250 m², strefa siłowa i sala fitness. Godziny: ' . kbm_opt( 'hours' ) . '. E-mail: ' . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? '. Telefon: ' . kbm_opt( 'phone' ) : '' ) . '. Recepcji nie ma: z karnetem wchodzi się kodem QR z aplikacji KB Motion. Gdy drzwi się nie otwierają albo ktoś nie ma karnetu, instrukcja wejścia (jednorazowy kod, telefon do obsługi) jest na ' . kbm_url( 'instrukcja' ) . '.';
 	$k[] = 'ZAKUP: karnety, treningi i bufet kupuje się online na stronie (płatność kartą, BLIK, szybkim przelewem). Po zakupie karnetu obsługa aktywuje go w systemie klubowym i wysyła zaproszenie do aplikacji.';
 
 	if ( function_exists( 'wc_get_products' ) ) {
@@ -133,6 +133,47 @@ function kbm_chat_offline( $question ) {
 	return 'Chętnie pomogę! Mogę opowiedzieć o karnetach i cenach, treningach personalnych, trenerach, grafiku zajęć i bufecie. Jeśli wolisz porozmawiać z człowiekiem, napisz do nas na ' . kbm_opt( 'email' ) . ' albo zostaw wiadomość w formularzu kontaktowym.';
 }
 
+/** Technical log of the last API calls for diagnostics (no message content, no visitor data). */
+function kbm_chat_log( $mode, $code, $info = '', $usage = array(), $model = '' ) {
+	$log   = (array) get_option( 'kbm_chat_log', array() );
+	$log[] = array(
+		't'     => gmdate( 'c' ),
+		'mode'  => $mode,
+		'code'  => (int) $code,
+		'info'  => substr( (string) $info, 0, 60 ),
+		'model' => $model,
+		'in'    => (int) ( $usage['input_tokens'] ?? 0 ),
+		'cache' => (int) ( $usage['cache_read_input_tokens'] ?? 0 ),
+		'out'   => (int) ( $usage['output_tokens'] ?? 0 ),
+	);
+	update_option( 'kbm_chat_log', array_slice( $log, -10 ), false );
+}
+
+/** Small live request used to check a freshly saved key. Returns array( ok, message ). */
+function kbm_chat_test_key() {
+	if ( ! kbm_opt( 'anthropic_key' ) ) {
+		return array( false, 'Brak klucza.' );
+	}
+	list( $text, $mode ) = kbm_chat_reply( array( array( 'role' => 'user', 'content' => 'Podaj adres studia w jednym zdaniu.' ) ) );
+	$log  = (array) get_option( 'kbm_chat_log', array() );
+	$last = $log ? end( $log ) : array();
+	if ( 'ai' === $mode ) {
+		return array( true, 'Klucz działa. Testowa odpowiedź: ' . mb_substr( $text, 0, 200 ) );
+	}
+	$why = array( 401 => 'klucz jest nieprawidłowy', 403 => 'klucz nie ma uprawnień', 404 => 'model niedostępny dla tego konta', 429 => 'limit zapytań lub brak środków', 400 => 'błąd zapytania (sprawdź saldo kredytów w Console)' );
+	$c   = (int) ( $last['code'] ?? 0 );
+	return array( false, 'Klucz nie działa: ' . ( $why[ $c ] ?? 'błąd połączenia' ) . ' (kod ' . $c . ( ! empty( $last['info'] ) ? ', ' . $last['info'] : '' ) . ').' );
+}
+
+/* After the settings are saved with a new key (or model), test it once and keep the result for the settings page. */
+add_action( 'update_option_kbm_settings', function ( $old, $new ) {
+	$old = (array) $old;
+	$new = (array) $new;
+	if ( ( $new['anthropic_key'] ?? '' ) && ( ( $old['anthropic_key'] ?? '' ) !== $new['anthropic_key'] || ( $old['anthropic_model'] ?? '' ) !== ( $new['anthropic_model'] ?? '' ) ) ) {
+		update_option( 'kbm_chat_keytest', array_merge( array( 'time' => gmdate( 'c' ) ), array_combine( array( 'ok', 'msg' ), kbm_chat_test_key() ) ), false );
+	}
+}, 10, 2 );
+
 function kbm_chat_reply( array $messages ) {
 	$key = kbm_opt( 'anthropic_key' );
 	if ( ! $key ) {
@@ -142,7 +183,8 @@ function kbm_chat_reply( array $messages ) {
 	$body = array(
 		'model'         => kbm_opt( 'anthropic_model' ) ?: 'claude-opus-5-5',
 		'max_tokens'    => 1024,
-		'system'        => kbm_chat_system_prompt(),
+		// Prompt caching: the long knowledge block is identical for every visitor until prices/stock change.
+		'system'        => array( array( 'type' => 'text', 'text' => kbm_chat_system_prompt(), 'cache_control' => array( 'type' => 'ephemeral' ) ) ),
 		'messages'      => $messages,
 		'output_config' => array( 'effort' => 'low' ),
 		'fallbacks'     => 'default',
@@ -158,6 +200,7 @@ function kbm_chat_reply( array $messages ) {
 		'body'    => wp_json_encode( $body ),
 	) );
 	if ( is_wp_error( $resp ) ) {
+		kbm_chat_log( 'error', 0, $resp->get_error_code() );
 		$last = end( $messages );
 		return array( kbm_chat_offline( $last['content'] ), 'error' );
 	}
@@ -165,9 +208,11 @@ function kbm_chat_reply( array $messages ) {
 	$json = json_decode( wp_remote_retrieve_body( $resp ), true );
 	if ( 200 !== $code || ! is_array( $json ) ) {
 		error_log( 'KB Motion chat API error ' . $code . ': ' . wp_remote_retrieve_body( $resp ) );
+		kbm_chat_log( 'error', $code, is_array( $json ) ? ( $json['error']['type'] ?? '' ) : 'bad_json' );
 		$last = end( $messages );
 		return array( kbm_chat_offline( $last['content'] ), 'error' );
 	}
+	kbm_chat_log( 'ai', 200, (string) ( $json['stop_reason'] ?? '' ), $json['usage'] ?? array(), (string) ( $json['model'] ?? '' ) );
 	if ( 'refusal' === ( $json['stop_reason'] ?? '' ) ) {
 		return array( 'Na to pytanie nie odpowiem w czacie. Napisz do nas na ' . kbm_opt( 'email' ) . ', a zespół KB Motion chętnie pomoże.', 'refusal' );
 	}
