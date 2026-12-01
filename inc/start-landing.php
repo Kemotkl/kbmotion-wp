@@ -19,10 +19,11 @@ function kbm_start_landing_filter( $html ) {
 	$html = kbm_start_photos( $html );
 	$html = kbm_start_instagram( $html );
 	$html = kbm_start_team( $html );
+	$html = kbm_start_offer( $html );
 	return strtr( $html, array(
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
-		'<a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od sesji</a>' => '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="kbs-btn kbs-btn--gold" href="' . esc_url( $buy ) . '" data-cta="start30">Kup Start 30 dni</a><a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od sesji</a></div>',
+		'<a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od sesji</a>' => '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="kbs-btn kbs-btn--gold" href="' . esc_url( $buy ) . '" data-cta="start30">Kup Start 30 dni</a><a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od konsultacji</a></div>',
 	) );
 }
 
@@ -88,14 +89,14 @@ function kbm_start_reel_inject( $html ) {
         <h2 id="kbs-reel-h">Wejdź z nami do studia</h2>
       </div>
       <div class="kbs-reel__copy">
-        <p>Minuta spaceru po KB Motion przy Nyskiej 61A. Zobacz, gdzie odbędzie się Twoja Sesja startowa, zanim przyjdziesz pierwszy raz. Włącz dźwięk, opowiadamy po drodze.</p>
+        <p>Minuta spaceru po KB Motion przy Nyskiej 61A. Zobacz, gdzie będziesz trenować, zanim przyjdziesz pierwszy raz. Włącz dźwięk, opowiadamy po drodze.</p>
         <ul class="kbs-reel__list">
           <li><b>Sprzęt</b><span>hantle, stojaki, ławki, kettlebelle i skrzynie</span></li>
           <li><b>Przestrzeń</b><span>loftowa sala z cegłą i dużymi oknami</span></li>
           <li><b>Zaplecze</b><span>szatnia i łazienka na miejscu</span></li>
         </ul>
         <div class="kbs-reel__cta">
-          <a class="kbs-btn kbs-btn--gold" href="#zapis" data-cta="reel">Zarezerwuj Sesję startową</a>
+          <a class="kbs-btn kbs-btn--gold" href="#zapis" data-cta="reel">Umów konsultację</a>
         </div>
       </div>
     </div>
@@ -237,3 +238,62 @@ function kbm_start_team( $html ) {
 ';
 	return str_replace( $css_at, $css_at . $css, $html );
 }
+
+
+/* Offer (Tomasz, 2026-12-01): free consultation, or straight away consultation + onboarding training for 99 zł. */
+function kbm_start_offer_choices() {
+	return array( 'Bezpłatna konsultacja', 'Konsultacja + trening wdrożeniowy 99 zł' );
+}
+
+function kbm_start_offer( $html ) {
+	$ticket = '<aside class="kbs-ticket" aria-label="Jak zacząć w skrócie"><p class="kbs-eyebrow">Na start do wyboru</p><p class="kbs-ticket__price">0 zł <small>/ konsultacja</small></p><ul><li>Rozmowa o celu, zdrowiu i Twoim tygodniu</li><li>Dobór trenera do celu i godzin</li></ul><p class="kbs-ticket__note"><b style="color:#fff">Albo od razu 99 zł:</b> konsultacja + trening wdrożeniowy z trenerem, około 60 minut.</p></aside>';
+	$html   = preg_replace( '#<aside class="kbs-ticket".*?</aside>#s', $ticket, $html, 1 );
+	$promise = '<ul class="kbs-promise"><li><b>Dziś</b>oddzwonimy tego samego dnia</li><li><b>0 zł</b>bezpłatna konsultacja i dobór trenera</li><li><b>99 zł</b>od razu konsultacja + trening wdrożeniowy</li></ul>';
+	$html    = preg_replace( '#<ul class="kbs-promise">.*?</ul>#s', $promise, $html, 1 );
+	$html    = preg_replace( '#<title>[^<]*</title>#', '<title>Bezpłatna konsultacja lub trening wdrożeniowy 99 zł – trener personalny Wrocław | KB Motion</title>', $html, 1 );
+	$html    = preg_replace( '#(<meta name="description" content=")[^"]*(")#', '$1Zacznij w KB Motion od bezpłatnej konsultacji z trenerem albo od razu od konsultacji z treningiem wdrożeniowym za 99 zł. Studio przy ul. Nyskiej 61A, Wrocław Tarnogaj.$2', $html, 1 );
+	$html    = preg_replace( '#(<meta property="og:title" content=")[^"]*(")#', '$1Bezpłatna konsultacja lub trening wdrożeniowy 99 zł | KB Motion$2', $html, 1 );
+	$choice = '<div class="kbs-field kbs-field--full"><fieldset><legend>Na start wybieram</legend><div class="kbs-chips"><label class="kbs-chip"><input type="radio" name="start_option" value="Bezpłatna konsultacja" checked><span>Bezpłatna konsultacja</span></label><label class="kbs-chip"><input type="radio" name="start_option" value="Konsultacja + trening wdrożeniowy 99 zł"><span>Konsultacja + trening wdrożeniowy 99 zł</span></label></div></fieldset></div>';
+	return strtr( $html, array(
+		'Sesja startowa w KB Motion: 60 minut z trenerem: rozmowa, pierwszy trening, a po treningu konkretny plan działania.' => 'Zacznij od bezpłatnej konsultacji z trenerem albo od razu umów konsultację z treningiem wdrożeniowym za 99 zł.',
+		'data-cta="hero">Zarezerwuj Sesję startową</a>' => 'data-cta="hero">Umów konsultację</a>',
+		'<a class="kbs-btn kbs-btn--ghost" href="#jak-wyglada">Jak wygląda sesja</a>' => '<a class="kbs-btn kbs-btn--ghost" href="#jak-wyglada">Jak zaczynamy</a>',
+		'>Jak wygląda Sesja startowa</p>' => '>Jak zaczynamy</p>',
+		'<p>Zaczynamy od jednej sesji, a nie od pakietu. Po niej wiesz,' => '<p>Zaczynasz od bezpłatnej konsultacji albo od razu od konsultacji z treningiem wdrożeniowym za 99 zł, a nie od pakietu. Potem wiesz,',
+		'<h3>Rozmowa</h3><p>Cel, zdrowie, dawne kontuzje i to, ile masz czasu w tygodniu.</p>' => '<h3>Bezpłatna konsultacja</h3><p>Cel, zdrowie, dawne kontuzje i to, ile masz czasu w tygodniu. Za rozmowę nic nie płacisz.</p>',
+		'<span class="kbs-steps__time">ok. 45 min</span><h3>Pierwszy trening</h3><p>Dopasowany do Twojego poziomu.</p>' => '<span class="kbs-steps__time">ok. 45 min · 99 zł</span><h3>Trening wdrożeniowy</h3><p>Dopasowany do Twojego poziomu. Możesz go zrobić od razu po konsultacji, razem za 99 zł.</p>',
+		'<h3>Co po sesji? Start 30 dni</h3>' => '<h3>Co dalej? Start 30 dni</h3>',
+		'Większość osób przychodzi na Sesję startową po przerwie' => 'Większość osób przychodzi na konsultację po przerwie',
+		'<summary>Co dostanę po sesji?</summary>' => '<summary>Co dostanę po treningu wdrożeniowym?</summary>',
+		'<p>Nie. Sesja startowa to jednorazowe 99 zł.</p>' => '<p>Nie. Konsultacja jest bezpłatna, a konsultacja z treningiem wdrożeniowym to jednorazowe 99 zł.</p>',
+		'Przed sesją wyślemy SMS' => 'Przed spotkaniem wyślemy SMS',
+		'<p class="kbs-eyebrow">Zapis na Sesję startową</p>' => '<p class="kbs-eyebrow">Zapis na konsultację</p>',
+		'<h3>Zarezerwuj Sesję startową</h3>' => '<h3>Umów konsultację</h3>',
+		'<div class="kbs-field kbs-field--full"><label for="kbs-goal">' => $choice . '<div class="kbs-field kbs-field--full"><label for="kbs-goal">',
+		'<button class="kbs-btn" type="submit">Zarezerwuj Sesję startową</button>' => '<button class="kbs-btn" type="submit">Umów konsultację</button>',
+		'w celu umówienia Sesji startowej.' => 'w celu umówienia konsultacji.',
+		'<p><b>Sesja startowa 99 zł</b><br>60 min · plan po treningu</p>' => '<p><b>Konsultacja 0 zł</b><br>albo z treningiem wdrożeniowym 99 zł</p>',
+	) );
+}
+
+/* The landing's form handler (mu-plugin) knows nothing about the choice: add it to the lead and the staff e-mail. */
+function kbm_start_offer_posted() {
+	$v = isset( $_POST['start_option'] ) ? sanitize_text_field( wp_unslash( $_POST['start_option'] ) ) : '';
+	return in_array( $v, kbm_start_offer_choices(), true ) ? $v : '';
+}
+add_filter( 'wp_insert_post_data', function ( $data ) {
+	$c = kbm_start_offer_posted();
+	if ( $c && 'kbm_lead' === ( $data['post_type'] ?? '' ) && false !== strpos( (string) $data['post_title'], '(landing /start)' ) ) {
+		$data['post_title']   = str_replace( 'Sesja startowa 99 zł', $c, $data['post_title'] );
+		$data['post_content'] = 'Wybór: ' . $c . "\n" . $data['post_content'];
+	}
+	return $data;
+} );
+add_filter( 'wp_mail', function ( $args ) {
+	$c = kbm_start_offer_posted();
+	if ( $c && false !== strpos( (string) ( $args['subject'] ?? '' ), '(landing /start)' ) ) {
+		$args['subject'] = str_replace( 'Sesja startowa 99 zł', $c, $args['subject'] );
+		$args['message'] = 'Wybór: ' . $c . "\n" . $args['message'];
+	}
+	return $args;
+} );
