@@ -212,8 +212,9 @@ function kbm_start_team( $html ) {
 		return $html;
 	}
 	$extra = array(
-		array( 'Patryk Górecki', 'studio9', 'Sylwetka, trening siłowy, dietetyka · 18 lat doświadczenia' ),
 		array( 'Kasia Górecka', 't_b', 'Trening dla kobiet, zdrowe nawyki, siła' ),
+		array( 'Agata Szewczuk', 'tr_agata_s', 'Trening siłowy, trójbój siłowy, dietetyka' ),
+		array( 'Patryk Górecki', 'studio9', 'Sylwetka, trening siłowy, dietetyka · 18 lat doświadczenia' ),
 		array( 'Gustave Cordonnier', 't_a', 'Sporty walki, kalistenika, trening funkcjonalny' ),
 		array( 'Aleksander Przychodzeń', 't_c', 'Trening funkcjonalny, przygotowanie motoryczne' ),
 	);

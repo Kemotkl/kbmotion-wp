@@ -20,6 +20,19 @@ Daję Ci bezpieczną przestrzeń, w której:
 Wierzę, że ruch ma dawać radość, wspierać zdrowie i pomóc odzyskać spokój w głowie.
 Prawdziwa zmiana to nie tylko to, co widzisz w lustrze, ale też to, jak myślisz o sobie i swoim ciele na co dzień.
 TXT,
+		'Agata Szewczuk'     => <<<'TXT'
+Trenuję siłowo od około 10 lat, a swoje pierwsze starty w trójboju siłowym klasycznym miałam w 2020 roku.
+Ale nie zawsze tak było…
+Trening siłowy to dla mnie taka „supermoc”. Jako dziecko byłam najsłabsza we wszystkich możliwych sportach, ale kiedy zaczęłam budować mięśnie i świadomość własnego ciała, okazało się, że inne aktywności stają się łatwiejsze.
+Dlatego zapraszam Cię, jeśli Ty również chcesz:
+* wzmocnić swoje ciało,
+* poprawić sylwetkę,
+* budować mięśnie,
+* zwiększyć siłę,
+* lub po prostu lepiej się poczuć.
+Z wykształcenia jestem mgr Żywienia Człowieka i Dietetyki, dlatego zawsze chętnie odpowiem również na pytania związane z dietetyką. Jeśli potrzebujesz konsultacji lub planu żywieniowego, możesz liczyć na moje indywidualne i zdroworozsądkowe podejście.
+Poza siłownią można spotkać mnie na ściance wspinaczkowej lub na hamaku aerialowym.
+TXT,
 		'Patryk Górecki'     => <<<'TXT'
 Sport jest obecny w moim życiu od 13. roku życia.
 Swoją drogę rozpocząłem od boksu, a z czasem to trening siłowy stał się moją największą pasją i zaprowadził mnie na scenę kulturystyczną. To właśnie sport nauczył mnie dyscypliny, konsekwencji i wytrwałości – wartości, które dziś stanowią fundament mojej pracy z podopiecznymi.
