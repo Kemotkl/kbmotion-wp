@@ -122,6 +122,7 @@ function kbm_pages_content() {
 		'is-sand'
 	);
 	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
+	$k .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$k .= kbm_section(
 		kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Trenujesz z trenerem?</p><h2>Treningi personalne od 150 zł</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Cena kolejnych treningów zależy od trenera (150 lub 200 zł), a pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Do treningów potrzebny jest karnet, najlepiej Siłownia z trenerem.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz treningi personalne</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja online 0 zł</a></div></div>' )
 	);
@@ -184,9 +185,10 @@ function kbm_pages_content() {
 	$g  = kbm_section(
 		kbm_head( 'Zajęcia grupowe · ul. Nyska 61A', 'Grafik zajęć grupowych', 'Małe grupy, uważny instruktor i miejsce, które rezerwujesz w aplikacji. Na zajęcia wchodzisz z karnetem na 4 lub 8 wejść albo z wejściem jednorazowym.', false, 'h1' )
 		. kbm_sc( '[kbm_schedule]' )
-		. kbm_html( '<p style="margin-top:24px">Grafik pokazuje stały plan tygodnia. Wolne miejsca i ewentualne zmiany sprawdzisz w aplikacji KB Motion. Opisy zajęć, ceny i zasady zapisów znajdziesz na stronie <a href="/zajecia-grupowe/">zajęcia grupowe</a>.</p>' ),
+		. kbm_html( '<p style="margin-top:24px">Grafik pokazuje stały plan tygodnia. Wolne miejsca i ewentualne zmiany sprawdzisz w aplikacji klubowej. Opisy zajęć, ceny i zasady zapisów znajdziesz na stronie <a href="/zajecia-grupowe/">zajęcia grupowe</a>.</p>' ),
 		'is-sand'
 	);
+	$g .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$g .= kbm_section( kbm_head( 'Karnety na zajęcia', 'Wybierz pakiet wejść' ) . kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:zajecia-grupowe}},{{prod:wejscie-jednorazowe}}"]' ) );
 	$p['grafik-zajec'] = array( 'Grafik zajęć', $g, 'page-landing', 'Aktualny grafik zajęć KB Motion: dni, godziny i prowadzący. Zapisy w aplikacji, małe grupy, studio przy Nyskiej 61A na Krzykach.', 'Grafik zajęć grupowych – KB Motion Wrocław, Nyska 61A' );
 
@@ -238,16 +240,17 @@ function kbm_pages_content() {
 	);
 	$c .= kbm_section(
 		kbm_head( 'Wejście', 'Jak wejść do studia' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Otwierasz drzwi kodem QR z aplikacji KB Motion, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe: <a href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">odbierz je online</a>.</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Otwierasz drzwi kodem QR z aplikacji klubowej, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe: <a href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">odbierz je online</a>.</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
 		'is-sand'
 	);
+	$c .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['kontakt'] = array( 'Kontakt', $c, 'page-landing', 'KB Motion, ul. Nyska 61A, 50-505 Wrocław (Krzyki, Tarnogaj). Czynne codziennie 6–23. Telefon, e-mail, mapa i wskazówki dojazdu.', 'Kontakt i dojazd – KB Motion, Nyska 61A Wrocław' );
 
 	/* ---------------- INSTRUKCJA WEJŚCIA ---------------- */
 	$in  = kbm_section(
 		kbm_html( '<div class="kbm-entry">'
 			. '<header class="kbm-entry__head"><p class="kbm-eyebrow">ul. Nyska 61A · 6:00–23:00</p><h1>Instrukcja wejścia</h1></header>'
-			. '<div class="kbm-entry__pass"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm2 2h2v2h-2zm-6 2h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/></svg><div><h2>Masz aktywny karnet?</h2><p>Wejdź do studia kodem QR z aplikacji KB Motion.</p></div></div>'
+			. '<div class="kbm-entry__pass"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm2 2h2v2h-2zm-6 2h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/></svg><div><h2>Masz aktywny karnet?</h2><p>Wejdź do studia kodem QR z aplikacji klubowej.</p></div></div>'
 			. '<h2 class="kbm-entry__title">Drzwi są zamknięte?</h2><p class="kbm-entry__sub">Masz dwie możliwości:</p>'
 			. '<ol class="kbm-entry__opts">'
 			. '<li class="kbm-entry__opt is-gold"><span class="kbm-entry__num" aria-hidden="true">1</span><h3>Zamów jednorazową wejściówkę</h3><p>Kup wejściówkę na stronie, a otrzymasz jednorazowy kod dostępu do studia.</p><a class="kbm-btn kbm-btn--gold kbm-entry__cta" href="#wejsciowka"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5zm6 0v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2z"/></svg>Zamów wejściówkę</a></li>'
@@ -258,6 +261,7 @@ function kbm_pages_content() {
 			. '</ol></div>' ),
 		'is-sand kbm-entry-sec'
 	);
+	$in .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$in .= kbm_section(
 		kbm_html( '<div id="wejsciowka" class="kbm-entry-anchor"></div>' ) . kbm_head( 'Jednorazowa wejściówka', 'Zamów wejściówkę', 'Po opłaceniu zamówienia otrzymasz jednorazowy kod dostępu.', true )
 		. kbm_html( '<div class="kbm-entry-buy">' ) . kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:wejscie-jednorazowe}}"]' ) . kbm_html( '</div>' ),

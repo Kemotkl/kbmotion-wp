@@ -309,3 +309,32 @@ a.kbm-service-link:focus-visible{outline:2px solid var(--kbm-gold,#c8a25a);outli
 }
 .kbm-inline-cta .kbm-btn--gold{color:#111}
 a.kbm-btn--gold,a.kbm-btn--gold:visited,a.kbm-btn--gold:hover,.kbm-btn--gold:focus-visible{color:#111!important}
+
+/* Club app (eFitness) — 1.0.64 */
+.kbm-app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:#fff;color:var(--kbm-text);border:1px solid var(--kbm-line);border-radius:calc(var(--kbm-radius) + 6px);padding:clamp(22px,4vw,48px);box-shadow:0 24px 60px -34px rgba(0,0,0,.35)}
+.kbm-app h2{margin:.2em 0 .5em;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15}
+.kbm-app__txt>p{margin:0 0 1em;color:var(--kbm-muted)}
+.kbm-app__steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.kbm-app__steps li{display:flex;align-items:center;gap:12px;line-height:1.4}
+.kbm-app__steps b{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--kbm-gold);color:#111;font-size:.95rem}
+.kbm-app__side{display:grid;gap:12px;justify-items:stretch}
+.kbm-app__btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kbm-store{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border-radius:12px;background:#111;color:#fff!important;text-decoration:none!important;border:1px solid #111;transition:transform .2s var(--kbm-ease,ease),background .2s}
+.kbm-store:hover,.kbm-store:focus-visible{background:#2a2a2a;transform:translateY(-2px)}
+.kbm-store svg{flex:0 0 26px;width:26px;height:26px;fill:currentColor}
+.kbm-store span{display:grid;line-height:1.1;font-weight:700;font-size:1.1rem;white-space:nowrap}
+.kbm-store small{font-weight:500;font-size:.72rem;opacity:.8;letter-spacing:.02em}
+.kbm-app__hint{margin:0;font-size:.85rem;color:#5f5a52;text-align:center}
+.kbm-app__note{margin:0;padding:12px 14px;border-left:3px solid var(--kbm-gold);background:rgba(200,161,90,.12);border-radius:8px;font-size:.95rem;color:var(--kbm-text)}
+.kbm-app--compact{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.kbm-app__lead{margin:0}
+.is-dark .kbm-app{border-color:transparent}
+.kbm-contact__app{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kbm-contact__app a{text-decoration:underline;text-underline-offset:3px}
+.kbm-contact__app a:hover{color:var(--kbm-gold)}
+.kbm-contact__app i{font-style:normal;opacity:.6}
+.kbm-contact__note{font-size:.85rem;opacity:.75}
+@media (max-width:820px){.kbm-app{grid-template-columns:1fr}}
+@media (max-width:420px){.kbm-app__btns{grid-template-columns:1fr}}
+.kbm-app .kbm-eyebrow,.kbm-app p.kbm-eyebrow{color:#8a6a2f!important}
+.kbm-app__txt>p:not(.kbm-eyebrow){color:#5f5a52}

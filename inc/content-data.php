@@ -84,7 +84,7 @@ function kbm_products_data() {
 		array( 'slug' => 'zajecia-grupowe', 'name' => 'Zajęcia grupowe', 'cat' => 'karnety', 'type' => 'variable', 'order' => 3, 'sold_ind' => 1, 'attr' => 'Wejścia',
 			'vars' => array( array( '4 wejścia w miesiącu', 149, '' ), array( '8 wejść w miesiącu', 279, '' ) ),
 			'short' => $ul( array( 'Zapisy na zajęcia w aplikacji', 'Małe grupy i uważny instruktor', 'Ważny 1 miesiąc' ) ),
-			'desc' => '<p>Karnet miesięczny na zajęcia grupowe: cztery lub osiem wejść w miesiącu. Miejsca rezerwujesz w aplikacji KB Motion.</p>' ),
+			'desc' => '<p>Karnet miesięczny na zajęcia grupowe: cztery lub osiem wejść w miesiącu. Miejsca rezerwujesz w aplikacji klubowej.</p>' ),
 		array( 'slug' => 'silownia-4-wejscia', 'name' => 'Siłownia 4 wejścia w miesiącu', 'cat' => 'karnety', 'type' => 'simple', 'price' => 149, 'unit' => '/ mies.', 'order' => 4, 'sold_ind' => 1,
 			'short' => $ul( array( '4 wejścia na siłownię w miesiącu', 'Tylko na treningi personalne z trenerem', 'Najtańszy dostęp do pakietu treningów' ) ),
 			'desc' => '<p>Karnet umożliwiający wejście i korzystanie z siłowni cztery razy w miesiącu, przeznaczony wyłącznie na treningi personalne z trenerem.</p>' ),
@@ -119,7 +119,7 @@ function kbm_products_data() {
 			'desc' => '<p>Pakiet 10 treningów personalnych dla dwóch osób z trenerem klubowym. Warunki są takie same jak w pakiecie dla jednej osoby: trenera dobiera klub, dopasowując go do Waszego celu i dostępnych terminów. Każda z osób potrzebuje aktywnego karnetu (np. Siłownia z trenerem). Jeśli chcecie trenować z konkretną osobą, wybierzcie pojedynczy trening personalny dla dwóch osób z wybranym trenerem.</p>' ),
 		array( 'slug' => 'start-30-dni', 'name' => 'Start 30 dni', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 1390, 'unit' => '', 'order' => 7, 'sold_ind' => 1, 'cta' => 'Kup Start 30 dni',
 			'short' => $ul( array( '8 treningów personalnych 1:1', 'Miesiąc karnetu Siłownia z trenerem w cenie', 'Plan na dni bez trenera', 'Pomiary na koniec' ) ),
-			'desc' => '<p>Start 30 dni to najprostszy sposób, żeby wejść w regularny trening. W pakiecie dostajesz 8 treningów personalnych 1:1, miesiąc karnetu Siłownia z trenerem, plan na dni bez trenera oraz pomiary na koniec, żeby zobaczyć efekty. Trenera dobieramy do Twojego celu i dostępnych godzin. Po zakupie aktywujemy karnet w aplikacji KB Motion, a pierwszy termin ustalamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
+			'desc' => '<p>Start 30 dni to najprostszy sposób, żeby wejść w regularny trening. W pakiecie dostajesz 8 treningów personalnych 1:1, miesiąc karnetu Siłownia z trenerem, plan na dni bez trenera oraz pomiary na koniec, żeby zobaczyć efekty. Trenera dobieramy do Twojego celu i dostępnych godzin. Po zakupie aktywujemy karnet w aplikacji klubowej, a pierwszy termin ustalamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
 
 		/* ----- Bufet ----- */
 		array( 'slug' => 'woda-naleczowianka-niegazowana-0-5-l', 'name' => 'Woda Nałęczowianka niegazowana 0,5 l', 'cat' => 'napoje', 'type' => 'simple', 'price' => 4, 'img' => 'p_woda05', 'stock' => 10, 'deposit' => 1, 'order' => 1,

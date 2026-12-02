@@ -51,7 +51,7 @@ function kbm_service_pages() {
 	);
 	$s .= kbm_section(
 		kbm_head( 'Bez kolejki do recepcji', 'Jak działa wejście bez recepcji' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Kupujesz karnet online</h3><p>Płacisz kartą albo BLIK-iem. Potwierdzenie przychodzi na e-mail.</p></div><div class="kbm-step kbm-reveal"><h3>Aktywujemy aplikację</h3><p>Zwykle tego samego dnia dostajesz dostęp w aplikacji KB Motion.</p></div><div class="kbm-step kbm-reveal"><h3>Wchodzisz kodem</h3><p>Przy drzwiach pokazujesz kod QR z telefonu i jesteś w środku. Gdyby coś nie zadziałało, pomoże <a href="/instrukcja/">instrukcja wejścia</a>.</p></div></div>'
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Kupujesz karnet online</h3><p>Płacisz kartą albo BLIK-iem. Potwierdzenie przychodzi na e-mail.</p></div><div class="kbm-step kbm-reveal"><h3>Aktywujemy aplikację</h3><p>Zwykle tego samego dnia dostajesz dostęp w aplikacji klubowej.</p></div><div class="kbm-step kbm-reveal"><h3>Wchodzisz kodem</h3><p>Przy drzwiach pokazujesz kod QR z telefonu i jesteś w środku. Gdyby coś nie zadziałało, pomoże <a href="/instrukcja/">instrukcja wejścia</a>.</p></div></div>'
 			. '<p class="kbm-lead" style="margin-top:28px">To nie jest siłownia 24/7. Studio jest otwarte codziennie od 6:00 do 23:00, także w weekendy: rano zdążysz przed pracą, a wieczorem po wszystkich obowiązkach.</p>' ),
 		'is-sand'
 	);
@@ -89,19 +89,20 @@ function kbm_service_pages() {
 	);
 	$z .= kbm_section(
 		kbm_head( 'Zajęcia', 'Jakie zajęcia prowadzimy' )
-		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><h3>Przygotowanie do zawodów HYROX</h3><p>55 minut przygotowania do zawodów HYROX: wytrzymałość i siła w jednym, praca na stacjach przeplatana biegiem. Dla osób, które chcą się porządnie zmęczyć, ale pod okiem prowadzącej, która pilnuje techniki. Każde ćwiczenie ma łatwiejszą wersję.</p></div><div class="kbm-feature kbm-reveal"><h3>Małe grupy</h3><p>W kameralnej sali prowadząca widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji KB Motion, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
+		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><h3>Przygotowanie do zawodów HYROX</h3><p>55 minut przygotowania do zawodów HYROX: wytrzymałość i siła w jednym, praca na stacjach przeplatana biegiem. Dla osób, które chcą się porządnie zmęczyć, ale pod okiem prowadzącej, która pilnuje techniki. Każde ćwiczenie ma łatwiejszą wersję.</p></div><div class="kbm-feature kbm-reveal"><h3>Małe grupy</h3><p>W kameralnej sali prowadząca widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji klubowej, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
 		. kbm_photo_strip( array( array( 'g_boxes', 'Skrzynie plyometryczne, piłki lekarskie i gumy na sali KB Motion' ), array( 'g_balls', 'Piłki lekarskie i worki treningowe w KB Motion' ), array( 'g_sled', 'Sanki treningowe i lina do battle rope w KB Motion' ) ) )
 	);
 	$z .= kbm_section(
-		kbm_html( '<div id="grafik"></div>' ) . kbm_head( 'Grafik', 'Grafik zajęć na ten tydzień', 'Zajęcia prowadzi Agata Kublicka. Aktualny grafik z wolnymi miejscami jest zawsze w aplikacji KB Motion.' )
+		kbm_html( '<div id="grafik"></div>' ) . kbm_head( 'Grafik', 'Grafik zajęć na ten tydzień', 'Zajęcia prowadzi Agata Kublicka. Aktualny grafik z wolnymi miejscami jest zawsze w aplikacji klubowej.' )
 		. kbm_sc( '[kbm_schedule]' ),
 		'is-sand'
 	);
 	$z .= kbm_section(
 		kbm_head( 'Zapisy', 'Jak się zapisać' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Wybierz karnet</h3><p>Karnet na 4 albo 8 wejść w miesiącu albo wejście jednorazowe na jedne zajęcia.</p></div><div class="kbm-step kbm-reveal"><h3>Dostań dostęp</h3><p>Po zakupie aktywujemy konto i wysyłamy zaproszenie do aplikacji KB Motion.</p></div><div class="kbm-step kbm-reveal"><h3>Zarezerwuj miejsce</h3><p>Wybierasz zajęcia w kalendarzu aplikacji i przychodzisz na Nyską 61A.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Wybierz karnet</h3><p>Karnet na 4 albo 8 wejść w miesiącu albo wejście jednorazowe na jedne zajęcia.</p></div><div class="kbm-step kbm-reveal"><h3>Dostań dostęp</h3><p>Po zakupie aktywujemy konto i wysyłamy zaproszenie do aplikacji klubowej.</p></div><div class="kbm-step kbm-reveal"><h3>Zarezerwuj miejsce</h3><p>Wybierasz zajęcia w kalendarzu aplikacji i przychodzisz na Nyską 61A.</p></div></div>' ),
 		'is-dark'
 	);
+	$z .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$z .= kbm_section(
 		kbm_html( '<div id="ceny-zajec"></div>' ) . kbm_head( 'Cennik', 'Ceny zajęć grupowych', 'Karnet na 4 wejścia w miesiącu kosztuje 149 zł, na 8 wejść 279 zł. Jednorazowe wejście na zajęcia to 45 zł.', true )
 		. kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:zajecia-grupowe}},{{prod:wejscie-jednorazowe}}"]' ),
@@ -191,13 +192,13 @@ function kbm_service_faq() {
 			array( 'Ile kosztuje karnet na siłownię?', 'Od 369 zł miesięcznie przy umowie na 12 miesięcy, 379 zł przy umowie na 6 miesięcy i 399 zł bez zobowiązań. Wejście jednorazowe kosztuje 49 zł.' ),
 			array( 'Czy jest tłoczno?', 'Nie. To kameralne studio o powierzchni 250 m², więc sprzęt jest zwykle wolny, a na sali panuje spokój.' ),
 			array( 'Czy przyjmujecie karty sportowe?', 'Na razie nie. Gdy to się zmieni, poinformujemy o tym na stronie i na Instagramie @kbmotionwroclaw.' ),
-			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze, jednorazowe wejście jest darmowe: odbierzesz je online w systemie klubowym KB Motion. Każde kolejne wejście jednorazowe na siłownię kosztuje 49 zł.' ),
+			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze, jednorazowe wejście jest darmowe: odbierzesz je online w systemie klubowym eFitness. Każde kolejne wejście jednorazowe na siłownię kosztuje 49 zł.' ),
 		),
 		'zajecia'  => array(
 			array( 'Czy dam radę jako osoba początkująca?', 'Tak. Grupy są małe, a prowadząca pokazuje łatwiejsze wersje ćwiczeń i pilnuje techniki każdej osoby.' ),
 			array( 'Co zabrać na zajęcia?', 'Wygodny strój, czyste buty sportowe na zmianę, ręcznik i wodę. Wodę i ręcznik kupisz też w bufecie.' ),
-			array( 'Czy mogę przyjść raz na próbę?', 'Tak. Pierwsze wejście na zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym KB Motion i zapiszesz się na wybrane zajęcia. Każde kolejne wejście jednorazowe kosztuje 45 zł.' ),
-			array( 'Jak zapisać się na zajęcia?', 'Kupujesz karnet albo wejście jednorazowe, dostajesz zaproszenie do aplikacji KB Motion i tam rezerwujesz miejsce.' ),
+			array( 'Czy mogę przyjść raz na próbę?', 'Tak. Pierwsze wejście na zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym eFitness i zapiszesz się na wybrane zajęcia. Każde kolejne wejście jednorazowe kosztuje 45 zł.' ),
+			array( 'Jak zapisać się na zajęcia?', 'Kupujesz karnet albo wejście jednorazowe, dostajesz zaproszenie do aplikacji klubowej i tam rezerwujesz miejsce.' ),
 		),
 		'bieganie' => array(
 			array( 'Czy muszę przychodzić do studia?', 'Trening siłowy odbywa się w studiu przy Nyskiej 61A, zwykle 1–2 razy w tygodniu. Biegasz po swojemu, a trener dopasowuje obciążenia do Twojego kalendarza.' ),
@@ -208,7 +209,7 @@ function kbm_service_faq() {
 		'kobiety'  => array(
 			array( 'Nigdy nie ćwiczyłam na siłowni. Od czego zacząć?', 'Od bezpłatnej konsultacji online albo konsultacji z pierwszym treningiem w studiu za 99 zł. Trener pokaże podstawowe ćwiczenia i powie, jak trenować dalej.' ),
 			array( 'Czy mogę trenować z trenerką?', 'Tak. Trenera wybierasz sama, przy zakupie treningu albo w formularzu rezerwacji.' ),
-			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym KB Motion.' ),
+			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym eFitness.' ),
 			array( 'Czy mogę trenować w ciąży albo po porodzie?', 'Zawsze najpierw skonsultuj to z lekarzem. Po jego zgodzie trener dopasuje ćwiczenia i obciążenia do Twojego samopoczucia.' ),
 		),
 	);

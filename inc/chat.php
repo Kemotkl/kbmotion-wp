@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 function kbm_knowledge() {
 	$k   = array();
-	$k[] = 'STUDIO: KB Motion – siłownia i studio treningu personalnego, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Powierzchnia 250 m², strefa siłowa i sala fitness. Godziny: ' . kbm_opt( 'hours' ) . '. E-mail: ' . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? '. Telefon: ' . kbm_opt( 'phone' ) : '' ) . '. Recepcji nie ma: z karnetem wchodzi się kodem QR z aplikacji KB Motion. Gdy drzwi się nie otwierają albo ktoś nie ma karnetu, instrukcja wejścia (jednorazowy kod, telefon do obsługi) jest na ' . kbm_url( 'instrukcja' ) . '.';
+	$k[] = 'STUDIO: KB Motion – siłownia i studio treningu personalnego, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Powierzchnia 250 m², strefa siłowa i sala fitness. Godziny: ' . kbm_opt( 'hours' ) . '. E-mail: ' . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? '. Telefon: ' . kbm_opt( 'phone' ) : '' ) . '. Recepcji nie ma: z karnetem wchodzi się kodem QR z aplikacji klubowej. Gdy drzwi się nie otwierają albo ktoś nie ma karnetu, instrukcja wejścia (jednorazowy kod, telefon do obsługi) jest na ' . kbm_url( 'instrukcja' ) . '.';
 	if ( kbm_phones() ) {
 		$tel = array();
 		foreach ( kbm_phones() as $ph ) {
@@ -17,6 +17,8 @@ function kbm_knowledge() {
 		}
 		$k[] = 'TELEFON: w razie pytań można śmiało dzwonić do właścicieli studia: ' . implode( ', ', $tel ) . '. Odbierają osobiście.';
 	}
+	$al  = kbm_app_links();
+	$k[] = 'APLIKACJA KLUBOWA: klub korzysta z aplikacji eFitness (iPhone: ' . $al['ios'] . ', Android: ' . $al['android'] . '). Po instalacji trzeba wybrać z listy klub KB Motion i zalogować się danymi z zaproszenia wysłanego po zakupie. W aplikacji jest kod QR do wejścia, zapisy na zajęcia i karnet.';
 	$k[] = 'ZAKUP: karnety, treningi i bufet kupuje się online na stronie (płatność kartą, BLIK, szybkim przelewem). Po zakupie karnetu obsługa aktywuje go w systemie klubowym i wysyła zaproszenie do aplikacji.';
 
 	if ( function_exists( 'wc_get_products' ) ) {
@@ -58,7 +60,7 @@ function kbm_knowledge() {
 		}
 		$k[] = "GRAFIK ZAJĘĆ GRUPOWYCH:\n" . implode( "\n", $rows );
 	} else {
-		$k[] = 'GRAFIK ZAJĘĆ GRUPOWYCH: aktualny grafik z wolnymi miejscami jest w aplikacji KB Motion (eFitness). Nie podawaj godzin zajęć, odeślij do grafiku.';
+		$k[] = 'GRAFIK ZAJĘĆ GRUPOWYCH: aktualny grafik z wolnymi miejscami jest w aplikacji klubowej eFitness. Nie podawaj godzin zajęć, odeślij do grafiku.';
 	}
 
 	$faq = array();
@@ -82,7 +84,7 @@ function kbm_chat_system_prompt() {
 		. "- Odpowiadaj po polsku (albo w języku rozmówcy), ciepło i konkretnie, w 2–5 krótkich zdaniach. Bez markdownu, nagłówków i tabel.\n"
 		. "- Opieraj się wyłącznie na wiedzy poniżej. Jeśli czegoś nie wiesz (np. parking, prysznice, konkretne terminy trenera), powiedz to wprost i zaproponuj telefon do Piotrka lub Tomasza (numery w wiedzy poniżej), formularz kontaktowy albo e-mail.\n"
 		. "- Gdy ktoś woli porozmawiać, sprawa jest pilna albo nietypowa, podaj oba numery telefonu i zachęć, żeby śmiało dzwonić.\n"
-		. "- Pomóż wybrać najlepszą opcję i zaproponuj następny krok: zakup karnetu, bezpłatną konsultację online, konsultację z treningiem w studiu (99 zł) albo rezerwację trenera. Konsultacja online jest bezpłatna, konsultacja w studiu jest zawsze płatna 99 zł i obejmuje pierwszy trening. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe: odbiera się je online w systemie klubowym KB Motion pod adresem " . kbm_free_entry_url() . " (podaj ten link). Podawaj ceny dokładnie tak, jak w cenniku.\n"
+		. "- Pomóż wybrać najlepszą opcję i zaproponuj następny krok: zakup karnetu, bezpłatną konsultację online, konsultację z treningiem w studiu (99 zł) albo rezerwację trenera. Konsultacja online jest bezpłatna, konsultacja w studiu jest zawsze płatna 99 zł i obejmuje pierwszy trening. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe: odbiera się je online w systemie klubowym eFitness pod adresem " . kbm_free_entry_url() . " (podaj ten link). Podawaj ceny dokładnie tak, jak w cenniku.\n"
 		. "- Nie udzielaj porad medycznych. Przy kontuzjach i chorobach zaproponuj konsultację z trenerem i ankietę PAR-Q.\n"
 		. "- Nie zbieraj danych osobowych w czacie. Do zapisu odsyłaj do formularza.\n\n"
 		. "WIEDZA O STUDIU:\n" . kbm_knowledge();

@@ -64,6 +64,14 @@ function kbm_free_entry_url() {
 	return trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kup-karnet';
 }
 
+/** eFitness member app (choose the club KB Motion from the list after installing). */
+function kbm_app_links() {
+	return array(
+		'ios'     => 'https://apps.apple.com/pl/app/efitnessapp/id1054978020',
+		'android' => 'https://play.google.com/store/apps/details?id=pl.efitness.mobile&hl=pl',
+	);
+}
+
 function kbm_phone_link() {
 	$p = kbm_opt( 'phone' );
 	return $p ? 'tel:' . preg_replace( '/[^0-9+]/', '', $p ) : '';
