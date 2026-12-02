@@ -303,30 +303,43 @@ add_filter( 'wp_mail', function ( $args ) {
 } );
 
 
-/* Owners' phone numbers on /start: next to the sign-up form and in the footer. */
+/* Owners' phone numbers on /start: a prominent contact card in the sign-up section, a call button in the mobile sticky bar, and the footer. */
 function kbm_start_call( $html ) {
 	$phones = kbm_phones();
 	if ( ! $phones || false !== strpos( $html, 'kbs-call' ) ) {
 		return $html;
 	}
-	$ico   = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
-	$tels  = '';
-	$foot  = array();
+	$ico  = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+	$tels = '';
+	$foot = array();
 	foreach ( $phones as $ph ) {
-		$tels  .= '<a class="kbs-call__tel" href="' . esc_attr( $ph['tel'] ) . '" data-cta="tel" aria-label="' . esc_attr( 'Zadzwoń: ' . $ph['who'] . ', ' . $ph['num'] ) . '">' . $ico . '<span><b>' . esc_html( $ph['who'] ) . '</b>' . esc_html( $ph['num'] ) . '</span></a>';
+		$tels  .= '<a class="kbs-call__tel" href="' . esc_attr( $ph['tel'] ) . '" data-cta="tel" aria-label="' . esc_attr( 'Zadzwoń: ' . $ph['who'] . ', ' . $ph['num'] ) . '">' . $ico . '<span><b>' . esc_html( $ph['who'] ) . ' · właściciel</b><strong>' . esc_html( $ph['num'] ) . '</strong></span></a>';
 		$foot[] = '<a href="' . esc_attr( $ph['tel'] ) . '">' . esc_html( $ph['who'] . ' ' . $ph['num'] ) . '</a>';
 	}
-	$css   = '<style>.kbs-call{display:grid;gap:12px;padding:20px 22px;border:1px solid rgba(200,161,90,.45);border-radius:14px;background:linear-gradient(135deg,rgba(200,161,90,.14),rgba(200,161,90,0) 65%)}'
-		. '.kbs-call p{color:#d8d2c8;font-size:.95rem;margin:0}.kbs-call p strong{color:#fff}'
-		. '.kbs-call__tels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}'
-		. '.kbs-call__tel{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:12px;color:#fff;text-decoration:none;min-width:0;transition:border-color .2s}'
-		. '.kbs-call__tel:hover,.kbs-call__tel:focus-visible{border-color:var(--gold)}'
-		. '.kbs-call__tel svg{flex:none;width:18px;height:18px;padding:10px;border-radius:50%;background:var(--gold);color:#111;box-sizing:content-box}'
-		. '.kbs-call__tel span{display:flex;flex-direction:column;line-height:1.25;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}'
-		. '.kbs-call__tel b{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:700}'
+	$css = '<style>'
+		. '.kbs-call{display:grid;gap:16px;padding:clamp(20px,3vw,28px);border:1.5px solid var(--gold);border-radius:18px;background:linear-gradient(140deg,rgba(200,161,90,.22),rgba(200,161,90,.04) 70%);box-shadow:0 18px 50px rgba(0,0,0,.35);scroll-margin-top:90px}'
+		. '.kbs-call__head{display:grid;gap:6px}'
+		. '.kbs-call__head .kbs-eyebrow{margin:0}'
+		. '.kbs-call__head h3{margin:0;color:#fff;font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.05;letter-spacing:.01em}'
+		. '.kbs-call__head p{margin:0;color:#d8d2c8;font-size:.98rem}'
+		. '.kbs-call__tels{display:grid;gap:12px}'
+		. '.kbs-call__tel{display:flex;align-items:center;gap:16px;min-height:76px;padding:12px 20px 12px 12px;border-radius:14px;background:var(--gold);color:#111;text-decoration:none;min-width:0;transition:transform .2s var(--ease),background .2s}'
+		. '.kbs-call__tel:hover,.kbs-call__tel:focus-visible{background:var(--gold-2);transform:translateY(-2px)}'
+		. '.kbs-call__tel:focus-visible{outline:2px solid #fff;outline-offset:3px}'
+		. '.kbs-call__tel svg{flex:none;width:22px;height:22px;padding:13px;border-radius:50%;background:#111;color:var(--gold-2);box-sizing:content-box}'
+		. '.kbs-call__tel span{display:flex;flex-direction:column;line-height:1.15;min-width:0}'
+		. '.kbs-call__tel b{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#3d3019}.kbs-call__tel strong{color:#111}'
+		. '.kbs-call__tel strong{font-family:var(--display);font-weight:600;font-size:clamp(1.45rem,2.6vw,1.75rem);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.02em}'
+		. '.kbs-sticky__tel{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-2);margin-left:auto}'
+		. '.kbs-sticky__tel svg{width:20px;height:20px}'
 		. '.kbs-foot a{white-space:nowrap}'
-		. '@media (max-width:400px){.kbs-call__tels{grid-template-columns:1fr}}</style>';
-	$block = $css . '<div class="kbs-call"><p><strong>Masz pytania?</strong> Śmiało dzwoń, odbieramy osobiście: Piotrek i Tomasz, właściciele studia.</p><div class="kbs-call__tels">' . $tels . '</div></div>' . "\n        ";
-	$html  = preg_replace( '#(<section class="kbs-sec" id="zapis">.*?)(<div class="kbs-loc">)#s', '$1' . str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $block ) . '$2', $html, 1 );
+		. '@media (max-width:380px){.kbs-call__tel{gap:12px;padding-right:14px}.kbs-call__tel strong{font-size:1.3rem}}'
+		. '</style>';
+	$card = $css . '<div class="kbs-call" id="kontakt"><div class="kbs-call__head"><p class="kbs-eyebrow">Kontakt bezpośredni</p><h3>Masz pytania? Śmiało dzwoń</h3><p>Odbieramy osobiście: Piotrek i Tomasz, właściciele KB Motion. Wolisz, żebyśmy to my zadzwonili? Zostaw numer w formularzu.</p></div><div class="kbs-call__tels">' . $tels . '</div></div>' . "\n        ";
+	$html = preg_replace_callback( '#(<section class="kbs-sec" id="zapis">.*?)(<ul class="kbs-promise">)#s', function ( $m ) use ( $card ) {
+		return $m[1] . $card . $m[2];
+	}, $html, 1 );
+	// Mobile sticky bar: a call button that jumps to the contact card.
+	$html = str_replace( '<a class="kbs-btn kbs-btn--gold" href="#zapis" data-cta="sticky">Zarezerwuj</a>', '<a class="kbs-sticky__tel" href="#kontakt" data-cta="sticky-tel" aria-label="Zadzwoń do nas: numery telefonów">' . $ico . '</a><a class="kbs-btn kbs-btn--gold" href="#zapis" data-cta="sticky">Zarezerwuj</a>', $html );
 	return str_replace( 'ul. Nyska 61A, Wrocław · kontakt@kbmotion.pl</span>', 'ul. Nyska 61A, Wrocław · ' . implode( ' · ', $foot ) . ' · kontakt@kbmotion.pl</span>', $html );
 }
