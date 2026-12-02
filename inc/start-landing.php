@@ -20,6 +20,7 @@ function kbm_start_landing_filter( $html ) {
 	$html = kbm_start_instagram( $html );
 	$html = kbm_start_team( $html );
 	$html = kbm_start_offer( $html );
+	$html = kbm_start_call( $html );
 	return strtr( $html, array(
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
@@ -300,3 +301,32 @@ add_filter( 'wp_mail', function ( $args ) {
 	}
 	return $args;
 } );
+
+
+/* Owners' phone numbers on /start: next to the sign-up form and in the footer. */
+function kbm_start_call( $html ) {
+	$phones = kbm_phones();
+	if ( ! $phones || false !== strpos( $html, 'kbs-call' ) ) {
+		return $html;
+	}
+	$ico   = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+	$tels  = '';
+	$foot  = array();
+	foreach ( $phones as $ph ) {
+		$tels  .= '<a class="kbs-call__tel" href="' . esc_attr( $ph['tel'] ) . '" data-cta="tel" aria-label="' . esc_attr( 'Zadzwoń: ' . $ph['who'] . ', ' . $ph['num'] ) . '">' . $ico . '<span><b>' . esc_html( $ph['who'] ) . '</b>' . esc_html( $ph['num'] ) . '</span></a>';
+		$foot[] = '<a href="' . esc_attr( $ph['tel'] ) . '">' . esc_html( $ph['who'] . ' ' . $ph['num'] ) . '</a>';
+	}
+	$css   = '<style>.kbs-call{display:grid;gap:12px;padding:20px 22px;border:1px solid rgba(200,161,90,.45);border-radius:14px;background:linear-gradient(135deg,rgba(200,161,90,.14),rgba(200,161,90,0) 65%)}'
+		. '.kbs-call p{color:#d8d2c8;font-size:.95rem;margin:0}.kbs-call p strong{color:#fff}'
+		. '.kbs-call__tels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}'
+		. '.kbs-call__tel{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:12px;color:#fff;text-decoration:none;min-width:0;transition:border-color .2s}'
+		. '.kbs-call__tel:hover,.kbs-call__tel:focus-visible{border-color:var(--gold)}'
+		. '.kbs-call__tel svg{flex:none;width:18px;height:18px;padding:10px;border-radius:50%;background:var(--gold);color:#111;box-sizing:content-box}'
+		. '.kbs-call__tel span{display:flex;flex-direction:column;line-height:1.25;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}'
+		. '.kbs-call__tel b{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:700}'
+		. '.kbs-foot a{white-space:nowrap}'
+		. '@media (max-width:400px){.kbs-call__tels{grid-template-columns:1fr}}</style>';
+	$block = $css . '<div class="kbs-call"><p><strong>Masz pytania?</strong> Śmiało dzwoń, odbieramy osobiście: Piotrek i Tomasz, właściciele studia.</p><div class="kbs-call__tels">' . $tels . '</div></div>' . "\n        ";
+	$html  = preg_replace( '#(<section class="kbs-sec" id="zapis">.*?)(<div class="kbs-loc">)#s', '$1' . str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $block ) . '$2', $html, 1 );
+	return str_replace( 'ul. Nyska 61A, Wrocław · kontakt@kbmotion.pl</span>', 'ul. Nyska 61A, Wrocław · ' . implode( ' · ', $foot ) . ' · kontakt@kbmotion.pl</span>', $html );
+}

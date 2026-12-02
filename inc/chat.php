@@ -10,6 +10,13 @@ defined( 'ABSPATH' ) || exit;
 function kbm_knowledge() {
 	$k   = array();
 	$k[] = 'STUDIO: KB Motion – siłownia i studio treningu personalnego, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Powierzchnia 250 m², strefa siłowa i sala fitness. Godziny: ' . kbm_opt( 'hours' ) . '. E-mail: ' . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? '. Telefon: ' . kbm_opt( 'phone' ) : '' ) . '. Recepcji nie ma: z karnetem wchodzi się kodem QR z aplikacji KB Motion. Gdy drzwi się nie otwierają albo ktoś nie ma karnetu, instrukcja wejścia (jednorazowy kod, telefon do obsługi) jest na ' . kbm_url( 'instrukcja' ) . '.';
+	if ( kbm_phones() ) {
+		$tel = array();
+		foreach ( kbm_phones() as $ph ) {
+			$tel[] = $ph['who'] . ( 'Piotrek' === $ph['who'] ? ' (Piotr Brzóstowicz' : ' (Tomasz Kluzek' ) . ', właściciel) ' . $ph['num'];
+		}
+		$k[] = 'TELEFON: w razie pytań można śmiało dzwonić do właścicieli studia: ' . implode( ', ', $tel ) . '. Odbierają osobiście.';
+	}
 	$k[] = 'ZAKUP: karnety, treningi i bufet kupuje się online na stronie (płatność kartą, BLIK, szybkim przelewem). Po zakupie karnetu obsługa aktywuje go w systemie klubowym i wysyła zaproszenie do aplikacji.';
 
 	if ( function_exists( 'wc_get_products' ) ) {
@@ -73,7 +80,8 @@ function kbm_chat_system_prompt() {
 	return "Jesteś asystentem na stronie KB Motion, kameralnego studia treningu personalnego we Wrocławiu. Rozmawiasz z osobami, które rozważają karnet lub trening personalny.\n\n"
 		. "Zasady:\n"
 		. "- Odpowiadaj po polsku (albo w języku rozmówcy), ciepło i konkretnie, w 2–5 krótkich zdaniach. Bez markdownu, nagłówków i tabel.\n"
-		. "- Opieraj się wyłącznie na wiedzy poniżej. Jeśli czegoś nie wiesz (np. parking, prysznice, konkretne terminy trenera), powiedz to wprost i zaproponuj kontakt przez formularz lub e-mail.\n"
+		. "- Opieraj się wyłącznie na wiedzy poniżej. Jeśli czegoś nie wiesz (np. parking, prysznice, konkretne terminy trenera), powiedz to wprost i zaproponuj telefon do Piotrka lub Tomasza (numery w wiedzy poniżej), formularz kontaktowy albo e-mail.\n"
+		. "- Gdy ktoś woli porozmawiać, sprawa jest pilna albo nietypowa, podaj oba numery telefonu i zachęć, żeby śmiało dzwonić.\n"
 		. "- Pomóż wybrać najlepszą opcję i zaproponuj następny krok: zakup karnetu, bezpłatną konsultację online, konsultację z treningiem w studiu (99 zł) albo rezerwację trenera. Konsultacja online jest bezpłatna, konsultacja w studiu jest zawsze płatna 99 zł i obejmuje pierwszy trening. Pierwsze wejście do klubu jest darmowe (umawia się je przez formularz kontaktowy). Podawaj ceny dokładnie tak, jak w cenniku.\n"
 		. "- Nie udzielaj porad medycznych. Przy kontuzjach i chorobach zaproponuj konsultację z trenerem i ankietę PAR-Q.\n"
 		. "- Nie zbieraj danych osobowych w czacie. Do zapisu odsyłaj do formularza.\n\n"

@@ -290,10 +290,42 @@ add_shortcode( 'kbm_contact', function () {
 	if ( $phone ) {
 		$html .= '<li><span class="kbm-contact__k">Telefon</span><a href="' . esc_attr( kbm_phone_link() ) . '">' . esc_html( $phone ) . '</a></li>';
 	}
+	if ( kbm_phones() ) {
+		$html .= '<li><span class="kbm-contact__k">Telefon · śmiało dzwoń</span><span class="kbm-contact__tels">';
+		foreach ( kbm_phones() as $ph ) {
+			$html .= '<a href="' . esc_attr( $ph['tel'] ) . '"><span>' . esc_html( $ph['who'] ) . '</span>' . esc_html( $ph['num'] ) . '</a>';
+		}
+		$html .= '</span></li>';
+	}
 	$html .= '<li><span class="kbm-contact__k">E-mail</span><a href="mailto:' . esc_attr( kbm_opt( 'email' ) ) . '">' . esc_html( kbm_opt( 'email' ) ) . '</a></li>';
 	$html .= '<li><span class="kbm-contact__k">Godziny</span><span>' . esc_html( kbm_opt( 'hours' ) ) . '</span></li>';
 	$html .= '</ul>';
 	return $html;
+} );
+
+/* "Masz pytania? Śmiało dzwoń" – owners' phone numbers. [kbm_call] (band) or [kbm_call variant="inline"|"faq"]. */
+function kbm_call_tel_html( $ph ) {
+	return '<a class="kbm-call__tel" href="' . esc_attr( $ph['tel'] ) . '" aria-label="' . esc_attr( 'Zadzwoń: ' . $ph['who'] . ', ' . $ph['num'] ) . '">'
+		. '<svg class="kbm-call__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
+		. '<span><b>' . esc_html( $ph['who'] ) . '</b><span>' . esc_html( $ph['num'] ) . '</span></span></a>';
+}
+
+add_shortcode( 'kbm_call', function ( $atts ) {
+	$atts   = shortcode_atts( array( 'variant' => 'band' ), $atts );
+	$phones = kbm_phones();
+	if ( ! $phones ) {
+		return '';
+	}
+	$tels = '<div class="kbm-call__tels">' . implode( '', array_map( 'kbm_call_tel_html', $phones ) ) . '</div>';
+	if ( 'inline' === $atts['variant'] ) {
+		return '<div class="kbm-call kbm-call--inline"><p class="kbm-call__lead"><strong>Wolisz porozmawiać?</strong> Śmiało dzwoń, odbieramy osobiście.</p>' . $tels . '</div>';
+	}
+	$faq  = 'faq' === $atts['variant'];
+	$text = 'Odbieramy osobiście: Piotrek i Tomasz, właściciele KB Motion. Pomożemy dobrać karnet, trenera albo pierwszy krok.';
+	if ( $faq ) {
+		$text .= ' Wolisz napisać? <a href="' . esc_url( kbm_url( 'kontakt' ) ) . '">Wyślij wiadomość</a>, odpowiemy zwykle w ciągu jednego dnia roboczego.';
+	}
+	return '<div class="kbm-call kbm-reveal"><div class="kbm-call__txt"><p class="kbm-eyebrow">' . ( $faq ? 'Masz inne pytanie?' : 'Masz pytania?' ) . '</p><h2>Śmiało dzwoń</h2><p>' . $text . '</p></div>' . $tels . '</div>';
 } );
 
 add_shortcode( 'kbm_map', function () {
@@ -358,6 +390,14 @@ add_filter( 'render_block_core/heading', function ( $html ) {
 add_filter( 'render_block', function ( $html, $block ) {
 	if ( 'core/template-part' === ( $block['blockName'] ?? '' ) && 'footer' === ( $block['attrs']['slug'] ?? '' ) ) {
 		$html = str_replace( '>Bezpłatna konsultacja<', '>Bezpłatna konsultacja online<', $html );
+		// Owners' phone numbers under the footer call to action.
+		if ( kbm_phones() && false === strpos( $html, 'kbm-footer__call' ) && preg_match( '#<h2 class="wp-block-heading kbm-footer__cta-title">.*?</h2>#s', $html, $m ) ) {
+			$links = array();
+			foreach ( kbm_phones() as $ph ) {
+				$links[] = '<a href="' . esc_attr( $ph['tel'] ) . '"><span>' . esc_html( $ph['who'] ) . '</span> ' . esc_html( $ph['num'] ) . '</a>';
+			}
+			$html = str_replace( $m[0], '<div class="kbm-footer__cta-txt">' . $m[0] . '<p class="kbm-footer__call">Masz pytania? Śmiało dzwoń: ' . implode( '<i aria-hidden="true">·</i>', $links ) . '</p></div>', $html );
+		}
 		if ( false === strpos( $html, 'href="/blog/"' ) ) { // audit T13
 			$html = str_replace( '<li><a href="/faq/">FAQ</a></li>', '<li><a href="/faq/">FAQ</a></li><li><a href="/blog/">Blog</a></li>', $html );
 		}

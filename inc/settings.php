@@ -14,6 +14,8 @@ function kbm_defaults() {
 		'lng'              => '17.0515386',
 		'email'            => 'kontakt@kbmotion.pl',
 		'phone'            => '',
+		'phone_piotr'      => '+48 606 398 142',
+		'phone_tomasz'     => '+48 517 322 649',
 		'hours'            => 'Pon–Nd 06:00–23:00',
 		'opens'            => '06:00',
 		'closes'           => '23:00',
@@ -43,6 +45,18 @@ function kbm_opt( $key ) {
 function kbm_url( $slug ) {
 	$page = get_page_by_path( $slug );
 	return $page ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
+}
+
+/** Owners' phone numbers shown across the site: list of array( who, number, tel: link ). */
+function kbm_phones() {
+	$out = array();
+	foreach ( array( 'phone_piotr' => 'Piotrek', 'phone_tomasz' => 'Tomasz' ) as $key => $who ) {
+		$num = trim( (string) kbm_opt( $key ) );
+		if ( '' !== $num ) {
+			$out[] = array( 'who' => $who, 'num' => $num, 'tel' => 'tel:' . preg_replace( '/[^0-9+]/', '', $num ) );
+		}
+	}
+	return $out;
 }
 
 function kbm_phone_link() {
@@ -88,7 +102,8 @@ function kbm_settings_page() {
 			'company' => 'Nazwa firmy', 'nip' => 'NIP', 'company_address' => 'Adres siedziby',
 			'street' => 'Ulica studia', 'postcode' => 'Kod pocztowy', 'city' => 'Miasto',
 			'lat' => 'Szerokość geogr.', 'lng' => 'Długość geogr.',
-			'email' => 'E-mail kontaktowy', 'phone' => 'Telefon (np. +48 500 000 000)',
+			'email' => 'E-mail kontaktowy', 'phone' => 'Telefon studia (opcjonalnie, np. +48 500 000 000)',
+			'phone_piotr' => 'Telefon – Piotrek', 'phone_tomasz' => 'Telefon – Tomasz',
 			'hours' => 'Godziny otwarcia (tekst)', 'opens' => 'Otwarcie (HH:MM)', 'closes' => 'Zamknięcie (HH:MM)',
 			'instagram' => 'Instagram URL', 'facebook' => 'Facebook URL', 'gbp_url' => 'Wizytówka Google (link do profilu)',
 		),

@@ -170,6 +170,16 @@ function kbm_gym_schema() {
 	if ( kbm_opt( 'phone' ) ) {
 		$s['telephone'] = kbm_opt( 'phone' );
 	}
+	if ( kbm_phones() ) {
+		$ph = kbm_phones();
+		if ( empty( $s['telephone'] ) ) {
+			$s['telephone'] = $ph[0]['num'];
+		}
+		$s['contactPoint'] = array();
+		foreach ( $ph as $p ) {
+			$s['contactPoint'][] = array( '@type' => 'ContactPoint', 'telephone' => $p['num'], 'contactType' => 'customer service', 'name' => $p['who'], 'areaServed' => 'PL', 'availableLanguage' => 'Polish' );
+		}
+	}
 	if ( kbm_opt( 'lat' ) && kbm_opt( 'lng' ) ) {
 		$s['geo'] = array( '@type' => 'GeoCoordinates', 'latitude' => (float) kbm_opt( 'lat' ), 'longitude' => (float) kbm_opt( 'lng' ) );
 	}

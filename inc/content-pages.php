@@ -132,6 +132,7 @@ function kbm_pages_content() {
 		kbm_html( '<div id="dla-trenerow"></div>' ) . kbm_head( 'Dla trenerów', 'Prowadź treningi w KB Motion', 'Karnet trenerski pozwala prowadzić treningi personalne z własnymi podopiecznymi na terenie studia.' ) . kbm_sc( '[kbm_pricing cat="dla-trenerow"]' ),
 		'is-dark'
 	);
+	$k .= kbm_section( kbm_sc( '[kbm_call]' ), 'is-tight' );
 	$p['karnety'] = array( 'Karnety i cennik', $k, 'page-landing', 'Cennik KB Motion: siłownia od 369 zł/mies., z trenerem 219 zł, zajęcia od 149 zł, wejście 45–49 zł, trening personalny od 150 zł.', 'Cennik i karnety – siłownia i treningi Wrocław | KB Motion' );
 
 	/* ---------------- TRENINGI PERSONALNE ---------------- */
@@ -158,7 +159,7 @@ function kbm_pages_content() {
 		'is-dark'
 	);
 	$t .= kbm_section(
-		kbm_html( '<div class="kbm-split"><div><div id="rezerwacja"></div><p class="kbm-eyebrow">Rezerwacja trenera</p><h2>Zarezerwuj trening</h2><p class="kbm-lead">Wybierz trenera i porę, a my oddzwonimy z konkretnym terminem. Zwykle odpowiadamy w ciągu kilku godzin.</p><p>Wolisz od razu zapłacić? <a href="#pakiety">Kup trening online</a>.</p></div><div>' ) . kbm_sc( '[kbm_form type="trainer"]' ) . kbm_html( '</div></div>' )
+		kbm_html( '<div class="kbm-split"><div><div id="rezerwacja"></div><p class="kbm-eyebrow">Rezerwacja trenera</p><h2>Zarezerwuj trening</h2><p class="kbm-lead">Wybierz trenera i porę, a my oddzwonimy z konkretnym terminem. Zwykle odpowiadamy w ciągu kilku godzin.</p><p>Wolisz od razu zapłacić? <a href="#pakiety">Kup trening online</a>.</p>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div>' ) . kbm_sc( '[kbm_form type="trainer"]' ) . kbm_html( '</div></div>' )
 	);
 	$t .= kbm_section(
 		kbm_head( 'Zespół', 'Nasi trenerzy' ) . kbm_sc( '[kbm_trainers]' ),
@@ -174,6 +175,7 @@ function kbm_pages_content() {
 		'is-dark'
 	);
 	$tr .= kbm_section( kbm_head( 'Trenerzy', 'Nasi trenerzy', 'Każdy z naszych trenerów to ekspert w swojej dziedzinie, z pasją do świadomego ruchu i indywidualnego podejścia do podopiecznych.' ) . kbm_sc( '[kbm_trainers owners="0"]' ) );
+	$tr .= kbm_section( kbm_sc( '[kbm_call]' ), 'is-sand is-tight' );
 	$tr .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Gotów na zmianę?</p><h2>Umów pierwszą konsultację</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Wspólnie z trenerem stworzysz plan dopasowany do Twojego celu i kalendarza.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/trening-probny/">Konsultacja online 0 zł</a><a class="kbm-btn kbm-btn--ghost" href="/treningi-personalne/#rezerwacja">Zarezerwuj trenera</a></div></div>' ) );
 	$p['trenerzy'] = array( 'Trenerzy', $tr, 'page-landing', 'Poznaj trenerów KB Motion: doświadczenie, kwalifikacje, specjalizacje i ceny. Wybierz trenera i umów pierwszy trening na Nyskiej 61A.', 'Trenerzy personalni Wrocław – kadra KB Motion' );
 
@@ -212,6 +214,7 @@ function kbm_pages_content() {
 		'is-dark'
 	);
 	$o .= kbm_section( kbm_head( 'Zespół', 'Ludzie KB Motion' ) . kbm_sc( '[kbm_trainers limit="8"]' ) );
+	$o .= kbm_section( kbm_sc( '[kbm_call]' ), 'is-sand is-tight' );
 	$p['o-nas'] = array( 'O nas', $o, 'page-landing', 'KB Motion założyli trenerzy Tomasz Kluzek i Piotr Brzóstowicz. 250 m² na Krzykach: siłownia, sala fitness, trening personalny.', 'O nas – kameralne studio treningowe we Wrocławiu | KB Motion' );
 
 	/* ---------------- GALERIA ---------------- */
@@ -263,7 +266,7 @@ function kbm_pages_content() {
 
 	/* ---------------- TRENING PRÓBNY ---------------- */
 	$tp  = kbm_section(
-		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Bez zobowiązań</p><h1>Bezpłatna konsultacja z trenerem</h1><p class="kbm-lead">Porozmawiaj z trenerem online o swoim celu. Konsultacja online jest <strong>bezpłatna</strong>. Konsultacja w studiu razem z pierwszym treningiem kosztuje <strong>99 zł</strong>.</p><ul class="kbm-checklist"><li>Rozmowa o celu, zdrowiu i dotychczasowych treningach</li><li>Wskazówki, od czego zacząć</li><li>Rekomendacja karnetu lub pakietu treningów</li><li>Zero presji i zobowiązań</li></ul><p>Chcesz od razu potrenować w studiu? Wybierz <a href="/treningi-personalne/#pakiety">konsultację z treningiem wdrożeniowym za 99 zł</a>.</p></div><div id="zapis"><h2 style="font-size:1.6rem">Zapisz się na konsultację online</h2>' ) . kbm_sc( '[kbm_form type="trial"]' ) . kbm_html( '</div></div>' ) . kbm_html( '<h2 style="margin-top:56px">Online czy w studiu?</h2>' ) . kbm_consult_compare_html()
+		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Bez zobowiązań</p><h1>Bezpłatna konsultacja z trenerem</h1><p class="kbm-lead">Porozmawiaj z trenerem online o swoim celu. Konsultacja online jest <strong>bezpłatna</strong>. Konsultacja w studiu razem z pierwszym treningiem kosztuje <strong>99 zł</strong>.</p><ul class="kbm-checklist"><li>Rozmowa o celu, zdrowiu i dotychczasowych treningach</li><li>Wskazówki, od czego zacząć</li><li>Rekomendacja karnetu lub pakietu treningów</li><li>Zero presji i zobowiązań</li></ul><p>Chcesz od razu potrenować w studiu? Wybierz <a href="/treningi-personalne/#pakiety">konsultację z treningiem wdrożeniowym za 99 zł</a>.</p>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div id="zapis"><h2 style="font-size:1.6rem">Zapisz się na konsultację online</h2>' ) . kbm_sc( '[kbm_form type="trial"]' ) . kbm_html( '</div></div>' ) . kbm_html( '<h2 style="margin-top:56px">Online czy w studiu?</h2>' ) . kbm_consult_compare_html()
 	);
 	$p['trening-probny'] = array( 'Bezpłatna konsultacja online', $tp, 'page-landing', 'Bezpłatna konsultacja online z trenerem KB Motion albo konsultacja z pierwszym treningiem w studiu na Krzykach za 99 zł.', 'Darmowa konsultacja z trenerem – Wrocław | KB Motion' );
 
@@ -273,7 +276,7 @@ function kbm_pages_content() {
 		. kbm_html( '<h2 style="font-size:1.4rem;margin-top:32px">Studio</h2>' ) . kbm_sc( '[kbm_faq set="ogolne"]' )
 		. kbm_html( '<h2 style="font-size:1.4rem;margin-top:40px">Karnety i płatności</h2>' ) . kbm_sc( '[kbm_faq set="karnety"]' )
 		. kbm_html( '<h2 style="font-size:1.4rem;margin-top:40px">Treningi personalne</h2>' ) . kbm_sc( '[kbm_faq set="treningi"]' )
-		. kbm_html( '<div class="kbm-inline-cta"><h2>Masz inne pytanie?</h2><p>Odpowiemy zwykle w ciągu jednego dnia roboczego.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/kontakt/">Napisz do nas</a><a class="kbm-btn kbm-btn--ghost" href="#czat">Zapytaj asystenta</a></div></div>' ),
+		. kbm_html( '<div style="margin-top:48px"></div>' ) . kbm_sc( '[kbm_call variant="faq"]' ),
 		'',
 		'wide'
 	);
