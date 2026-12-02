@@ -353,6 +353,7 @@ function kbm_start_free_entry( $html ) {
 		return $html;
 	}
 	$css = '<style>'
+		. 'a.kbs-btn--gold,a.kbs-btn--gold:visited,a.kbs-btn--gold:hover{color:#111!important}'
 		. '.kbs-free{background:var(--coal);border-top:1px solid var(--line);padding-block:clamp(48px,7vw,80px)}'
 		. '.kbs-free__card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(22px,3.5vw,40px);border:1.5px solid var(--gold);border-radius:22px;background:linear-gradient(135deg,rgba(200,161,90,.2),rgba(200,161,90,.03) 65%)}'
 		. '.kbs-free__badge{display:grid;place-items:center;width:clamp(92px,11vw,120px);aspect-ratio:1;border-radius:50%;background:var(--gold);color:#111;font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.5rem);line-height:1;text-align:center}'

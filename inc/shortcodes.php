@@ -9,7 +9,7 @@ function kbm_faq_data() {
 		'karnety'  => array(
 			array( 'Jaki karnet wybrać na start?', 'Jeśli chcesz trenować samodzielnie, wybierz karnet Siłownia: 399 zł miesięcznie bez zobowiązań albo taniej w umowie na 6 miesięcy (379 zł/mies.) lub 12 miesięcy (369 zł/mies.). Jeśli trenujesz z trenerem personalnym, wystarczy karnet Siłownia z trenerem za 219 zł miesięcznie, na czas nieokreślony i bez okresu wypowiedzenia.' ),
 			array( 'Jak wygląda wejście do studia po zakupie?', 'Po opłaceniu zamówienia aktywujemy Twój karnet w systemie klubowym (zwykle tego samego dnia) i wysyłamy zaproszenie do aplikacji KB Motion. Do studia wchodzisz na kod QR z aplikacji, w godzinach 06:00–23:00.' ),
-			array( 'Czy mogę przyjść tylko raz?', 'Tak. Wejście jednorazowe na siłownię kosztuje 49 zł, a na zajęcia grupowe 45 zł. Kupisz je online w kilka sekund.' ),
+			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze wejście na siłownię albo zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym KB Motion. Każde kolejne wejście jednorazowe kosztuje 49 zł na siłownię i 45 zł na zajęcia grupowe.' ),
 			array( 'Czy karnet można przekazać innej osobie?', 'Nie. Karnety są imienne i przypisane do Twojego konta w aplikacji.' ),
 			array( 'Jakie formy płatności akceptujecie?', 'Płacisz online kartą, BLIK-iem lub szybkim przelewem. Potwierdzenie i paragon dostajesz na e-mail.' ),
 			array( 'Czy mogę odstąpić od umowy?', 'Kupując online jako konsument, możesz odstąpić od umowy w ciągu 14 dni. Jeśli na Twoje wyraźne żądanie zaczniesz korzystać z usługi wcześniej, zwracamy kwotę proporcjonalną do niewykorzystanej części. Szczegóły znajdziesz w regulaminie sklepu.' ),

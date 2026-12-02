@@ -308,3 +308,4 @@ a.kbm-service-link:focus-visible{outline:2px solid var(--kbm-gold,#c8a25a);outli
 .kbm-ticket__cta .kbm-btn{width:100%}
 }
 .kbm-inline-cta .kbm-btn--gold{color:#111}
+a.kbm-btn--gold,a.kbm-btn--gold:visited,a.kbm-btn--gold:hover,.kbm-btn--gold:focus-visible{color:#111!important}
