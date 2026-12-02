@@ -13,7 +13,7 @@ function kbm_knowledge() {
 	if ( kbm_phones() ) {
 		$tel = array();
 		foreach ( kbm_phones() as $ph ) {
-			$tel[] = $ph['who'] . ( 'Piotrek' === $ph['who'] ? ' (Piotr Brzóstowicz' : ' (Tomasz Kluzek' ) . ', właściciel) ' . $ph['num'];
+			$tel[] = $ph['who'] . ( 'Piotr' === $ph['who'] ? ' (Piotr Brzóstowicz' : ' (Tomasz Kluzek' ) . ', właściciel) ' . $ph['num'];
 		}
 		$k[] = 'TELEFON: w razie pytań można śmiało dzwonić do właścicieli studia: ' . implode( ', ', $tel ) . '. Odbierają osobiście.';
 	}

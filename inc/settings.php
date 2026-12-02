@@ -50,7 +50,7 @@ function kbm_url( $slug ) {
 /** Owners' phone numbers shown across the site: list of array( who, number, tel: link ). */
 function kbm_phones() {
 	$out = array();
-	foreach ( array( 'phone_piotr' => 'Piotrek', 'phone_tomasz' => 'Tomasz' ) as $key => $who ) {
+	foreach ( array( 'phone_piotr' => 'Piotr', 'phone_tomasz' => 'Tomasz' ) as $key => $who ) {
 		$num = trim( (string) kbm_opt( $key ) );
 		if ( '' !== $num ) {
 			$out[] = array( 'who' => $who, 'num' => $num, 'tel' => 'tel:' . preg_replace( '/[^0-9+]/', '', $num ) );
@@ -116,7 +116,7 @@ function kbm_settings_page() {
 			'street' => 'Ulica studia', 'postcode' => 'Kod pocztowy', 'city' => 'Miasto',
 			'lat' => 'Szerokość geogr.', 'lng' => 'Długość geogr.',
 			'email' => 'E-mail kontaktowy', 'phone' => 'Telefon studia (opcjonalnie, np. +48 500 000 000)',
-			'phone_piotr' => 'Telefon – Piotrek', 'phone_tomasz' => 'Telefon – Tomasz',
+			'phone_piotr' => 'Telefon – Piotr', 'phone_tomasz' => 'Telefon – Tomasz',
 			'hours' => 'Godziny otwarcia (tekst)', 'opens' => 'Otwarcie (HH:MM)', 'closes' => 'Zamknięcie (HH:MM)',
 			'instagram' => 'Instagram URL', 'facebook' => 'Facebook URL', 'gbp_url' => 'Wizytówka Google (link do profilu)',
 		),

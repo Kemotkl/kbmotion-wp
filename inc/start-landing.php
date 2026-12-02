@@ -336,7 +336,7 @@ function kbm_start_call( $html ) {
 		. '.kbs-foot a{white-space:nowrap}'
 		. '@media (max-width:380px){.kbs-call__tel{gap:12px;padding-right:14px}.kbs-call__tel strong{font-size:1.3rem}}'
 		. '</style>';
-	$card = $css . '<div class="kbs-call" id="kontakt"><div class="kbs-call__head"><p class="kbs-eyebrow">Kontakt bezpośredni</p><h3>Masz pytania? Śmiało dzwoń</h3><p>Odbieramy osobiście: Piotrek i Tomasz, właściciele KB Motion. Wolisz, żebyśmy to my zadzwonili? Zostaw numer w formularzu.</p></div><div class="kbs-call__tels">' . $tels . '</div></div>' . "\n        ";
+	$card = $css . '<div class="kbs-call" id="kontakt"><div class="kbs-call__head"><p class="kbs-eyebrow">Kontakt bezpośredni</p><h3>Masz pytania? Śmiało dzwoń</h3><p>Odbieramy osobiście: Piotr i Tomasz, właściciele KB Motion. Wolisz, żebyśmy to my zadzwonili? Zostaw numer w formularzu.</p></div><div class="kbs-call__tels">' . $tels . '</div></div>' . "\n        ";
 	$html = preg_replace_callback( '#(<section class="kbs-sec" id="zapis">.*?)(<ul class="kbs-promise">)#s', function ( $m ) use ( $card ) {
 		return $m[1] . $card . $m[2];
 	}, $html, 1 );
