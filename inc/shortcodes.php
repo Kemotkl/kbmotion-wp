@@ -303,11 +303,16 @@ add_shortcode( 'kbm_contact', function () {
 	return $html;
 } );
 
-/* One-time free entry to the gym or a group class, claimed in eFitness. [kbm_free_entry] */
+/* One-time free entry to the gym or a group class, claimed in eFitness. [kbm_free_entry] – light "ticket" card, distinct from the dark CTA boxes. */
 add_shortcode( 'kbm_free_entry', function () {
-	return '<div class="kbm-inline-cta kbm-free-entry kbm-reveal" style="margin:0"><p class="kbm-eyebrow">Na dobry początek · 0 zł</p><h2>Darmowe wejście na siłownię i zajęcia grupowe</h2>'
-		. '<p>Jednorazowe wejście za darmo: potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie i sprawdź studio, zanim kupisz karnet. Odbierzesz je online w systemie klubowym KB Motion.</p>'
-		. '<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Odbierz darmowe wejście</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( kbm_url( 'karnety' ) ) . '">Zobacz karnety</a></div></div>';
+	$chk = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11.2-11.2-1.4-1.4z"/></svg>';
+	return '<div class="kbm-ticket kbm-reveal">'
+		. '<div class="kbm-ticket__stub" aria-hidden="true"><span class="kbm-ticket__price">0<small>zł</small></span><span class="kbm-ticket__lbl">wejście<br>na start</span></div>'
+		. '<div class="kbm-ticket__body"><p class="kbm-eyebrow">Na dobry początek</p><h2>Darmowe wejście na siłownię i zajęcia grupowe</h2>'
+		. '<p>Jedno wejście za darmo, żeby sprawdzić studio, zanim kupisz karnet. Potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie. Wejście odbierasz online w systemie klubowym KB Motion.</p>'
+		. '<ul class="kbm-ticket__perks"><li>' . $chk . 'Siłownia codziennie 6:00–23:00</li><li>' . $chk . 'Zajęcia w małych grupach</li><li>' . $chk . 'Bez zobowiązań</li></ul>'
+		. '<div class="kbm-ticket__cta"><a class="kbm-btn kbm-btn--dark" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Odbierz darmowe wejście</a><a class="kbm-link-arrow" href="' . esc_url( kbm_url( 'karnety' ) ) . '">Zobacz karnety</a></div>'
+		. '</div></div>';
 } );
 
 /* "Masz pytania? Śmiało dzwoń" – owners' phone numbers. [kbm_call] (band) or [kbm_call variant="inline"|"faq"]. */

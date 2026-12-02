@@ -121,7 +121,7 @@ function kbm_pages_content() {
 		. kbm_sc( '[kbm_pricing cat="karnety"]' ),
 		'is-sand'
 	);
-	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ) );
+	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
 	$k .= kbm_section(
 		kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Trenujesz z trenerem?</p><h2>Treningi personalne od 150 zł</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Cena kolejnych treningów zależy od trenera (150 lub 200 zł), a pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Do treningów potrzebny jest karnet, najlepiej Siłownia z trenerem.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz treningi personalne</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja online 0 zł</a></div></div>' )
 	);

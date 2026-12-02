@@ -176,7 +176,7 @@ function kbm_service_pages() {
 		'is-sand'
 	);
 	$k .= kbm_section( kbm_head( 'FAQ', 'Pytania przed pierwszym treningiem' ) . kbm_sc( '[kbm_faq set="kobiety"]' ) );
-	$k .= kbm_section( kbm_service_cta( 'Darmowe wejście na siłownię i zajęcia grupowe', 'Jednorazowe wejście za 0 zł. Odbierz je online, przyjdź, rozejrzyj się i zdecyduj bez presji.' ), 'is-sand' );
+	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
 	$p['trening-dla-kobiet'] = array( 'Trening dla kobiet', $k, 'page-landing', 'Spokojna siłownia i trening personalny dla kobiet na Krzykach. Bez tłumu, z trenerką lub trenerem, od pierwszego treningu za 99 zł.', 'Trening dla kobiet Wrocław – siłownia i trener | KB Motion' );
 
 	return $p;

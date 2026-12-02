@@ -6,7 +6,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'KBM_SELFTEST_REV', 14 );
+define( 'KBM_SELFTEST_REV', 15 );
 
 function kbm_st_get( $url, $args = array() ) {
 	$args = wp_parse_args( $args, array( 'timeout' => 20, 'redirection' => 0, 'sslverify' => false, 'user-agent' => 'KBM-Selftest' ) );
@@ -212,7 +212,7 @@ function kbm_selftest_snapshot( $bodies, $assets ) {
 	$dir = trailingslashit( wp_upload_dir()['basedir'] ) . 'kbm-snap/';
 	wp_mkdir_p( $dir );
 	$home = untrailingslashit( home_url() );
-	$keep = array( '/', '/karnety/', '/treningi-personalne/', '/trenerzy/', '/grafik-zajec/', '/bufet/', '/o-nas/', '/kontakt/', '/galeria/', '/faq/', '/trening-probny/', '/sklep/', '/koszyk/', '/regulamin-studia/', '/produkt/silownia/', '/produkt/trening-personalny/', '/produkt/woda-naleczowianka-niegazowana-0-5-l/', '/moje-konto/', '/start/', '/silownia-wroclaw/', '/zajecia-grupowe/', '/trening-biegowy-wroclaw/', '/trening-dla-kobiet/', '/blog/', '/pierwszy-trening-na-silowni-co-zabrac/', '/instrukcja/', '/produkt/trening-rodzic-z-dzieckiem/', '/produkt/trening-personalny-dla-dwoch-osob/', '/produkt/start-30-dni/', '/polityka-prywatnosci/' );
+	$keep = array( '/', '/karnety/', '/treningi-personalne/', '/trenerzy/', '/grafik-zajec/', '/bufet/', '/o-nas/', '/kontakt/', '/galeria/', '/faq/', '/trening-probny/', '/sklep/', '/koszyk/', '/regulamin-studia/', '/produkt/silownia/', '/produkt/trening-personalny/', '/produkt/woda-naleczowianka-niegazowana-0-5-l/', '/moje-konto/', '/start/', '/silownia-wroclaw/', '/zajecia-grupowe/', '/trening-biegowy-wroclaw/', '/trening-dla-kobiet/', '/blog/', '/pierwszy-trening-na-silowni-co-zabrac/', '/instrukcja/', '/produkt/trening-rodzic-z-dzieckiem/', '/produkt/trening-personalny-dla-dwoch-osob/', '/produkt/start-30-dni/', '/polityka-prywatnosci/', '/trener/agata-szewczuk/', '/zamowienie/', '/grafik-zajec/' );
 	$idx  = array();
 	foreach ( $keep as $i => $path ) {
 		$b = $bodies[ $home . $path ] ?? null;
