@@ -21,6 +21,7 @@ function kbm_start_landing_filter( $html ) {
 	$html = kbm_start_team( $html );
 	$html = kbm_start_offer( $html );
 	$html = kbm_start_call( $html );
+	$html = kbm_start_free_entry( $html );
 	return strtr( $html, array(
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
@@ -342,4 +343,34 @@ function kbm_start_call( $html ) {
 	// Mobile sticky bar: a call button that jumps to the contact card.
 	$html = str_replace( '<a class="kbs-btn kbs-btn--gold" href="#zapis" data-cta="sticky">Zarezerwuj</a>', '<a class="kbs-sticky__tel" href="#kontakt" data-cta="sticky-tel" aria-label="Zadzwoń do nas: numery telefonów">' . $ico . '</a><a class="kbs-btn kbs-btn--gold" href="#zapis" data-cta="sticky">Zarezerwuj</a>', $html );
 	return str_replace( 'ul. Nyska 61A, Wrocław · kontakt@kbmotion.pl</span>', 'ul. Nyska 61A, Wrocław · ' . implode( ' · ', $foot ) . ' · kontakt@kbmotion.pl</span>', $html );
+}
+
+
+/* One-time free entry (gym or group class), claimed in eFitness: own band just before the sign-up section. */
+function kbm_start_free_entry( $html ) {
+	$anchor = '<section class="kbs-sec" id="zapis">';
+	if ( false === strpos( $html, $anchor ) || false !== strpos( $html, 'kbs-free' ) ) {
+		return $html;
+	}
+	$css = '<style>'
+		. '.kbs-free{background:var(--coal);border-top:1px solid var(--line);padding-block:clamp(48px,7vw,80px)}'
+		. '.kbs-free__card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(22px,3.5vw,40px);border:1.5px solid var(--gold);border-radius:22px;background:linear-gradient(135deg,rgba(200,161,90,.2),rgba(200,161,90,.03) 65%)}'
+		. '.kbs-free__badge{display:grid;place-items:center;width:clamp(92px,11vw,120px);aspect-ratio:1;border-radius:50%;background:var(--gold);color:#111;font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.5rem);line-height:1;text-align:center}'
+		. '.kbs-free__badge small{display:block;font-family:var(--body);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-top:4px}'
+		. '.kbs-free__txt{display:grid;gap:8px;min-width:0}'
+		. '.kbs-free__txt .kbs-eyebrow{margin:0}'
+		. '.kbs-free__txt h2{margin:0;color:#fff;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.05}'
+		. '.kbs-free__txt p{margin:0;color:#d8d2c8;max-width:40em}'
+		. '.kbs-free__btns{display:grid;gap:10px;justify-items:stretch}'
+		. '.kbs-free__btns .kbs-btn{white-space:nowrap}'
+		. '@media (max-width:900px){.kbs-free__card{grid-template-columns:auto minmax(0,1fr)}.kbs-free__btns{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}'
+		. '@media (max-width:560px){.kbs-free__card{grid-template-columns:1fr;text-align:left}.kbs-free__badge{width:84px;font-size:1.7rem}.kbs-free__btns{grid-template-columns:1fr}.kbs-free__btns .kbs-btn{white-space:normal}}'
+		. '</style>';
+	$band = $css . '<section class="kbs-free" id="darmowe-wejscie" aria-labelledby="kbs-free-h"><div class="kbs-wrap"><div class="kbs-free__card">'
+		. '<div class="kbs-free__badge" aria-hidden="true"><span>0 zł<small>wejście</small></span></div>'
+		. '<div class="kbs-free__txt"><p class="kbs-eyebrow">Wolisz najpierw sam sprawdzić?</p><h2 id="kbs-free-h">Darmowe wejście na siłownię i zajęcia grupowe</h2>'
+		. '<p>Jednorazowe wejście za darmo: potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie i zobacz studio na żywo, zanim cokolwiek kupisz. Odbierzesz je online w systemie klubowym KB Motion.</p></div>'
+		. '<div class="kbs-free__btns"><a class="kbs-btn kbs-btn--gold" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener" data-cta="free-entry">Odbierz darmowe wejście</a><a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="free-entry-consult">Albo umów konsultację</a></div>'
+		. '</div></div></section>' . "\n\n  ";
+	return str_replace( $anchor, $band . $anchor, $html );
 }

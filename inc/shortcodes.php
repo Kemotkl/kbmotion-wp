@@ -24,7 +24,7 @@ function kbm_faq_data() {
 			array( 'Mam kontuzję. Czy mogę trenować?', 'W większości przypadków tak, a trening z trenerem jest wtedy najbezpieczniejszy. Przed pierwszym treningiem wypełnisz krótką ankietę zdrowotną PAR-Q, a trener dopasuje ćwiczenia do Twoich możliwości.' ),
 		),
 		'ogolne'   => array(
-			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze wejście do klubu jest darmowe. Napisz do nas albo zadzwoń, a umówimy dogodną godzinę, żebyś mógł sprawdzić studio, zanim kupisz karnet.' ),
+			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym KB Motion (przycisk „Odbierz darmowe wejście” na stronie), a potem przychodzisz potrenować i sprawdzić studio, zanim kupisz karnet.' ),
 			array( 'Gdzie jest studio i w jakich godzinach działa?', 'KB Motion mieści się przy ul. Nyskiej 61A we Wrocławiu. Studio jest otwarte codziennie od 06:00 do 23:00.' ),
 			array( 'Czym KB Motion różni się od zwykłej siłowni?', 'To kameralne studio treningu personalnego o powierzchni 250 m². Zamiast tłumu masz spokojną przestrzeń, strefę siłową i salę fitness oraz trenerów, którzy znają Cię z imienia.' ),
 			array( 'Jak zapisać się na zajęcia grupowe?', 'Na zajęcia zapisujesz się w aplikacji KB Motion. Wybierasz karnet na 4 lub 8 wejść w miesiącu albo wejście jednorazowe.' ),
@@ -301,6 +301,13 @@ add_shortcode( 'kbm_contact', function () {
 	$html .= '<li><span class="kbm-contact__k">Godziny</span><span>' . esc_html( kbm_opt( 'hours' ) ) . '</span></li>';
 	$html .= '</ul>';
 	return $html;
+} );
+
+/* One-time free entry to the gym or a group class, claimed in eFitness. [kbm_free_entry] */
+add_shortcode( 'kbm_free_entry', function () {
+	return '<div class="kbm-inline-cta kbm-free-entry kbm-reveal" style="margin:0"><p class="kbm-eyebrow">Na dobry początek · 0 zł</p><h2>Darmowe wejście na siłownię i zajęcia grupowe</h2>'
+		. '<p>Jednorazowe wejście za darmo: potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie i sprawdź studio, zanim kupisz karnet. Odbierzesz je online w systemie klubowym KB Motion.</p>'
+		. '<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Odbierz darmowe wejście</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( kbm_url( 'karnety' ) ) . '">Zobacz karnety</a></div></div>';
 } );
 
 /* "Masz pytania? Śmiało dzwoń" – owners' phone numbers. [kbm_call] (band) or [kbm_call variant="inline"|"faq"]. */

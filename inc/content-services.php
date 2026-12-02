@@ -25,7 +25,7 @@ function kbm_service_links( $skip = '' ) {
 }
 
 function kbm_service_cta( $title, $text ) {
-	return kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">ul. Nyska 61A, Wrocław</p><h2>' . $title . '</h2><p>' . $text . '</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/karnety/">Zobacz karnety</a><a class="kbm-btn kbm-btn--ghost" href="/kontakt/">Umów darmowe wejście</a></div></div>' );
+	return kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">ul. Nyska 61A, Wrocław</p><h2>' . $title . '</h2><p>' . $text . '</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/karnety/">Zobacz karnety</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Odbierz darmowe wejście</a></div></div>' );
 }
 
 /* Three studio photos in a row (one large + two on phones). $items: list of array( media key, alt ). */
@@ -46,7 +46,7 @@ function kbm_service_pages() {
 		'Siłownia Wrocław Krzyki · ul. Nyska 61A',
 		'Siłownia na Krzykach <em>bez tłumów i bez recepcji</em>',
 		'Szukasz siłowni na Tarnogaju, Hubach albo na Gaju, na której nie czekasz na wolny sprzęt? KB Motion to kameralna siłownia czynna codziennie od 6:00 do 23:00. Wchodzisz kodem z aplikacji, bez recepcji i bez karty klubowej.',
-		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="#karnety-silownia">Zobacz karnety</a><a class="kbm-btn kbm-btn--ghost" href="/kontakt/">Pierwsze wejście za darmo</a></div>',
+		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="#karnety-silownia">Zobacz karnety</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Darmowe pierwsze wejście</a></div>',
 		'<span>Codziennie 6:00–23:00</span><span>Karnet od 369 zł / mies.</span><span>Wejście jednorazowe 49 zł</span>'
 	);
 	$s .= kbm_section(
@@ -66,7 +66,7 @@ function kbm_service_pages() {
 		'is-dark'
 	);
 	$s .= kbm_section(
-		kbm_html( '<div id="karnety-silownia"></div>' ) . kbm_head( 'Cennik', 'Karnety na siłownię', 'Siłownia bez zobowiązań kosztuje 399 zł miesięcznie, w umowie na 6 miesięcy 379 zł, a na 12 miesięcy 369 zł. Osoby trenujące z trenerem personalnym KB Motion płacą 219 zł miesięcznie. Pierwsze wejście, żeby zobaczyć studio, jest darmowe.', true )
+		kbm_html( '<div id="karnety-silownia"></div>' ) . kbm_head( 'Cennik', 'Karnety na siłownię', 'Siłownia bez zobowiązań kosztuje 399 zł miesięcznie, w umowie na 6 miesięcy 379 zł, a na 12 miesięcy 369 zł. Osoby trenujące z trenerem personalnym KB Motion płacą 219 zł miesięcznie. Pierwsze, jednorazowe wejście na siłownię lub zajęcia jest darmowe.', true )
 		. kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:silownia}},{{prod:silownia-z-trenerem}},{{prod:wejscie-jednorazowe}}"]' ),
 		'is-sand'
 	);
@@ -89,7 +89,7 @@ function kbm_service_pages() {
 	);
 	$z .= kbm_section(
 		kbm_head( 'Zajęcia', 'Jakie zajęcia prowadzimy' )
-		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><h3>HYROX</h3><p>55 minut treningu w formule HYROX: wytrzymałość i siła w jednym, praca na stacjach przeplatana biegiem. Dla osób, które chcą się porządnie zmęczyć, ale pod okiem prowadzącej, która pilnuje techniki. Każde ćwiczenie ma łatwiejszą wersję.</p></div><div class="kbm-feature kbm-reveal"><h3>Małe grupy</h3><p>W kameralnej sali prowadząca widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji KB Motion, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
+		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><h3>Przygotowanie do zawodów HYROX</h3><p>55 minut przygotowania do zawodów HYROX: wytrzymałość i siła w jednym, praca na stacjach przeplatana biegiem. Dla osób, które chcą się porządnie zmęczyć, ale pod okiem prowadzącej, która pilnuje techniki. Każde ćwiczenie ma łatwiejszą wersję.</p></div><div class="kbm-feature kbm-reveal"><h3>Małe grupy</h3><p>W kameralnej sali prowadząca widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji KB Motion, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
 		. kbm_photo_strip( array( array( 'g_boxes', 'Skrzynie plyometryczne, piłki lekarskie i gumy na sali KB Motion' ), array( 'g_balls', 'Piłki lekarskie i worki treningowe w KB Motion' ), array( 'g_sled', 'Sanki treningowe i lina do battle rope w KB Motion' ) ) )
 	);
 	$z .= kbm_section(
@@ -107,6 +107,7 @@ function kbm_service_pages() {
 		. kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:zajecia-grupowe}},{{prod:wejscie-jednorazowe}}"]' ),
 		'is-sand'
 	);
+	$z .= kbm_section( kbm_sc( '[kbm_free_entry]' ) );
 	$z .= kbm_section( kbm_head( 'Prowadząca', 'Kto prowadzi zajęcia' ) . kbm_sc( '[kbm_trainers names="Agata Kublicka"]' ) );
 	$z .= kbm_section( kbm_head( 'FAQ', 'Pytania o zajęcia grupowe' ) . kbm_sc( '[kbm_faq set="zajecia"]' ), 'is-sand' );
 	$z .= kbm_section( kbm_head( 'Zobacz też', 'Inne sposoby na trening w KB Motion' ) . kbm_html( kbm_service_links( 'zajecia-grupowe' ) ) );
@@ -151,8 +152,8 @@ function kbm_service_pages() {
 		'Trening dla kobiet · Wrocław Krzyki',
 		'Trening dla kobiet <em>bez tłumu i bez oceniania</em>',
 		'Spokojna siłownia i trening personalny przy Nyskiej 61A. Trenujesz w kameralnym studiu, w swoim tempie, z trenerką lub trenerem, którzy znają Cię z imienia.',
-		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#rezerwacja">Umów pierwszy trening</a><a class="kbm-btn kbm-btn--ghost" href="/kontakt/">Pierwsze wejście za darmo</a></div>',
-		'<span>Pierwsze wejście gratis</span><span>Start z trenerem 99 zł</span><span>Codziennie 6:00–23:00</span>'
+		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#rezerwacja">Umów pierwszy trening</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Darmowe pierwsze wejście</a></div>',
+		'<span>Darmowe pierwsze wejście</span><span>Start z trenerem 99 zł</span><span>Codziennie 6:00–23:00</span>'
 	);
 	$k .= kbm_section(
 		kbm_head( 'Dlaczego KB Motion', 'Dlaczego kobiety wybierają nasze studio' )
@@ -171,11 +172,11 @@ function kbm_service_pages() {
 	);
 	$k .= kbm_section(
 		kbm_head( 'Jak zacząć', 'Trzy sposoby na start', '', true ) . kbm_consult_compare_html()
-		. kbm_html( '<p style="text-align:center;margin-top:24px">Wolisz najpierw zobaczyć studio? <a href="/kontakt/">Umów darmowe pierwsze wejście</a>. Chcesz trenować samodzielnie? Zobacz <a href="/silownia-wroclaw/">karnety na siłownię</a> albo <a href="/zajecia-grupowe/">zajęcia grupowe</a>.</p>' ),
+		. kbm_html( '<p style="text-align:center;margin-top:24px">Wolisz najpierw zobaczyć studio? <a href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Odbierz darmowe pierwsze wejście</a>. Chcesz trenować samodzielnie? Zobacz <a href="/silownia-wroclaw/">karnety na siłownię</a> albo <a href="/zajecia-grupowe/">zajęcia grupowe</a>.</p>' ),
 		'is-sand'
 	);
 	$k .= kbm_section( kbm_head( 'FAQ', 'Pytania przed pierwszym treningiem' ) . kbm_sc( '[kbm_faq set="kobiety"]' ) );
-	$k .= kbm_section( kbm_service_cta( 'Pierwsze wejście do klubu jest darmowe', 'Przyjdź, rozejrzyj się i zdecyduj bez presji. Umówimy dogodną godzinę.' ), 'is-sand' );
+	$k .= kbm_section( kbm_service_cta( 'Darmowe wejście na siłownię i zajęcia grupowe', 'Jednorazowe wejście za 0 zł. Odbierz je online, przyjdź, rozejrzyj się i zdecyduj bez presji.' ), 'is-sand' );
 	$p['trening-dla-kobiet'] = array( 'Trening dla kobiet', $k, 'page-landing', 'Spokojna siłownia i trening personalny dla kobiet na Krzykach. Bez tłumu, z trenerką lub trenerem, od pierwszego treningu za 99 zł.', 'Trening dla kobiet Wrocław – siłownia i trener | KB Motion' );
 
 	return $p;
@@ -190,12 +191,12 @@ function kbm_service_faq() {
 			array( 'Ile kosztuje karnet na siłownię?', 'Od 369 zł miesięcznie przy umowie na 12 miesięcy, 379 zł przy umowie na 6 miesięcy i 399 zł bez zobowiązań. Wejście jednorazowe kosztuje 49 zł.' ),
 			array( 'Czy jest tłoczno?', 'Nie. To kameralne studio o powierzchni 250 m², więc sprzęt jest zwykle wolny, a na sali panuje spokój.' ),
 			array( 'Czy przyjmujecie karty sportowe?', 'Na razie nie. Gdy to się zmieni, poinformujemy o tym na stronie i na Instagramie @kbmotionwroclaw.' ),
-			array( 'Czy mogę przyjść tylko raz?', 'Tak. Wejście jednorazowe na siłownię kosztuje 49 zł, a pierwsze wejście, żeby zobaczyć studio, jest darmowe.' ),
+			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze, jednorazowe wejście jest darmowe: odbierzesz je online w systemie klubowym KB Motion. Każde kolejne wejście jednorazowe na siłownię kosztuje 49 zł.' ),
 		),
 		'zajecia'  => array(
 			array( 'Czy dam radę jako osoba początkująca?', 'Tak. Grupy są małe, a prowadząca pokazuje łatwiejsze wersje ćwiczeń i pilnuje techniki każdej osoby.' ),
 			array( 'Co zabrać na zajęcia?', 'Wygodny strój, czyste buty sportowe na zmianę, ręcznik i wodę. Wodę i ręcznik kupisz też w bufecie.' ),
-			array( 'Czy mogę przyjść raz na próbę?', 'Tak. Jednorazowe wejście na zajęcia grupowe kosztuje 45 zł i kupisz je online.' ),
+			array( 'Czy mogę przyjść raz na próbę?', 'Tak. Pierwsze wejście na zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym KB Motion i zapiszesz się na wybrane zajęcia. Każde kolejne wejście jednorazowe kosztuje 45 zł.' ),
 			array( 'Jak zapisać się na zajęcia?', 'Kupujesz karnet albo wejście jednorazowe, dostajesz zaproszenie do aplikacji KB Motion i tam rezerwujesz miejsce.' ),
 		),
 		'bieganie' => array(
@@ -207,7 +208,7 @@ function kbm_service_faq() {
 		'kobiety'  => array(
 			array( 'Nigdy nie ćwiczyłam na siłowni. Od czego zacząć?', 'Od bezpłatnej konsultacji online albo konsultacji z pierwszym treningiem w studiu za 99 zł. Trener pokaże podstawowe ćwiczenia i powie, jak trenować dalej.' ),
 			array( 'Czy mogę trenować z trenerką?', 'Tak. Trenera wybierasz sama, przy zakupie treningu albo w formularzu rezerwacji.' ),
-			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze wejście do klubu jest darmowe. Napisz albo zadzwoń, a umówimy dogodną godzinę.' ),
+			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym KB Motion.' ),
 			array( 'Czy mogę trenować w ciąży albo po porodzie?', 'Zawsze najpierw skonsultuj to z lekarzem. Po jego zgodzie trener dopasuje ćwiczenia i obciążenia do Twojego samopoczucia.' ),
 		),
 	);

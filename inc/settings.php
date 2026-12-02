@@ -59,6 +59,11 @@ function kbm_phones() {
 	return $out;
 }
 
+/** eFitness page where a visitor claims the one-time free entry (gym or group class). */
+function kbm_free_entry_url() {
+	return trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kup-karnet';
+}
+
 function kbm_phone_link() {
 	$p = kbm_opt( 'phone' );
 	return $p ? 'tel:' . preg_replace( '/[^0-9+]/', '', $p ) : '';

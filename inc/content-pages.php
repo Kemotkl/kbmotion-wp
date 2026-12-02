@@ -54,11 +54,11 @@ function kbm_pages_content() {
 		'<em>Kameralna</em> siłownia i studio treningu personalnego we Wrocławiu',
 		'250 m² bez tłumów, profesjonalni trenerzy i wejście przez aplikację codziennie od 6:00 do 23:00.',
 		kbm_cta_html( 'Kup karnet', 'Umów trening' ),
-		'<span>Pierwsze wejście gratis</span><span>Treningi personalne od 150 zł</span><span>Otwarte codziennie 6–23</span>'
+		'<span>Darmowe pierwsze wejście</span><span>Treningi personalne od 150 zł</span><span>Otwarte codziennie 6–23</span>'
 	);
 	$home .= kbm_html( '<div class="kbm-strip alignfull" aria-hidden="true"><div class="kbm-strip__track"><span>Trening personalny</span><span>Redukcja tkanki tłuszczowej</span><span>Przygotowanie motoryczne</span><span>Siła i sylwetka</span><span>Zdrowy kręgosłup</span><span>Zajęcia grupowe</span><span>Trening personalny</span><span>Redukcja tkanki tłuszczowej</span><span>Przygotowanie motoryczne</span><span>Siła i sylwetka</span><span>Zdrowy kręgosłup</span><span>Zajęcia grupowe</span></div></div>' );
 	$home .= kbm_section(
-		kbm_html( '<div class="kbm-inline-cta kbm-free-entry" style="margin:0"><p class="kbm-eyebrow">Na dobry początek</p><h2>Pierwsze wejście do klubu jest darmowe</h2><p>Przyjdź na ul. Nyską 61A i sprawdź studio, zanim kupisz karnet. Pierwsze wejście nic Cię nie kosztuje.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/kontakt/">Umów pierwsze wejście</a><a class="kbm-btn kbm-btn--ghost" href="/karnety/">Zobacz karnety</a></div></div>' ),
+		kbm_sc( '[kbm_free_entry]' ),
 		'is-sand'
 	);
 	$home .= kbm_section(
@@ -113,7 +113,7 @@ function kbm_pages_content() {
 		kbm_html( '<div class="kbm-split"><div><p class="kbm-eyebrow">Kontakt i dojazd</p><h2>Wpadnij na Nyską 61A</h2>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<div class="kbm-btn-row" style="margin-top:24px"><a class="kbm-btn kbm-btn--gold" href="/kontakt/">Napisz do nas</a><a class="kbm-btn kbm-btn--ghost" href="#czat">Zapytaj asystenta</a></div></div><div>' ) . kbm_sc( '[kbm_map]' ) . kbm_html( '</div></div>' ),
 		'is-dark'
 	);
-	$p['strona-glowna'] = array( 'Strona główna', $home, 'page-landing', 'Kameralne studio na Nyskiej 61A: siłownia 6–23 bez recepcji, trening personalny i zajęcia w małych grupach. Pierwsze wejście za darmo.', 'Siłownia i trener personalny Wrocław Krzyki | KB Motion' );
+	$p['strona-glowna'] = array( 'Strona główna', $home, 'page-landing', 'Kameralne studio na Nyskiej 61A: siłownia 6–23 bez recepcji, trening personalny i zajęcia w małych grupach. Darmowe pierwsze wejście na siłownię i zajęcia.', 'Siłownia i trener personalny Wrocław Krzyki | KB Motion' );
 
 	/* ---------------- KARNETY ---------------- */
 	$k  = kbm_section(
@@ -121,6 +121,7 @@ function kbm_pages_content() {
 		. kbm_sc( '[kbm_pricing cat="karnety"]' ),
 		'is-sand'
 	);
+	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ) );
 	$k .= kbm_section(
 		kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Trenujesz z trenerem?</p><h2>Treningi personalne od 150 zł</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Cena kolejnych treningów zależy od trenera (150 lub 200 zł), a pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Do treningów potrzebny jest karnet, najlepiej Siłownia z trenerem.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz treningi personalne</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja online 0 zł</a></div></div>' )
 	);
@@ -223,7 +224,7 @@ function kbm_pages_content() {
 		. kbm_html( '<div class="kbm-gallery kbm-gallery--full"><figure><img src="{{img:hero}}" alt="Studio KB Motion" loading="lazy"></figure><figure><img src="{{img:studio1}}" alt="Wnętrze KB Motion" loading="lazy"></figure><figure><img src="{{img:studio2}}" alt="Strefa siłowa" loading="lazy"></figure><figure><img src="{{img:studio3}}" alt="Stanowisko treningowe" loading="lazy"></figure><figure><img src="{{img:studio4}}" alt="Sprzęt KB Motion" loading="lazy"></figure><figure><img src="{{img:studio5}}" alt="Sala fitness" loading="lazy"></figure><figure><img src="{{img:studio6}}" alt="Strefa treningowa" loading="lazy"></figure><figure><img src="{{img:studio7}}" alt="Detale wnętrza" loading="lazy"></figure><figure><img src="{{img:studio8}}" alt="KB Motion Wrocław" loading="lazy"></figure><figure><img src="{{img:g_dumbbells}}" alt="Hantle i ławki w strefie wolnych ciężarów" loading="lazy"></figure><figure><img src="{{img:g_rack}}" alt="Klatka do przysiadów z talerzami" loading="lazy"></figure><figure><img src="{{img:g_plates}}" alt="Talerze olimpijskie PROUD" loading="lazy"></figure><figure><img src="{{img:g_functional}}" alt="Strefa funkcjonalna z torem sprinterskim" loading="lazy"></figure><figure><img src="{{img:g_sled}}" alt="Sanki treningowe i lina do battle rope" loading="lazy"></figure><figure><img src="{{img:g_boxes}}" alt="Skrzynie plyometryczne i gumy oporowe" loading="lazy"></figure><figure><img src="{{img:g_balls}}" alt="Piłki lekarskie i worki treningowe" loading="lazy"></figure></div>' )
 	);
 	$gal .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><h2>Zobacz to na żywo</h2><p>Przyjdź na konsultację z pierwszym treningiem w studiu (99 zł) albo zacznij od bezpłatnej konsultacji online.</p>' . kbm_cta_html( 'Kup karnet', 'Umów trening' ) . '</div>' ) );
-	$p['galeria'] = array( 'Galeria', $gal, 'page-landing', 'Zobacz wnętrze KB Motion przy Nyskiej 61A: strefa siłowa, sala fitness, sprzęt i wejście. Pierwsze wejście do studia jest darmowe.', 'Zdjęcia studia KB Motion – siłownia na Krzykach' );
+	$p['galeria'] = array( 'Galeria', $gal, 'page-landing', 'Zobacz wnętrze KB Motion przy Nyskiej 61A: strefa siłowa, sala fitness, sprzęt i wejście. Pierwsze wejście na siłownię lub zajęcia jest darmowe.', 'Zdjęcia studia KB Motion – siłownia na Krzykach' );
 
 	/* ---------------- KONTAKT ---------------- */
 	$c  = kbm_section(
@@ -237,7 +238,7 @@ function kbm_pages_content() {
 	);
 	$c .= kbm_section(
 		kbm_head( 'Wejście', 'Jak wejść do studia' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Otwierasz drzwi kodem QR z aplikacji KB Motion, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze wejście, żeby zobaczyć studio, jest darmowe: napisz do nas przez formularz powyżej.</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Otwierasz drzwi kodem QR z aplikacji KB Motion, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe: <a href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">odbierz je online</a>.</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
 		'is-sand'
 	);
 	$p['kontakt'] = array( 'Kontakt', $c, 'page-landing', 'KB Motion, ul. Nyska 61A, 50-505 Wrocław (Krzyki, Tarnogaj). Czynne codziennie 6–23. Telefon, e-mail, mapa i wskazówki dojazdu.', 'Kontakt i dojazd – KB Motion, Nyska 61A Wrocław' );
