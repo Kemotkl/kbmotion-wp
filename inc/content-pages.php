@@ -126,6 +126,7 @@ function kbm_pages_content() {
 	$k .= kbm_section(
 		kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Trenujesz z trenerem?</p><h2>Treningi personalne od 150 zł</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Cena kolejnych treningów zależy od trenera (150 lub 200 zł), a pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Do treningów potrzebny jest karnet, najlepiej Siłownia z trenerem.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz treningi personalne</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja online 0 zł</a></div></div>' )
 	);
+	$k .= kbm_section( kbm_sc( '[kbm_mini]' ), 'is-sand' );
 	$k .= kbm_section(
 		kbm_head( 'Pytania o karnety', 'Wszystko, co warto wiedzieć' ) . kbm_sc( '[kbm_faq set="karnety"]' )
 		. kbm_html( '<p style="margin-top:28px">Prowadzisz własnych podopiecznych? Sprawdź <a href="#dla-trenerow">karnet trenerski</a>.</p>' )
@@ -155,6 +156,7 @@ function kbm_pages_content() {
 		. kbm_sc( '[kbm_pricing cat="treningi-personalne"]' ),
 		'is-sand'
 	);
+	$t .= kbm_section( kbm_sc( '[kbm_mini]' ) );
 	$t .= kbm_section(
 		kbm_head( 'Jak pracujemy', 'Od pierwszej rozmowy do efektów', '', true )
 		. kbm_html( '<div class="kbm-steps"><div class="kbm-step"><h3>Konsultacja</h3><p>Poznajemy Twój cel, historię treningową i zdrowie (ankieta PAR-Q). Online za darmo albo w studiu razem z pierwszym treningiem za 99 zł.</p></div><div class="kbm-step"><h3>Trening wdrożeniowy</h3><p>Sprawdzamy technikę i możliwości.</p></div><div class="kbm-step"><h3>Regularna praca</h3><p>Trener pilnuje progresji, techniki i motywacji. Ty widzisz efekty.</p></div></div>' ) . kbm_consult_compare_html(),
@@ -230,7 +232,7 @@ function kbm_pages_content() {
 
 	/* ---------------- KONTAKT ---------------- */
 	$c  = kbm_section(
-		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Dyskretna przestrzeń treningowa</p><h1>Kontakt i dojazd: ul. Nyska 61A, Wrocław</h1><p class="kbm-lead">Kameralne studio we Wrocławiu łączące nowoczesny wstęp przez aplikację z dedykowaną opieką trenerską.</p>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<p style="margin-top:20px">Masz szybkie pytanie? <a href="#czat">Zapytaj asystenta</a> – odpowiada od razu.</p></div><div><h2 style="font-size:1.6rem">Zadaj pytanie zespołowi</h2>' ) . kbm_sc( '[kbm_form type="contact"]' ) . kbm_html( '</div></div>' ),
+		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Dyskretna przestrzeń treningowa</p><h1>Kontakt i dojazd: ul. Nyska 61A, Wrocław</h1><p class="kbm-lead">Kameralne studio we Wrocławiu łączące nowoczesny wstęp przez aplikację z dedykowaną opieką trenerską.</p>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<p style="margin-top:20px">Masz szybkie pytanie? <a href="#czat">Zapytaj asystenta</a> – odpowiada od razu.</p></div><div id="formularz"><h2 style="font-size:1.6rem">Zadaj pytanie zespołowi</h2>' ) . kbm_sc( '[kbm_form type="contact"]' ) . kbm_html( '</div></div>' ),
 		'is-sand'
 	);
 	$c .= kbm_section(

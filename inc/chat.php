@@ -17,6 +17,7 @@ function kbm_knowledge() {
 		}
 		$k[] = 'TELEFON: w razie pytań można śmiało dzwonić do właścicieli studia: ' . implode( ', ', $tel ) . '. Odbierają osobiście.';
 	}
+	$k[] = 'MINI GRUPY: treningi w mini grupach 3–4 osobowych prowadzi trener klubowy, 75 zł za trening od osoby (trening personalny 1:1 kosztuje 150–200 zł). Można przyjść ze znajomymi, a kto nie ma grupy, temu klub zbierze grupę, w której poczuje się komfortowo. Zapis: formularz ' . kbm_mini_signup_url() . ' albo telefon do właścicieli.';
 	$al  = kbm_app_links();
 	$k[] = 'APLIKACJA KLUBOWA: klub korzysta z aplikacji eFitness (iPhone: ' . $al['ios'] . ', Android: ' . $al['android'] . '). Po instalacji trzeba wybrać z listy klub KB Motion i zalogować się danymi z zaproszenia wysłanego po zakupie. W aplikacji jest kod QR do wejścia, zapisy na zajęcia i karnet.';
 	$k[] = 'ZAKUP: karnety, treningi i bufet kupuje się online na stronie (płatność kartą, BLIK, szybkim przelewem). Po zakupie karnetu obsługa aktywuje go w systemie klubowym i wysyła zaproszenie do aplikacji.';

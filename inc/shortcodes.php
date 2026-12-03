@@ -445,3 +445,36 @@ add_filter( 'render_block', function ( $html, $block ) {
 	}
 	return $html;
 }, 10, 2 );
+
+
+/* Mini-group training offer (3–4 people, 75 zł per person per session). [kbm_mini] */
+function kbm_mini_signup_url() {
+	return add_query_arg( 'temat', 'mini-grupa', kbm_url( 'kontakt' ) ) . '#formularz';
+}
+add_shortcode( 'kbm_mini', function () {
+	$ph  = kbm_phones();
+	$tel = $ph ? '<a class="kbm-mini__tel" href="' . esc_attr( $ph[0]['tel'] ) . '">albo zadzwoń: ' . esc_html( $ph[0]['num'] ) . '</a>' : '';
+	$ico = array(
+		'group' => '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13Zm8 0c-.3 0-.6 0-1 .1a4.2 4.2 0 0 1 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5Z"/></svg>',
+		'check' => '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
+		'coach' => '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 12c4.4 0 8 2 8 4.5V22H4v-3.5C4 16 7.6 14 12 14Z"/></svg>',
+	);
+	$li  = function ( $i, $b, $t ) use ( $ico ) {
+		return '<li><span class="kbm-mini__ico" aria-hidden="true">' . $ico[ $i ] . '</span><span><b>' . $b . '</b>' . $t . '</span></li>';
+	};
+	return '<div class="kbm-mini kbm-reveal" id="mini-grupy">'
+		. '<div class="kbm-mini__txt"><p class="kbm-eyebrow">Nowość · treningi w mini grupach</p>'
+		. '<h2>Trening personalny jest za drogi? Trenuj w mini grupie</h2>'
+		. '<p class="kbm-mini__lead">Zabierz znajomych i trenujmy razem. Trener prowadzi całą grupę, poprawia technikę każdej osoby i dobiera ćwiczenia do Waszego poziomu. Jakość treningu personalnego, za mniejsze pieniądze.</p>'
+		. '<ul class="kbm-mini__perks">'
+		. $li( 'group', 'Grupy 3–4 osobowe', 'Trener ma czas dla każdego.' )
+		. $li( 'check', 'Nie masz ekipy? Nie przejmuj się', 'Zbierzemy grupę za Ciebie, taką, w której poczujesz się komfortowo.' )
+		. $li( 'coach', 'Prowadzi: trener klubowy', 'Doświadczony trener KB Motion.' )
+		. '</ul></div>'
+		. '<div class="kbm-mini__card"><div class="kbm-mini__people" aria-hidden="true"><i></i><i></i><i></i><i class="is-plus">+1</i></div>'
+		. '<p class="kbm-mini__k">Cena za trening</p>'
+		. '<p class="kbm-mini__price"><b>75</b><span>zł<small>/ osoba</small></span></p>'
+		. '<p class="kbm-mini__cmp">Trening personalny 1:1 to 150–200 zł</p>'
+		. '<a class="kbm-btn kbm-btn--gold" href="' . esc_url( kbm_mini_signup_url() ) . '">Zapisz się do mini grupy</a>'
+		. $tel . '</div></div>';
+} );

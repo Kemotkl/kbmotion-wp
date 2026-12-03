@@ -338,3 +338,33 @@ a.kbm-btn--gold,a.kbm-btn--gold:visited,a.kbm-btn--gold:hover,.kbm-btn--gold:foc
 @media (max-width:420px){.kbm-app__btns{grid-template-columns:1fr}}
 .kbm-app .kbm-eyebrow,.kbm-app p.kbm-eyebrow{color:#8a6a2f!important}
 .kbm-app__txt>p:not(.kbm-eyebrow){color:#5f5a52}
+
+/* Mini-group offer — 1.0.66 */
+.kbm-mini{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kbm-mini h2{margin:.2em 0 .45em;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.1}
+.kbm-mini .kbm-eyebrow{color:#8a6a2f}
+.kbm-mini__lead{margin:0 0 1.4em;color:#4f4a42;font-size:1.05rem;line-height:1.65;max-width:60ch}
+.kbm-mini__perks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.kbm-mini__perks li{display:flex;gap:14px;align-items:flex-start;line-height:1.45;color:#4f4a42}
+.kbm-mini__perks b{display:block;color:var(--kbm-text,#111);font-size:1.02rem}
+.kbm-mini__ico{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid rgba(200,161,90,.45);color:#8a6a2f}
+.kbm-mini__ico svg{width:22px;height:22px}
+.kbm-mini__card{position:relative;background:#111;color:#fff;border-radius:22px;padding:clamp(26px,3.5vw,40px);display:grid;gap:6px;justify-items:start;box-shadow:0 30px 70px -35px rgba(0,0,0,.6);overflow:hidden}
+.kbm-mini__card::after{content:"";position:absolute;inset:auto -60px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(200,161,90,.35),transparent 70%)}
+.kbm-mini__people{display:flex;margin-bottom:14px}
+.kbm-mini__people i{width:44px;height:44px;border-radius:50%;border:3px solid #111;margin-left:-10px;background:linear-gradient(135deg,#d9b877,#a7823f)}
+.kbm-mini__people i:first-child{margin-left:0}
+.kbm-mini__people i:nth-child(2){background:linear-gradient(135deg,#bfa274,#8d6e3c)}
+.kbm-mini__people i:nth-child(3){background:linear-gradient(135deg,#e6cf9f,#b8955a)}
+.kbm-mini__people .is-plus{background:#2a2a2a;color:#e8d3a6;display:grid;place-items:center;font-size:.85rem;font-weight:700;font-style:normal;border-style:dashed;border-color:#8a6a2f}
+.kbm-mini__k{margin:0;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:#e0c48d;font-weight:700}
+.kbm-mini__price{margin:0;display:flex;align-items:flex-end;gap:8px;line-height:1}
+.kbm-mini__price b{font-size:clamp(4rem,8vw,5.4rem);font-weight:800;letter-spacing:-.03em;color:#fff}
+.kbm-mini__price span{display:grid;font-size:1.6rem;font-weight:700;padding-bottom:.45em;color:#e0c48d}
+.kbm-mini__price small{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.75)}
+.kbm-mini__cmp{margin:.2em 0 1.1em;font-size:.92rem;color:rgba(255,255,255,.72)}
+.kbm-mini__card .kbm-btn{position:relative;z-index:1;width:auto;justify-self:stretch;box-sizing:border-box;min-height:54px;color:#111!important}
+.kbm-mini__tel{position:relative;z-index:1;margin-top:8px;align-self:center;justify-self:center;color:#e0c48d!important;font-size:.92rem;text-decoration:none}
+.kbm-mini__tel:hover{text-decoration:underline}
+@media (max-width:860px){.kbm-mini{grid-template-columns:1fr}}
+#formularz{scroll-margin-top:110px}

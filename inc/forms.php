@@ -74,7 +74,8 @@ add_shortcode( 'kbm_form', function ( $atts ) {
 				echo $f( 'when', 'Preferowana pora', '<select id="' . $id( 'when' ) . '" name="when"><option>Rano (6–10)</option><option>W ciągu dnia (10–16)</option><option>Po pracy (16–20)</option><option>Wieczorem (20–23)</option><option>Elastycznie</option></select>' );
 			}
 			$msg_label = 'contact' === $type ? 'Wiadomość <span aria-hidden="true">*</span>' : 'Dodatkowe informacje (kontuzje, oczekiwania)';
-			echo $f( 'message', $msg_label, '<textarea id="' . $id( 'message' ) . '" name="message" rows="5" maxlength="3000"' . ( 'contact' === $type ? ' required' : '' ) . '></textarea>' );
+			$msg_pre   = ( 'contact' === $type && isset( $_GET['temat'] ) && 'mini-grupa' === $_GET['temat'] ) ? "Chcę zapisać się na treningi w mini grupie (3–4 osoby, 75 zł za trening).\nMam już ekipę / szukam grupy (niepotrzebne skreśl).\nPasujące dni i godziny: " : '';
+			echo $f( 'message', $msg_label, '<textarea id="' . $id( 'message' ) . '" name="message" rows="5" maxlength="3000"' . ( 'contact' === $type ? ' required' : '' ) . '>' . esc_textarea( $msg_pre ) . '</textarea>' );
 			?>
 		</div>
 		<div class="kbm-consents">

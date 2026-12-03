@@ -22,6 +22,7 @@ function kbm_start_landing_filter( $html ) {
 	$html = kbm_start_offer( $html );
 	$html = kbm_start_call( $html );
 	$html = kbm_start_free_entry( $html );
+	$html = kbm_start_mini( $html );
 	return strtr( $html, array(
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
@@ -375,3 +376,46 @@ function kbm_start_free_entry( $html ) {
 		. '</div></div></section>' . "\n\n  ";
 	return str_replace( $anchor, $band . $anchor, $html );
 }
+
+
+/* Mini-group training offer (3–4 people, 75 zł per person): own band just before the sign-up section. */
+function kbm_start_mini( $html ) {
+	$anchor = '<section class="kbs-sec" id="zapis">';
+	if ( false === strpos( $html, $anchor ) || false !== strpos( $html, 'kbs-mini' ) || ! function_exists( 'kbm_mini_signup_url' ) ) {
+		return $html;
+	}
+	$ph  = kbm_phones();
+	$css = '<style>'
+		. '.kbs-mini{background:#0d0d0d;border-top:1px solid var(--line);padding-block:clamp(48px,7vw,80px)}'
+		. '.kbs-mini__grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.85fr);gap:clamp(24px,4vw,56px);align-items:center}'
+		. '.kbs-mini__txt h2{margin:.25em 0 .45em;color:#fff;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.05}'
+		. '.kbs-mini__txt>p{margin:0 0 1.3em;color:#d8d2c8;max-width:40em}'
+		. '.kbs-mini__perks{list-style:none;margin:0;padding:0;display:grid;gap:12px}'
+		. '.kbs-mini__perks li{display:flex;gap:12px;align-items:flex-start;color:#d8d2c8;line-height:1.45}'
+		. '.kbs-mini__perks b{display:block;color:#fff}'
+		. '.kbs-mini__perks li::before{content:"";flex:0 0 10px;height:10px;margin-top:.45em;border-radius:50%;background:var(--gold)}'
+		. '.kbs-mini__card{display:grid;gap:6px;padding:clamp(24px,3.5vw,38px);border:1.5px solid var(--gold);border-radius:22px;background:linear-gradient(160deg,rgba(200,161,90,.16),rgba(200,161,90,.03))}'
+		. '.kbs-mini__k{margin:0;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}'
+		. '.kbs-mini__price{margin:0;display:flex;align-items:flex-end;gap:8px;line-height:1;color:#fff}'
+		. '.kbs-mini__price b{font-family:var(--display);font-size:clamp(3.6rem,7vw,4.8rem);font-weight:600}'
+		. '.kbs-mini__price span{display:grid;font-size:1.4rem;font-weight:700;padding-bottom:.4em;color:var(--gold)}'
+		. '.kbs-mini__price small{font-size:.8rem;font-weight:500;color:#d8d2c8}'
+		. '.kbs-mini__cmp{margin:.2em 0 1em;color:#bdb6aa;font-size:.92rem}'
+		. '.kbs-mini__card .kbs-btn{justify-self:stretch;text-align:center;justify-content:center}'
+		. '.kbs-mini__tel{justify-self:center;margin-top:6px;color:var(--gold)!important;text-decoration:none;font-size:.92rem}'
+		. '@media (max-width:860px){.kbs-mini__grid{grid-template-columns:1fr}}'
+		. '</style>';
+	$band = $css . '<section class="kbs-mini" id="mini-grupy" aria-labelledby="kbs-mini-h"><div class="kbs-wrap"><div class="kbs-mini__grid">'
+		. '<div class="kbs-mini__txt"><p class="kbs-eyebrow">Nowość · treningi w mini grupach</p><h2 id="kbs-mini-h">Trening personalny jest za drogi? Trenuj w mini grupie</h2>'
+		. '<p>Zabierz znajomych i trenujmy razem. Trener prowadzi całą grupę i poprawia technikę każdej osoby.</p>'
+		. '<ul class="kbs-mini__perks"><li><span><b>Grupy 3–4 osobowe</b>Trener ma czas dla każdego.</span></li>'
+		. '<li><span><b>Nie masz ekipy? Nie przejmuj się</b>Zbierzemy grupę za Ciebie, taką, w której poczujesz się komfortowo.</span></li>'
+		. '<li><span><b>Prowadzi: trener klubowy</b>Doświadczony trener KB Motion.</span></li></ul></div>'
+		. '<div class="kbs-mini__card"><p class="kbs-mini__k">Cena za trening</p><p class="kbs-mini__price"><b>75</b><span>zł<small>/ osoba</small></span></p>'
+		. '<p class="kbs-mini__cmp">Trening personalny 1:1 to 150–200 zł</p>'
+		. '<a class="kbs-btn kbs-btn--gold" href="' . esc_url( kbm_mini_signup_url() ) . '" data-cta="mini-group">Zapisz się do mini grupy</a>'
+		. ( $ph ? '<a class="kbs-mini__tel" href="' . esc_attr( $ph[0]['tel'] ) . '">albo zadzwoń: ' . esc_html( $ph[0]['num'] ) . '</a>' : '' )
+		. '</div></div></div></section>' . "\n\n  ";
+	return str_replace( $anchor, $band . $anchor, $html );
+}
+
