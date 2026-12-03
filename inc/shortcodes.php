@@ -15,8 +15,8 @@ function kbm_faq_data() {
 			array( 'Czy mogę odstąpić od umowy?', 'Kupując online jako konsument, możesz odstąpić od umowy w ciągu 14 dni. Jeśli na Twoje wyraźne żądanie zaczniesz korzystać z usługi wcześniej, zwracamy kwotę proporcjonalną do niewykorzystanej części. Szczegóły znajdziesz w regulaminie sklepu.' ),
 		),
 		'treningi' => array(
-			array( 'Jak zacząć współpracę z trenerem?', 'Masz dwie możliwości. Konsultacja online z trenerem jest bezpłatna. Konsultacja w studiu razem z pierwszym treningiem wdrożeniowym (ok. 60 minut) kosztuje 99 zł: poznamy Twoje cele, sprawdzimy technikę i ułożymy plan.' ),
-			array( 'Ile kosztuje trening personalny?', 'Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Kolejne treningi zależą od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia) lub 150 zł (Agata Szewczuk, Gustave, Aleksander, Paweł). Pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Trening personalny dla dwóch osób kosztuje 250 zł, a pakiet 10 treningów dla dwóch osób 2500 zł. Wspólny trening rodzica z dzieckiem (7–15 lat) kosztuje 200 zł.' ),
+			array( 'Jak zacząć współpracę z trenerem?', 'Masz dwie możliwości. Konsultacja stacjonarna z trenerem w studiu jest bezpłatna. Konsultacja razem z pierwszym treningiem wdrożeniowym (ok. 60 minut) kosztuje 99 zł: poznamy Twoje cele, sprawdzimy technikę i ułożymy plan.' ),
+			array( 'Ile kosztuje trening personalny?', 'Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Kolejne treningi zależą od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia) lub 150 zł (Agata Szewczuk, Gustave, Aleksander, Paweł). Pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Trening personalny dla dwóch osób kosztuje 250 zł, a pakiet 10 treningów dla dwóch osób 2500 zł. Wspólny trening rodzica z dzieckiem (7–15 lat) kosztuje 200 zł.' ),
 			array( 'Czy mogę trenować razem z dzieckiem?', 'Tak. Trening rodzic + dziecko jest dla dzieci w wieku od 7 do 15 lat i kosztuje 200 zł za wspólny trening. Wchodzicie razem na jednym karnecie rodzica, a na pierwszy trening możecie przyjść bez karnetu. Trenera dobiera klub, dopasowując go do wieku dziecka i Waszego celu.' ),
 			array( 'Czy do treningów personalnych potrzebuję karnetu?', 'Tak, do treningów i pakietów potrzebny jest aktywny karnet na wejście do studia. Najkorzystniejszy jest karnet Siłownia z trenerem (219 zł/mies.) albo Siłownia 4 wejścia w miesiącu (149 zł). Przy treningu rodzic + dziecko wystarczy jeden karnet rodzica, a pierwszy trening odbywa się bez karnetu.' ),
 			array( 'Czy mogę wybrać konkretnego trenera?', 'Tak. Przy pojedynczym treningu wybierasz trenera przy zakupie albo w formularzu rezerwacji, gdzie przy każdym nazwisku widać cenę. W pakiecie 10 treningów trenera dobiera klub.' ),
@@ -320,10 +320,10 @@ add_shortcode( 'kbm_app', function ( $atts ) {
 	$atts = shortcode_atts( array( 'variant' => 'band' ), $atts );
 	$note = '<p class="kbm-app__note"><strong>Ważne:</strong> po zainstalowaniu aplikacji eFitness wybierz z listy klub <strong>KB Motion</strong>.</p>';
 	if ( 'compact' === $atts['variant'] ) {
-		return '<div class="kbm-app kbm-app--compact"><p class="kbm-app__lead"><strong>Aplikacja klubowa:</strong> pobierz eFitness na telefon.</p>' . kbm_app_buttons_html() . $note . '</div>';
+		return '<div class="kbm-app kbm-app--compact"><p class="kbm-app__lead"><strong>Bez aplikacji nie wejdziesz do klubu.</strong> Drzwi otwierasz kodem QR z aplikacji eFitness, więc zainstaluj ją przed pierwszą wizytą.</p>' . kbm_app_buttons_html() . $note . '</div>';
 	}
-	return '<div class="kbm-app kbm-reveal"><div class="kbm-app__txt"><p class="kbm-eyebrow">Aplikacja klubowa</p><h2>Wejście, zapisy i karnet w telefonie</h2>'
-		. '<p>Do studia wchodzisz kodem QR z aplikacji klubowej, w niej też zapisujesz się na zajęcia i sprawdzasz swój karnet. Korzystamy z aplikacji eFitness.</p>'
+	return '<div class="kbm-app kbm-reveal"><div class="kbm-app__txt"><p class="kbm-eyebrow">Aplikacja klubowa</p><h2>Bez aplikacji nie wejdziesz do klubu</h2>'
+		. '<p>Drzwi studia otwierasz kodem QR z aplikacji klubowej eFitness, na miejscu nie ma recepcji. W aplikacji zapisujesz się też na zajęcia i sprawdzasz swój karnet. Zainstaluj ją, zanim przyjdziesz.</p>'
 		. '<ol class="kbm-app__steps"><li><b>1</b><span>Pobierz aplikację eFitness</span></li><li><b>2</b><span>Z listy klubów wybierz <strong>KB Motion</strong></span></li><li><b>3</b><span>Zaloguj się danymi z zaproszenia, które wyślemy po zakupie</span></li></ol></div>'
 		. '<div class="kbm-app__side">' . kbm_app_buttons_html() . '<p class="kbm-app__hint">iPhone: App Store · Android: Google Play</p></div></div>';
 } );
@@ -423,10 +423,13 @@ add_filter( 'render_block_core/heading', function ( $html ) {
 	return $html;
 } );
 
-/* Theme footer label: make clear the free consultation is online (theme files are not redeployed separately). */
+/* Theme footer label: make clear the free consultation is in the studio (theme files are not redeployed separately). */
 add_filter( 'render_block', function ( $html, $block ) {
+	if ( in_array( $block['blockName'] ?? '', array( 'core/template-part', 'core/navigation', 'core/navigation-link' ), true ) ) { // Tomasz 3.12.2026: consultation only in the studio.
+		$html = str_replace( array( 'Bezpłatna konsultacja online', 'Konsultacja online' ), array( 'Bezpłatna konsultacja stacjonarna', 'Konsultacja stacjonarna' ), $html );
+	}
 	if ( 'core/template-part' === ( $block['blockName'] ?? '' ) && 'footer' === ( $block['attrs']['slug'] ?? '' ) ) {
-		$html = str_replace( '>Bezpłatna konsultacja<', '>Bezpłatna konsultacja online<', $html );
+		$html = str_replace( '>Bezpłatna konsultacja<', '>Bezpłatna konsultacja stacjonarna<', $html );
 		// Owners' phone numbers under the footer call to action.
 		if ( kbm_phones() && false === strpos( $html, 'kbm-footer__call' ) && preg_match( '#<h2 class="wp-block-heading kbm-footer__cta-title">.*?</h2>#s', $html, $m ) ) {
 			$links = array();

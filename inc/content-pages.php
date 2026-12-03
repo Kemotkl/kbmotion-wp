@@ -29,9 +29,9 @@ function kbm_head( $eyebrow, $title, $lead = '', $center = false, $tag = 'h2' ) 
 }
 
 function kbm_consult_compare_html() {
-	return kbm_html( '<div class="kbm-consult" role="group" aria-label="Jak zacząć: konsultacja online lub trening w studiu">'
-		. '<div class="kbm-consult__card"><p class="kbm-eyebrow">Online</p><h3>Konsultacja online</h3><p class="kbm-consult__price">0 zł</p><p>Rozmowa z trenerem o Twoim celu, zdrowiu i dotychczasowych treningach. Doradzimy, od czego zacząć i jaki karnet lub pakiet wybrać.</p><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/#zapis">Zapisz się bezpłatnie</a></div>'
-		. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">W studiu, ul. Nyska 61A</p><h3>Konsultacja + trening</h3><p class="kbm-consult__price">99 zł</p><p>Ok. 60 minut z wybranym trenerem na miejscu: konsultacja, pierwszy trening wdrożeniowy i ocena techniki.</p><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#pakiety">Kup za 99 zł</a></div>'
+	return kbm_html( '<div class="kbm-consult" role="group" aria-label="Jak zacząć: konsultacja stacjonarna lub konsultacja z treningiem">'
+		. '<div class="kbm-consult__card"><p class="kbm-eyebrow">W studiu, ul. Nyska 61A</p><h3>Konsultacja stacjonarna</h3><p class="kbm-consult__price">0 zł</p><p>Spotkanie z trenerem w studiu: rozmowa o Twoim celu, zdrowiu i dotychczasowych treningach, a przy okazji poznasz salę i sprzęt. Doradzimy, od czego zacząć i jaki karnet lub pakiet wybrać.</p><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/#zapis">Zapisz się bezpłatnie</a></div>'
+		. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Od razu z treningiem</p><h3>Konsultacja + trening</h3><p class="kbm-consult__price">99 zł</p><p>Ok. 60 minut z wybranym trenerem na miejscu: konsultacja, pierwszy trening wdrożeniowy i ocena techniki.</p><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#pakiety">Kup za 99 zł</a></div>'
 		. '</div>' );
 }
 
@@ -87,7 +87,7 @@ function kbm_pages_content() {
 		'is-sand'
 	);
 	$home .= kbm_section(
-		kbm_html( '<div class="kbm-split is-reverse"><div class="kbm-reveal"><p class="kbm-eyebrow">Treningi personalne</p><h2>Efekty bez zgadywania</h2><p class="kbm-lead">Redukcja tkanki tłuszczowej, siła, mobilność albo powrót do formy. Zaczynamy od konsultacji i treningu wdrożeniowego, a potem trener prowadzi Cię krok po kroku.</p><ul class="kbm-checklist"><li>Analiza celu, techniki i możliwości</li><li>Plan treningowy dopasowany do Twojego tygodnia</li><li>Bezpieczeństwo także przy kontuzjach</li><li>Pakiet 10 treningów z trenerem klubowym: 1500 zł</li></ul><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zacznij od 99 zł</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja online 0 zł</a></div></div><div class="kbm-reveal"><img src="{{img:studio3}}" alt="Trening personalny w KB Motion Wrocław" loading="lazy" width="900" height="1125"></div></div>' )
+		kbm_html( '<div class="kbm-split is-reverse"><div class="kbm-reveal"><p class="kbm-eyebrow">Treningi personalne</p><h2>Efekty bez zgadywania</h2><p class="kbm-lead">Redukcja tkanki tłuszczowej, siła, mobilność albo powrót do formy. Zaczynamy od konsultacji i treningu wdrożeniowego, a potem trener prowadzi Cię krok po kroku.</p><ul class="kbm-checklist"><li>Analiza celu, techniki i możliwości</li><li>Plan treningowy dopasowany do Twojego tygodnia</li><li>Bezpieczeństwo także przy kontuzjach</li><li>Pakiet 10 treningów z trenerem klubowym: 1500 zł</li></ul><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zacznij od 99 zł</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja stacjonarna 0 zł</a></div></div><div class="kbm-reveal"><img src="{{img:studio3}}" alt="Trening personalny w KB Motion Wrocław" loading="lazy" width="900" height="1125"></div></div>' )
 	);
 	$home .= kbm_section(
 		kbm_head( 'Jak zacząć', 'Trzy kroki do pierwszego treningu', '', true )
@@ -113,6 +113,7 @@ function kbm_pages_content() {
 		kbm_html( '<div class="kbm-split"><div><p class="kbm-eyebrow">Kontakt i dojazd</p><h2>Wpadnij na Nyską 61A</h2>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<div class="kbm-btn-row" style="margin-top:24px"><a class="kbm-btn kbm-btn--gold" href="/kontakt/">Napisz do nas</a><a class="kbm-btn kbm-btn--ghost" href="#czat">Zapytaj asystenta</a></div></div><div>' ) . kbm_sc( '[kbm_map]' ) . kbm_html( '</div></div>' ),
 		'is-dark'
 	);
+	$home .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['strona-glowna'] = array( 'Strona główna', $home, 'page-landing', 'Kameralne studio na Nyskiej 61A: siłownia 6–23 bez recepcji, trening personalny i zajęcia w małych grupach. Darmowe pierwsze wejście na siłownię i zajęcia.', 'Siłownia i trener personalny Wrocław Krzyki | KB Motion' );
 
 	/* ---------------- KARNETY ---------------- */
@@ -124,7 +125,7 @@ function kbm_pages_content() {
 	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
 	$k .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$k .= kbm_section(
-		kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Trenujesz z trenerem?</p><h2>Treningi personalne od 150 zł</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Cena kolejnych treningów zależy od trenera (150 lub 200 zł), a pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Do treningów potrzebny jest karnet, najlepiej Siłownia z trenerem.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz treningi personalne</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja online 0 zł</a></div></div>' )
+		kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Trenujesz z trenerem?</p><h2>Treningi personalne od 150 zł</h2><p>Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Cena kolejnych treningów zależy od trenera (150 lub 200 zł), a pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Do treningów potrzebny jest karnet, najlepiej Siłownia z trenerem.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz treningi personalne</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja stacjonarna 0 zł</a></div></div>' )
 	);
 	$k .= kbm_section( kbm_sc( '[kbm_mini]' ), 'is-sand' );
 	$k .= kbm_section(
@@ -159,7 +160,7 @@ function kbm_pages_content() {
 	$t .= kbm_section( kbm_sc( '[kbm_mini]' ) );
 	$t .= kbm_section(
 		kbm_head( 'Jak pracujemy', 'Od pierwszej rozmowy do efektów', '', true )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step"><h3>Konsultacja</h3><p>Poznajemy Twój cel, historię treningową i zdrowie (ankieta PAR-Q). Online za darmo albo w studiu razem z pierwszym treningiem za 99 zł.</p></div><div class="kbm-step"><h3>Trening wdrożeniowy</h3><p>Sprawdzamy technikę i możliwości.</p></div><div class="kbm-step"><h3>Regularna praca</h3><p>Trener pilnuje progresji, techniki i motywacji. Ty widzisz efekty.</p></div></div>' ) . kbm_consult_compare_html(),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step"><h3>Konsultacja</h3><p>Poznajemy Twój cel, historię treningową i zdrowie (ankieta PAR-Q). W studiu: sama rozmowa za darmo albo razem z pierwszym treningiem za 99 zł.</p></div><div class="kbm-step"><h3>Trening wdrożeniowy</h3><p>Sprawdzamy technikę i możliwości.</p></div><div class="kbm-step"><h3>Regularna praca</h3><p>Trener pilnuje progresji, techniki i motywacji. Ty widzisz efekty.</p></div></div>' ) . kbm_consult_compare_html(),
 		'is-dark'
 	);
 	$t .= kbm_section(
@@ -170,7 +171,8 @@ function kbm_pages_content() {
 		'is-sand'
 	);
 	$t .= kbm_section( kbm_head( 'FAQ', 'Pytania o treningi personalne' ) . kbm_sc( '[kbm_faq set="treningi"]' ) );
-	$p['treningi-personalne'] = array( 'Treningi personalne', $t, 'page-landing', 'Trening personalny przy Nyskiej 61A: wybierasz trenera, cena 150 lub 200 zł. Start: konsultacja z treningiem 99 zł, online 0 zł. Pakiety.', 'Trener personalny Wrocław Krzyki – od 150 zł | KB Motion' );
+	$t .= kbm_section( kbm_sc( '[kbm_app]' ) );
+	$p['treningi-personalne'] = array( 'Treningi personalne', $t, 'page-landing', 'Trening personalny przy Nyskiej 61A: wybierasz trenera, cena 150 lub 200 zł. Start: konsultacja w studiu 0 zł, z treningiem 99 zł. Pakiety.', 'Trener personalny Wrocław Krzyki – od 150 zł | KB Motion' );
 
 	/* ---------------- TRENERZY ---------------- */
 	$tr  = kbm_section(
@@ -179,7 +181,8 @@ function kbm_pages_content() {
 		'is-dark'
 	);
 	$tr .= kbm_section( kbm_sc( '[kbm_call]' ), 'is-sand is-tight' );
-	$tr .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Gotów na zmianę?</p><h2>Umów pierwszą konsultację</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Wspólnie z trenerem stworzysz plan dopasowany do Twojego celu i kalendarza.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/trening-probny/">Konsultacja online 0 zł</a><a class="kbm-btn kbm-btn--ghost" href="/treningi-personalne/#rezerwacja">Zarezerwuj trenera</a></div></div>' ) );
+	$tr .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Gotów na zmianę?</p><h2>Umów pierwszą konsultację</h2><p>Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Wspólnie z trenerem stworzysz plan dopasowany do Twojego celu i kalendarza.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/trening-probny/">Konsultacja stacjonarna 0 zł</a><a class="kbm-btn kbm-btn--ghost" href="/treningi-personalne/#rezerwacja">Zarezerwuj trenera</a></div></div>' ) );
+	$tr .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['trenerzy'] = array( 'Trenerzy', $tr, 'page-landing', 'Poznaj trenerów KB Motion: doświadczenie, kwalifikacje, specjalizacje i ceny. Wybierz trenera i umów pierwszy trening na Nyskiej 61A.', 'Trenerzy personalni Wrocław – kadra KB Motion' );
 
 	/* ---------------- GRAFIK ---------------- */
@@ -200,6 +203,7 @@ function kbm_pages_content() {
 		. kbm_sc( '[products category="bufet" columns="4" limit="40" orderby="menu_order" order="ASC"]' ),
 		'is-sand'
 	);
+	$b .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['bufet'] = array( 'Bufet', $b, 'page-landing', 'Woda, kawa, odżywki KFD i ręczniki KB Motion. Zamów online i odbierz w studiu przy Nyskiej 61A.', 'Bufet i odżywki KFD – KB Motion Wrocław' );
 
 	/* ---------------- O NAS ---------------- */
@@ -219,6 +223,7 @@ function kbm_pages_content() {
 	);
 	$o .= kbm_section( kbm_head( 'Zespół', 'Ludzie KB Motion' ) . kbm_sc( '[kbm_trainers limit="8"]' ) );
 	$o .= kbm_section( kbm_sc( '[kbm_call]' ), 'is-sand is-tight' );
+	$o .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['o-nas'] = array( 'O nas', $o, 'page-landing', 'KB Motion to kameralne studio treningowe: 250 m² na Krzykach: siłownia, sala fitness, trening personalny.', 'O nas – kameralne studio treningowe we Wrocławiu | KB Motion' );
 
 	/* ---------------- GALERIA ---------------- */
@@ -226,7 +231,7 @@ function kbm_pages_content() {
 		kbm_head( 'Galeria', 'Zobacz studio', '250 m² przemyślanej przestrzeni: strefa siłowa, sala fitness i detale, o które zadbaliśmy.', false, 'h1' )
 		. kbm_html( '<div class="kbm-gallery kbm-gallery--full"><figure><img src="{{img:hero}}" alt="Studio KB Motion" loading="lazy"></figure><figure><img src="{{img:studio1}}" alt="Wnętrze KB Motion" loading="lazy"></figure><figure><img src="{{img:studio2}}" alt="Strefa siłowa" loading="lazy"></figure><figure><img src="{{img:studio3}}" alt="Stanowisko treningowe" loading="lazy"></figure><figure><img src="{{img:studio4}}" alt="Sprzęt KB Motion" loading="lazy"></figure><figure><img src="{{img:studio5}}" alt="Sala fitness" loading="lazy"></figure><figure><img src="{{img:studio6}}" alt="Strefa treningowa" loading="lazy"></figure><figure><img src="{{img:studio7}}" alt="Detale wnętrza" loading="lazy"></figure><figure><img src="{{img:studio8}}" alt="KB Motion Wrocław" loading="lazy"></figure><figure><img src="{{img:g_dumbbells}}" alt="Hantle i ławki w strefie wolnych ciężarów" loading="lazy"></figure><figure><img src="{{img:g_rack}}" alt="Klatka do przysiadów z talerzami" loading="lazy"></figure><figure><img src="{{img:g_plates}}" alt="Talerze olimpijskie PROUD" loading="lazy"></figure><figure><img src="{{img:g_functional}}" alt="Strefa funkcjonalna z torem sprinterskim" loading="lazy"></figure><figure><img src="{{img:g_sled}}" alt="Sanki treningowe i lina do battle rope" loading="lazy"></figure><figure><img src="{{img:g_boxes}}" alt="Skrzynie plyometryczne i gumy oporowe" loading="lazy"></figure><figure><img src="{{img:g_balls}}" alt="Piłki lekarskie i worki treningowe" loading="lazy"></figure></div>' )
 	);
-	$gal .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><h2>Zobacz to na żywo</h2><p>Przyjdź na konsultację z pierwszym treningiem w studiu (99 zł) albo zacznij od bezpłatnej konsultacji online.</p>' . kbm_cta_html( 'Kup karnet', 'Umów trening' ) . '</div>' ) );
+	$gal .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><h2>Zobacz to na żywo</h2><p>Przyjdź na konsultację z pierwszym treningiem w studiu (99 zł) albo zacznij od bezpłatnej konsultacji stacjonarnej.</p>' . kbm_cta_html( 'Kup karnet', 'Umów trening' ) . '</div>' ) );
 	$p['galeria'] = array( 'Galeria', $gal, 'page-landing', 'Zobacz wnętrze KB Motion przy Nyskiej 61A: strefa siłowa, sala fitness, sprzęt i wejście. Pierwsze wejście na siłownię lub zajęcia jest darmowe.', 'Zdjęcia studia KB Motion – siłownia na Krzykach' );
 
 	/* ---------------- KONTAKT ---------------- */
@@ -272,9 +277,10 @@ function kbm_pages_content() {
 
 	/* ---------------- TRENING PRÓBNY ---------------- */
 	$tp  = kbm_section(
-		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Bez zobowiązań</p><h1>Bezpłatna konsultacja z trenerem</h1><p class="kbm-lead">Porozmawiaj z trenerem online o swoim celu. Konsultacja online jest <strong>bezpłatna</strong>. Konsultacja w studiu razem z pierwszym treningiem kosztuje <strong>99 zł</strong>.</p><ul class="kbm-checklist"><li>Rozmowa o celu, zdrowiu i dotychczasowych treningach</li><li>Wskazówki, od czego zacząć</li><li>Rekomendacja karnetu lub pakietu treningów</li><li>Zero presji i zobowiązań</li></ul><p>Chcesz od razu potrenować w studiu? Wybierz <a href="/treningi-personalne/#pakiety">konsultację z treningiem wdrożeniowym za 99 zł</a>.</p>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div id="zapis"><h2 style="font-size:1.6rem">Zapisz się na konsultację online</h2>' ) . kbm_sc( '[kbm_form type="trial"]' ) . kbm_html( '</div></div>' ) . kbm_html( '<h2 style="margin-top:56px">Online czy w studiu?</h2>' ) . kbm_consult_compare_html()
+		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Bez zobowiązań</p><h1>Bezpłatna konsultacja z trenerem</h1><p class="kbm-lead">Przyjdź do studia przy ul. Nyskiej 61A i porozmawiaj z trenerem o swoim celu. Konsultacja stacjonarna jest <strong>bezpłatna</strong>. Konsultacja razem z pierwszym treningiem kosztuje <strong>99 zł</strong>.</p><ul class="kbm-checklist"><li>Rozmowa o celu, zdrowiu i dotychczasowych treningach</li><li>Wskazówki, od czego zacząć</li><li>Rekomendacja karnetu lub pakietu treningów</li><li>Zero presji i zobowiązań</li></ul><p>Chcesz od razu potrenować w studiu? Wybierz <a href="/treningi-personalne/#pakiety">konsultację z treningiem wdrożeniowym za 99 zł</a>.</p>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div id="zapis"><h2 style="font-size:1.6rem">Zapisz się na konsultację stacjonarną</h2>' ) . kbm_sc( '[kbm_form type="trial"]' ) . kbm_html( '</div></div>' ) . kbm_html( '<h2 style="margin-top:56px">Sama rozmowa czy od razu trening?</h2>' ) . kbm_consult_compare_html()
 	);
-	$p['trening-probny'] = array( 'Bezpłatna konsultacja online', $tp, 'page-landing', 'Bezpłatna konsultacja online z trenerem KB Motion albo konsultacja z pierwszym treningiem w studiu na Krzykach za 99 zł.', 'Darmowa konsultacja z trenerem – Wrocław | KB Motion' );
+	$tp .= kbm_section( kbm_sc( '[kbm_app]' ) );
+	$p['trening-probny'] = array( 'Bezpłatna konsultacja stacjonarna', $tp, 'page-landing', 'Bezpłatna konsultacja stacjonarna z trenerem KB Motion albo konsultacja z pierwszym treningiem w studiu na Krzykach za 99 zł.', 'Darmowa konsultacja z trenerem – Wrocław | KB Motion' );
 
 	/* ---------------- FAQ ---------------- */
 	$f  = kbm_section(
@@ -286,6 +292,7 @@ function kbm_pages_content() {
 		'',
 		'wide'
 	);
+	$f .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['faq'] = array( 'FAQ', $f, 'page-landing', 'Odpowiedzi na pytania o KB Motion: godziny 6–23, wejście bez recepcji, ceny karnetów i treningów, płatności, pierwsza wizyta.', 'Pytania o siłownię, karnety i treningi | KB Motion Wrocław' );
 
 

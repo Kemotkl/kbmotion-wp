@@ -272,7 +272,8 @@ add_filter( 'render_block_core/post-excerpt', function ( $html ) {
 	if ( ! $p || '' === trim( (string) $p->post_excerpt ) ) {
 		return $html;
 	}
-	return '<div class="wp-block-post-excerpt kbm-short woocommerce-product-details__short-description">' . wp_kses_post( $p->post_excerpt ) . '</div>';
+	$app = has_term( 'karnety', 'product_cat', $p->ID ) ? do_shortcode( '[kbm_app variant="compact"]' ) : ''; // entry only with the club app.
+	return '<div class="wp-block-post-excerpt kbm-short woocommerce-product-details__short-description">' . wp_kses_post( $p->post_excerpt ) . '</div>' . $app;
 }, 20 );
 
 /* Strings missing in the Polish WooCommerce translation. */
@@ -311,3 +312,8 @@ add_filter( 'woocommerce_gateway_title', function ( $title, $id ) {
 	}
 	return $title;
 }, 20, 2 );
+
+/* Order received: the club app is required to enter, so show the store buttons right away. */
+add_action( 'woocommerce_thankyou', function () {
+	echo '<section class="kbm-thanks-app" style="margin:32px 0">' . do_shortcode( '[kbm_app variant="compact"]' ) . '</section>';
+}, 5 );

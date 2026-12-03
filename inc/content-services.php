@@ -76,6 +76,7 @@ function kbm_service_pages() {
 	);
 	$s .= kbm_section( kbm_head( 'FAQ', 'Pytania o siłownię' ) . kbm_sc( '[kbm_faq set="silownia"]' ), 'is-sand' );
 	$s .= kbm_section( kbm_head( 'Zobacz też', 'Inne sposoby na trening w KB Motion' ) . kbm_html( kbm_service_links( 'silownia-wroclaw' ) ) );
+	$s .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['silownia-wroclaw'] = array( 'Siłownia Wrocław Krzyki', $s, 'page-landing', 'Siłownia na Tarnogaju bez tłumu i bez recepcji: wchodzisz kodem z aplikacji codziennie 6–23. Strefa siłowa, sala fitness. Karnet od 369 zł.', 'Siłownia Wrocław Krzyki, Nyska 61A – czynna 6–23 | KB Motion' );
 
 	/* ---------------- ZAJĘCIA GRUPOWE ---------------- */
@@ -120,7 +121,7 @@ function kbm_service_pages() {
 		'Trening dla biegaczy · Wrocław',
 		'Trening biegowy we Wrocławiu: <em>biegaj szybciej i bez kontuzji</em>',
 		'Biegasz, ale wynik stoi w miejscu albo co sezon coś boli? Większość biegaczy nie potrzebuje więcej kilometrów, tylko mocniejszych nóg, bioder i tułowia. W KB Motion budujesz tę siłę z trenerem personalnym, w kameralnym studiu przy Nyskiej 61A.',
-		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#rezerwacja">Umów trenera</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja online 0 zł</a></div>',
+		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#rezerwacja">Umów trenera</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja stacjonarna 0 zł</a></div>',
 		'<span>Start: konsultacja + trening 99 zł</span><span>Treningi 150 lub 200 zł</span><span>Codziennie 6:00–23:00</span>'
 	);
 	$r .= kbm_section(
@@ -130,7 +131,7 @@ function kbm_service_pages() {
 	);
 	$r .= kbm_section(
 		kbm_head( 'Współpraca', 'Jak wygląda współpraca' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Konsultacja</h3><p>Rozmawiamy o celu, startach, historii kontuzji i obecnym kilometrażu. Online za darmo albo w studiu z pierwszym treningiem za 99 zł.</p></div><div class="kbm-step kbm-reveal"><h3>Ocena ruchu</h3><p>Trener sprawdza, jak pracują biodra, kolana, stopy i tułów, i od tego zaczyna dobór ćwiczeń.</p></div><div class="kbm-step kbm-reveal"><h3>Trening siłowy</h3><p>1–2 treningi w tygodniu w studiu, dopasowane do Twojego kalendarza biegowego i najbliższych startów.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Konsultacja</h3><p>Rozmawiamy o celu, startach, historii kontuzji i obecnym kilometrażu. W studiu: sama rozmowa za darmo albo razem z pierwszym treningiem za 99 zł.</p></div><div class="kbm-step kbm-reveal"><h3>Ocena ruchu</h3><p>Trener sprawdza, jak pracują biodra, kolana, stopy i tułów, i od tego zaczyna dobór ćwiczeń.</p></div><div class="kbm-step kbm-reveal"><h3>Trening siłowy</h3><p>1–2 treningi w tygodniu w studiu, dopasowane do Twojego kalendarza biegowego i najbliższych startów.</p></div></div>' ),
 		'is-dark'
 	);
 	$r .= kbm_section(
@@ -139,12 +140,13 @@ function kbm_service_pages() {
 		. kbm_photo_strip( array( array( 'g_functional', 'Tor sprinterski i skrzynie w strefie funkcjonalnej KB Motion' ), array( 'g_boxes', 'Skrzynie plyometryczne do treningu skoczności' ), array( 'g_rack', 'Klatka do przysiadów i talerze w KB Motion' ) ) )
 	);
 	$r .= kbm_section(
-		kbm_head( 'Cennik', 'Ile to kosztuje', 'Pracujesz z trenerem personalnym KB Motion na zwykłych zasadach: konsultacja online jest bezpłatna, konsultacja z pierwszym treningiem w studiu kosztuje 99 zł, a kolejne treningi 150 lub 200 zł zależnie od trenera. Do treningów potrzebny jest karnet Siłownia z trenerem (219 zł/mies.) albo Siłownia 4 wejścia (149 zł/mies.).', true )
+		kbm_head( 'Cennik', 'Ile to kosztuje', 'Pracujesz z trenerem personalnym KB Motion na zwykłych zasadach: konsultacja stacjonarna w studiu jest bezpłatna, konsultacja z pierwszym treningiem w studiu kosztuje 99 zł, a kolejne treningi 150 lub 200 zł zależnie od trenera. Do treningów potrzebny jest karnet Siłownia z trenerem (219 zł/mies.) albo Siłownia 4 wejścia (149 zł/mies.).', true )
 		. kbm_sc( '[kbm_pricing cat="treningi-personalne" ids="{{prod:trening-wdrozeniowy-konsultacja}},{{prod:trening-personalny}},{{prod:pakiet-10-treningow-personalnych}}"]' ),
 		'is-sand'
 	);
 	$r .= kbm_section( kbm_head( 'FAQ', 'Pytania biegaczy' ) . kbm_sc( '[kbm_faq set="bieganie"]' ) );
 	$r .= kbm_section( kbm_head( 'Zobacz też', 'Inne sposoby na trening w KB Motion' ) . kbm_html( kbm_service_links( 'trening-biegowy-wroclaw' ) ), 'is-sand' );
+	$r .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['trening-biegowy-wroclaw'] = array( 'Trening biegowy Wrocław', $r, 'page-landing', 'Trening dla biegaczy we Wrocławiu: siła, mobilność i ocena ruchu z trenerem personalnym w studiu na Krzykach. Biegaj szybciej i bez kontuzji.', 'Trening biegowy Wrocław – trener dla biegaczy | KB Motion' );
 
 	/* ---------------- TRENING DLA KOBIET ---------------- */
@@ -178,6 +180,7 @@ function kbm_service_pages() {
 	);
 	$k .= kbm_section( kbm_head( 'FAQ', 'Pytania przed pierwszym treningiem' ) . kbm_sc( '[kbm_faq set="kobiety"]' ) );
 	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
+	$k .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['trening-dla-kobiet'] = array( 'Trening dla kobiet', $k, 'page-landing', 'Spokojna siłownia i trening personalny dla kobiet na Krzykach. Bez tłumu, z trenerką lub trenerem, od pierwszego treningu za 99 zł.', 'Trening dla kobiet Wrocław – siłownia i trener | KB Motion' );
 
 	return $p;
@@ -202,12 +205,12 @@ function kbm_service_faq() {
 		),
 		'bieganie' => array(
 			array( 'Czy muszę przychodzić do studia?', 'Trening siłowy odbywa się w studiu przy Nyskiej 61A, zwykle 1–2 razy w tygodniu. Biegasz po swojemu, a trener dopasowuje obciążenia do Twojego kalendarza.' ),
-			array( 'Ile kosztuje trening dla biegacza?', 'Tyle co trening personalny: 150 lub 200 zł zależnie od trenera. Start to konsultacja z pierwszym treningiem za 99 zł albo bezpłatna konsultacja online.' ),
+			array( 'Ile kosztuje trening dla biegacza?', 'Tyle co trening personalny: 150 lub 200 zł zależnie od trenera. Start to konsultacja z pierwszym treningiem za 99 zł albo bezpłatna konsultacja stacjonarna.' ),
 			array( 'Czy pomożecie przygotować się do konkretnego biegu?', 'Tak. Na konsultacji podajesz datę i dystans startu, a trener układa trening siłowy tak, żeby przed zawodami był czas na odpoczynek.' ),
 			array( 'Mam kontuzję. Czy mogę zacząć?', 'Przy świeżym urazie najpierw lekarz lub fizjoterapeuta. Po jego zgodzie trener dobierze ćwiczenia do Twoich możliwości, a przed pierwszym treningiem wypełnisz ankietę zdrowotną PAR-Q.' ),
 		),
 		'kobiety'  => array(
-			array( 'Nigdy nie ćwiczyłam na siłowni. Od czego zacząć?', 'Od bezpłatnej konsultacji online albo konsultacji z pierwszym treningiem w studiu za 99 zł. Trener pokaże podstawowe ćwiczenia i powie, jak trenować dalej.' ),
+			array( 'Nigdy nie ćwiczyłam na siłowni. Od czego zacząć?', 'Od bezpłatnej konsultacji stacjonarnej albo konsultacji z pierwszym treningiem w studiu za 99 zł. Trener pokaże podstawowe ćwiczenia i powie, jak trenować dalej.' ),
 			array( 'Czy mogę trenować z trenerką?', 'Tak. Trenera wybierasz sama, przy zakupie treningu albo w formularzu rezerwacji.' ),
 			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym eFitness.' ),
 			array( 'Czy mogę trenować w ciąży albo po porodzie?', 'Zawsze najpierw skonsultuj to z lekarzem. Po jego zgodzie trener dopasuje ćwiczenia i obciążenia do Twojego samopoczucia.' ),

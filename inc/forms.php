@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 function kbm_form_types() {
 	return array(
 		'contact' => array( 'title' => 'Wiadomość z formularza kontaktowego', 'button' => 'Wyślij wiadomość' ),
-		'trial'   => array( 'title' => 'Zapis na bezpłatną konsultację online', 'button' => 'Zapisz mnie na konsultację online' ),
+		'trial'   => array( 'title' => 'Zapis na bezpłatną konsultację stacjonarną', 'button' => 'Zapisz mnie na konsultację stacjonarną' ),
 		'trainer' => array( 'title' => 'Rezerwacja trenera personalnego', 'button' => 'Zarezerwuj trening' ),
 	);
 }
