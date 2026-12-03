@@ -4,6 +4,19 @@ defined( 'ABSPATH' ) || exit;
 /* Trainer bios supplied by the club (plain text: one paragraph per line, "* " = list item, short line ending with "?" = subheading). */
 function kbm_trainer_bios_raw() {
 	return array(
+		'Tomasz Kluzek'      => <<<'TXT'
+Cześć, jestem Tomek. Na siłowni spędziłem ponad 10 lat, a od 4 lat pomagam innym jako trener personalny.
+Zaczynałem tam, gdzie dziś zaczyna wiele osób, które do mnie przychodzą: z nadwagą, problemami z jedzeniem i listą diet, które obiecywały cuda. Nic z tego nie działało na dłużej.
+Dlatego dziś robię to inaczej.
+Każdy kiedyś robił pierwszy przysiad źle. Ja też. Nie oceniam, tylko pokazuję, jak robić to dobrze i bezpiecznie.
+Z czym możesz do mnie przyjść?
+* redukcja masy ciała bez głodówek,
+* budowanie siły i sylwetki,
+* jedzenie, które pasuje do Twojego życia, a nie odwrotnie.
+Studiuję dietetykę, więc trening i odżywianie układam razem. Przygotowałem już ponad 1000 planów treningowych i żywieniowych dla osób z całej Polski.
+Nie obiecuję „−10 kg w miesiąc”. Obiecuję plan, który da się utrzymać przy pracy, domu i dzieciach. Pierwsze zmiany zwykle czujesz po 3–4 tygodniach, a w lustrze widzisz je po 6–8.
+Chcę, żeby z czasem trening i jedzenie stały się dla Ciebie czymś oczywistym, bez mnie przy każdym kroku. Głowa i ciało to jedno.
+TXT,
 		'Kasia Górecka'      => <<<'TXT'
 Jestem certyfikowaną trenerką personalną i instruktorką siłowni, która osobiście doświadczyła, jak trudna potrafi być relacja z własnym ciałem.
 Swoją przygodę z treningiem siłowym rozpoczęłam w 2012 roku jako ultra szczupła osoba, która od zawsze miała problem z przytyciem. Nowa pasja pozwoliła mi poczuć się zdrowo w swoim ciele, zmienić swoje nawyki żywieniowe oraz sylwetkę.
