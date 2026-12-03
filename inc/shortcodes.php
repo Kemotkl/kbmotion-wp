@@ -9,7 +9,7 @@ function kbm_faq_data() {
 		'karnety'  => array(
 			array( 'Jaki karnet wybrać na start?', 'Jeśli chcesz trenować samodzielnie, wybierz karnet Siłownia: 399 zł miesięcznie bez zobowiązań albo taniej w umowie na 6 miesięcy (379 zł/mies.) lub 12 miesięcy (369 zł/mies.). Jeśli trenujesz z trenerem personalnym, wystarczy karnet Siłownia z trenerem za 219 zł miesięcznie, na czas nieokreślony i bez okresu wypowiedzenia.' ),
 			array( 'Jak wygląda wejście do studia po zakupie?', 'Po opłaceniu zamówienia aktywujemy Twój karnet w systemie klubowym (zwykle tego samego dnia) i wysyłamy zaproszenie do aplikacji klubowej. Do studia wchodzisz na kod QR z aplikacji, w godzinach 06:00–23:00.' ),
-			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze wejście na siłownię albo zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym eFitness. Każde kolejne wejście jednorazowe kosztuje 49 zł na siłownię i 45 zł na zajęcia grupowe.' ),
+			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze wejście na siłownię albo zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym eFitness, wybierając karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł. Każde kolejne wejście jednorazowe kosztuje 49 zł na siłownię i 45 zł na zajęcia grupowe.' ),
 			array( 'Czy karnet można przekazać innej osobie?', 'Nie. Karnety są imienne i przypisane do Twojego konta w aplikacji.' ),
 			array( 'Jakie formy płatności akceptujecie?', 'Płacisz online kartą, BLIK-iem lub szybkim przelewem. Potwierdzenie i paragon dostajesz na e-mail.' ),
 			array( 'Czy mogę odstąpić od umowy?', 'Kupując online jako konsument, możesz odstąpić od umowy w ciągu 14 dni. Jeśli na Twoje wyraźne żądanie zaczniesz korzystać z usługi wcześniej, zwracamy kwotę proporcjonalną do niewykorzystanej części. Szczegóły znajdziesz w regulaminie sklepu.' ),
@@ -24,7 +24,7 @@ function kbm_faq_data() {
 			array( 'Mam kontuzję. Czy mogę trenować?', 'W większości przypadków tak, a trening z trenerem jest wtedy najbezpieczniejszy. Przed pierwszym treningiem wypełnisz krótką ankietę zdrowotną PAR-Q, a trener dopasuje ćwiczenia do Twoich możliwości.' ),
 		),
 		'ogolne'   => array(
-			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym eFitness (przycisk „Odbierz darmowe wejście” na stronie), a potem przychodzisz potrenować i sprawdzić studio, zanim kupisz karnet.' ),
+			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym eFitness (przycisk „Odbierz darmowe wejście” na stronie, potem karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł), a potem przychodzisz potrenować i sprawdzić studio, zanim kupisz karnet.' ),
 			array( 'Gdzie jest studio i w jakich godzinach działa?', 'KB Motion mieści się przy ul. Nyskiej 61A we Wrocławiu. Studio jest otwarte codziennie od 06:00 do 23:00.' ),
 			array( 'Czym KB Motion różni się od zwykłej siłowni?', 'To kameralne studio treningu personalnego o powierzchni 250 m². Zamiast tłumu masz spokojną przestrzeń, strefę siłową i salę fitness oraz trenerów, którzy znają Cię z imienia.' ),
 			array( 'Jak zapisać się na zajęcia grupowe?', 'Na zajęcia zapisujesz się w aplikacji klubowej. Wybierasz karnet na 4 lub 8 wejść w miesiącu albo wejście jednorazowe.' ),
@@ -324,7 +324,7 @@ add_shortcode( 'kbm_app', function ( $atts ) {
 	}
 	return '<div class="kbm-app kbm-reveal"><div class="kbm-app__txt"><p class="kbm-eyebrow">Aplikacja klubowa</p><h2>Bez aplikacji nie wejdziesz do klubu</h2>'
 		. '<p>Drzwi studia otwierasz kodem QR z aplikacji klubowej eFitness, na miejscu nie ma recepcji. W aplikacji zapisujesz się też na zajęcia i sprawdzasz swój karnet. Zainstaluj ją, zanim przyjdziesz.</p>'
-		. '<ol class="kbm-app__steps"><li><b>1</b><span>Pobierz aplikację eFitness</span></li><li><b>2</b><span>Z listy klubów wybierz <strong>KB Motion</strong></span></li><li><b>3</b><span>Zaloguj się danymi z zaproszenia, które wyślemy po zakupie</span></li></ol></div>'
+		. '<ol class="kbm-app__steps"><li><b>1</b><span>Pobierz aplikację eFitness</span></li><li><b>2</b><span>Z listy klubów wybierz <strong>KB Motion</strong></span></li><li><b>3</b><span>Zaloguj się danymi (e-mail i hasło), które ustawiasz przy zakupie karnetu</span></li></ol></div>'
 		. '<div class="kbm-app__side">' . kbm_app_buttons_html() . '<p class="kbm-app__hint">iPhone: App Store · Android: Google Play</p></div></div>';
 } );
 
@@ -334,7 +334,7 @@ add_shortcode( 'kbm_free_entry', function () {
 	return '<div class="kbm-ticket kbm-reveal">'
 		. '<div class="kbm-ticket__stub" aria-hidden="true"><span class="kbm-ticket__price">0<small>zł</small></span><span class="kbm-ticket__lbl">wejście<br>na start</span></div>'
 		. '<div class="kbm-ticket__body"><p class="kbm-eyebrow">Na dobry początek</p><h2>Darmowe wejście na siłownię i zajęcia grupowe</h2>'
-		. '<p>Jedno wejście za darmo, żeby sprawdzić studio, zanim kupisz karnet. Potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie. Wejście odbierasz online w systemie klubowym eFitness.</p>'
+		. '<p>Jedno wejście za darmo, żeby sprawdzić studio, zanim kupisz karnet. Potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie. Wejście odbierasz online w systemie klubowym eFitness: karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł.</p>'
 		. '<ul class="kbm-ticket__perks"><li>' . $chk . 'Siłownia codziennie 6:00–23:00</li><li>' . $chk . 'Zajęcia w małych grupach</li><li>' . $chk . 'Bez zobowiązań</li></ul>'
 		. '<div class="kbm-ticket__cta"><a class="kbm-btn kbm-btn--dark" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Odbierz darmowe wejście</a><a class="kbm-link-arrow" href="' . esc_url( kbm_url( 'karnety' ) ) . '">Zobacz karnety</a></div>'
 		. '</div></div>';

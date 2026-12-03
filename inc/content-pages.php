@@ -246,7 +246,7 @@ function kbm_pages_content() {
 	);
 	$c .= kbm_section(
 		kbm_head( 'Wejście', 'Jak wejść do studia' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Otwierasz drzwi kodem QR z aplikacji klubowej, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe: <a href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">odbierz je online</a>.</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Otwierasz drzwi kodem QR z aplikacji klubowej, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe: <a href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">odbierz je online</a> (karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł).</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
 		'is-sand'
 	);
 	$c .= kbm_section( kbm_sc( '[kbm_app]' ) );
