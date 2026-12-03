@@ -24,6 +24,7 @@ function kbm_start_landing_filter( $html ) {
 	$html = kbm_start_free_entry( $html );
 	$html = kbm_start_mini( $html );
 	return strtr( $html, array(
+		'<p>Współwłaściciel · ' => '<p>Trener personalny · ', // Tomasz 3.12.2026: no owner info on the site.
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
 		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
 		'<a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od sesji</a>' => '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="kbs-btn kbs-btn--gold" href="' . esc_url( $buy ) . '" data-cta="start30">Kup Start 30 dni</a><a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od konsultacji</a></div>',
