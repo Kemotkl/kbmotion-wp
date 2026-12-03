@@ -185,7 +185,7 @@ function kbm_pages_content() {
 
 	/* ---------------- GRAFIK ---------------- */
 	$g  = kbm_section(
-		kbm_head( 'Zajęcia grupowe · ul. Nyska 61A', 'Grafik zajęć grupowych', 'Małe grupy, uważny instruktor i miejsce, które rezerwujesz w aplikacji. Na zajęcia wchodzisz z karnetem na 4 lub 8 wejść albo z wejściem jednorazowym.', false, 'h1' )
+		kbm_head( 'Zajęcia grupowe · ul. Nyska 61A', 'Grafik zajęć grupowych', 'Zajęcia grupowe odbywają się w poniedziałki i czwartki. Małe grupy, uważny instruktor i miejsce, które rezerwujesz w aplikacji. Na zajęcia wchodzisz z karnetem na 4 lub 8 wejść albo z wejściem jednorazowym.', false, 'h1' )
 		. kbm_sc( '[kbm_schedule]' )
 		. kbm_html( '<p style="margin-top:24px">Grafik pokazuje stały plan tygodnia. Wolne miejsca i ewentualne zmiany sprawdzisz w aplikacji klubowej. Opisy zajęć, ceny i zasady zapisów znajdziesz na stronie <a href="/zajecia-grupowe/">zajęcia grupowe</a>.</p>' ),
 		'is-sand'
