@@ -341,3 +341,8 @@ add_action( 'template_redirect', function () {
 		do_action( 'litespeed_control_set_nocache', 'kbm: woocommerce cart/checkout/account' );
 	}
 }, 0 );
+
+/* Meta (Facebook) domain verification for kbmotion.pl — must stay in <head> of the home page. */
+add_action( 'wp_head', function () {
+	echo '<meta name="facebook-domain-verification" content="gr9gppjrg4xobyg9etcgoi21611x37" />' . "\n";
+}, 1 );
