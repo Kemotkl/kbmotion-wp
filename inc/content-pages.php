@@ -175,10 +175,9 @@ function kbm_pages_content() {
 	/* ---------------- TRENERZY ---------------- */
 	$tr  = kbm_section(
 		kbm_head( 'Profesjonalna kadra. Świadomy ruch.', 'Trenerzy KB Motion', 'Wierzymy, że świadomy ruch to klucz do trwałego zdrowia, komfortu i pełnej swobody w każdym aspekcie życia.', false, 'h1' )
-		. kbm_html( '<h2 class="kbm-eyebrow" style="margin-top:12px">Właściciele</h2>' ) . kbm_sc( '[kbm_trainers owners="1"]' ),
+		. kbm_sc( '[kbm_trainers]' ),
 		'is-dark'
 	);
-	$tr .= kbm_section( kbm_head( 'Trenerzy', 'Nasi trenerzy', 'Każdy z naszych trenerów to ekspert w swojej dziedzinie, z pasją do świadomego ruchu i indywidualnego podejścia do podopiecznych.' ) . kbm_sc( '[kbm_trainers owners="0"]' ) );
 	$tr .= kbm_section( kbm_sc( '[kbm_call]' ), 'is-sand is-tight' );
 	$tr .= kbm_section( kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Gotów na zmianę?</p><h2>Umów pierwszą konsultację</h2><p>Konsultacja online jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Wspólnie z trenerem stworzysz plan dopasowany do Twojego celu i kalendarza.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/trening-probny/">Konsultacja online 0 zł</a><a class="kbm-btn kbm-btn--ghost" href="/treningi-personalne/#rezerwacja">Zarezerwuj trenera</a></div></div>' ) );
 	$p['trenerzy'] = array( 'Trenerzy', $tr, 'page-landing', 'Poznaj trenerów KB Motion: doświadczenie, kwalifikacje, specjalizacje i ceny. Wybierz trenera i umów pierwszy trening na Nyskiej 61A.', 'Trenerzy personalni Wrocław – kadra KB Motion' );
@@ -212,7 +211,7 @@ function kbm_pages_content() {
 		kbm_cta_html( 'Zobacz karnety', 'Umów trening' )
 	);
 	$o .= kbm_section(
-		kbm_html( '<div class="kbm-split"><div><p class="kbm-eyebrow">Nasze credo</p><h2>Świadomy ruch to klucz do zdrowia</h2><p class="kbm-lead">Wierzymy, że świadomy ruch to klucz do trwałego zdrowia, komfortu i pełnej swobody w każdym aspekcie życia.</p><p>Studio założyli trenerzy Piotr Brzóstowicz i Tomasz Kluzek. Każdy detal wnętrza zaprojektowaliśmy z myślą o estetyce i funkcjonalności: 250 m² przemyślanej przestrzeni, strefa siłowa, sala fitness i wejście przez aplikację mobilną.</p><ul class="kbm-checklist"><li>Kameralna przestrzeń bez tłumów</li><li>Profesjonalna opieka trenerska</li><li>Nowoczesny wstęp przez aplikację (kod QR)</li><li>Otwarte codziennie od 6:00 do 23:00</li></ul></div><div><img src="{{img:studio2}}" alt="Studio KB Motion – strefa siłowa" loading="lazy"></div></div>' )
+		kbm_html( '<div class="kbm-split"><div><p class="kbm-eyebrow">Nasze credo</p><h2>Świadomy ruch to klucz do zdrowia</h2><p class="kbm-lead">Wierzymy, że świadomy ruch to klucz do trwałego zdrowia, komfortu i pełnej swobody w każdym aspekcie życia.</p><p>Każdy detal wnętrza zaprojektowaliśmy z myślą o estetyce i funkcjonalności: 250 m² przemyślanej przestrzeni, strefa siłowa, sala fitness i wejście przez aplikację mobilną.</p><ul class="kbm-checklist"><li>Kameralna przestrzeń bez tłumów</li><li>Profesjonalna opieka trenerska</li><li>Nowoczesny wstęp przez aplikację (kod QR)</li><li>Otwarte codziennie od 6:00 do 23:00</li></ul></div><div><img src="{{img:studio2}}" alt="Studio KB Motion – strefa siłowa" loading="lazy"></div></div>' )
 	);
 	$o .= kbm_section(
 		kbm_html( '<div class="kbm-stats"><div class="kbm-stat"><b>250 m²</b><span>przestrzeni treningowej</span></div><div class="kbm-stat"><b>17 h</b><span>dziennie otwarte, 7 dni w tygodniu</span></div><div class="kbm-stat"><b>QR</b><span>wejście przez aplikację</span></div><div class="kbm-stat"><b>1:1</b><span>pełna uwaga trenera</span></div></div>' ),
@@ -220,7 +219,7 @@ function kbm_pages_content() {
 	);
 	$o .= kbm_section( kbm_head( 'Zespół', 'Ludzie KB Motion' ) . kbm_sc( '[kbm_trainers limit="8"]' ) );
 	$o .= kbm_section( kbm_sc( '[kbm_call]' ), 'is-sand is-tight' );
-	$p['o-nas'] = array( 'O nas', $o, 'page-landing', 'KB Motion założyli trenerzy Tomasz Kluzek i Piotr Brzóstowicz. 250 m² na Krzykach: siłownia, sala fitness, trening personalny.', 'O nas – kameralne studio treningowe we Wrocławiu | KB Motion' );
+	$p['o-nas'] = array( 'O nas', $o, 'page-landing', 'KB Motion to kameralne studio treningowe: 250 m² na Krzykach: siłownia, sala fitness, trening personalny.', 'O nas – kameralne studio treningowe we Wrocławiu | KB Motion' );
 
 	/* ---------------- GALERIA ---------------- */
 	$gal  = kbm_section(

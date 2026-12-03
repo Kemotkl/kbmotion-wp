@@ -53,8 +53,8 @@ function kbm_media_sources() {
 function kbm_trainers_data() {
 	// name, role, tags, owner, order, price per training (PLN, 0 = no personal training), photo (media key)
 	return array(
-		array( 'Piotr Brzóstowicz', 'Właściciel · trener personalny', '', 1, 1, 200, 'tr_piotr' ),
-		array( 'Tomasz Kluzek', 'Właściciel · trener personalny', 'redukcja, siła, dietetyka', 1, 2, 200, 'tr_tomasz' ),
+		array( 'Piotr Brzóstowicz', 'Treningi personalne', '', 0, 1, 200, 'tr_piotr' ),
+		array( 'Tomasz Kluzek', 'Treningi personalne', 'redukcja, siła, dietetyka', 0, 2, 200, 'tr_tomasz' ),
 		array( 'Kasia Górecka', 'Treningi personalne', '', 0, 3, 200, 't_b' ),
 		array( 'Agata Szewczuk', 'Treningi personalne', 'trening siłowy, trójbój, dietetyka', 0, 4, 150, 'tr_agata_s' ),
 		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 5, 200, 'studio9' ),
@@ -169,7 +169,7 @@ function kbm_posts_data() {
 <h2>Najczęstsze błędy początkujących</h2><ul><li>Za duży ciężar „na ambicji” i technika, która się sypie.</li><li>Trening przez dwie godziny, a potem tydzień przerwy, bo wszystko boli.</li><li>Kopiowanie planu z internetu, który nie pasuje do Twojego tygodnia.</li><li>Pomijanie rozgrzewki, bo „szkoda czasu”.</li></ul><p>Zakwasy po pierwszym treningu są normalne i mijają po 2–3 dniach. Ostry ból stawu nie jest normalny: wtedy przerwij ćwiczenie i zapytaj trenera.</p>
 <h2>Pierwszy raz w KB Motion: jak to wygląda</h2><ol><li>Kupujesz karnet albo wejście jednorazowe na stronie <a href="/karnety/">z karnetami</a>. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe: <a href="https://kbmotion-wroclaw.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">odbierz je online</a>.</li><li>Aktywujemy dostęp w aplikacji, zwykle tego samego dnia.</li><li>Przychodzisz na Nyską 61A między 6:00 a 23:00 i otwierasz drzwi kodem. Szczegóły znajdziesz w <a href="/instrukcja/">instrukcji wejścia</a>.</li></ol><p>Nie chcesz zaczynać sam? Umów <a href="/treningi-personalne/">konsultację z pierwszym treningiem za 99 zł</a>. Przez około 60 minut trener sprawdzi Twoją technikę i zapyta o zdrowie. Wolisz najpierw porozmawiać? <a href="/trening-probny/">Konsultacja online jest bezpłatna</a>.</p>
 <h2>Krótko: lista do odhaczenia</h2><ul class="kbm-checklist"><li>Strój i czyste buty</li><li>Ręcznik i woda</li><li>Aplikacja zalogowana, karnet aktywny</li><li>Posiłek 1,5–2 godziny przed treningiem</li><li>Plan na 45 minut: rozgrzewka, 3 ćwiczenia, brzuch, schłodzenie</li></ul>
-<p><em>Autor: Piotr Brzóstowicz, trener personalny i współzałożyciel KB Motion.</em></p>',
+<p><em>Autor: Piotr Brzóstowicz, trener personalny KB Motion.</em></p>',
 		),
 		array(
 			'slug'  => 'jak-wybrac-trenera-personalnego-we-wroclawiu',

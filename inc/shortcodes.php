@@ -358,7 +358,7 @@ add_shortcode( 'kbm_call', function ( $atts ) {
 		return '<div class="kbm-call kbm-call--inline"><p class="kbm-call__lead"><strong>Wolisz porozmawiać?</strong> Śmiało dzwoń, odbieramy osobiście.</p>' . $tels . '</div>';
 	}
 	$faq  = 'faq' === $atts['variant'];
-	$text = 'Odbieramy osobiście: Piotr i Tomasz, właściciele KB Motion. Pomożemy dobrać karnet, trenera albo podpowiemy, od czego zacząć.';
+	$text = 'Odbieramy osobiście: Piotr i Tomasz, trenerzy KB Motion. Pomożemy dobrać karnet, trenera albo podpowiemy, od czego zacząć.';
 	if ( $faq ) {
 		$text .= ' Wolisz napisać? <a href="' . esc_url( kbm_url( 'kontakt' ) ) . '">Wyślij wiadomość</a>, odpowiemy zwykle w ciągu jednego dnia roboczego.';
 	}
