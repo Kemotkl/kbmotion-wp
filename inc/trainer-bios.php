@@ -4,6 +4,22 @@ defined( 'ABSPATH' ) || exit;
 /* Trainer bios supplied by the club (plain text: one paragraph per line, "* " = list item, short line ending with "?" = subheading). */
 function kbm_trainer_bios_raw() {
 	return array(
+		'Piotr Brzóstowicz'  => <<<'TXT'
+Cześć!
+Jestem trenerem od 2010 roku, a sport towarzyszy mi od najmłodszych lat. Swoją przygodę rozpocząłem już w szkole podstawowej, trenując siatkówkę. Pasja do sportu rozwijała się z każdym kolejnym rokiem – w liceum kontynuowałem treningi w klasie sportowej, a kolejnym etapem mojej drogi była Akademia Wychowania Fizycznego we Wrocławiu.
+Ukończenie Akademii Wychowania Fizycznego we Wrocławiu dało mi solidne podstawy z zakresu anatomii, fizjologii wysiłku, psychologii sportu oraz przygotowania pedagogicznego. Przez lata przeprowadziłem tysiące treningów personalnych, zdobywając doświadczenie w pracy zarówno z osobami początkującymi, jak i zaawansowanymi i zawodowo uprawiającymi sport zawodnikami.
+Specjalizuję się w:
+* Kształtowaniu sylwetki i budowaniu masy mięśniowej
+* Skutecznym i zdrowym odchudzaniu
+* Treningach siłowych i ogólnorozwojowych
+* Przygotowaniu motorycznym
+* Treningu dzieci i młodzieży
+* Analizie techniki ćwiczeń i optymalizacji treningu
+* Powrocie do aktywności po przerwach i kontuzjach
+Nieustannie rozwijam swoje kompetencje, uczestnicząc w szkoleniach i konferencjach branżowych, między innymi z zakresu przygotowania motorycznego w siatkówce.
+Prywatnie nadal aktywnie uprawiam sport – trenuję siatkówkę – głównie odmianę plażową.
+W pracy z podopiecznymi stawiam na indywidualne podejście, świadomy trening i długofalowe efekty.
+TXT,
 		'Tomasz Kluzek'      => <<<'TXT'
 Cześć, jestem Tomek. Na siłowni spędziłem ponad 10 lat, a od 4 lat pomagam innym jako trener personalny.
 Zaczynałem tam, gdzie dziś zaczyna wiele osób, które do mnie przychodzą: z nadwagą, problemami z jedzeniem i listą diet, które obiecywały cuda. Nic z tego nie działało na dłużej.
@@ -137,9 +153,16 @@ function kbm_trainer_bio_blocks( $raw ) {
 
 /* Short teaser for the trainer card: first sentence(s) up to ~170 characters. */
 function kbm_trainer_bio_teaser( $raw ) {
-	$first = trim( strtok( trim( $raw ), "\n" ) );
+	$lines = array_values( array_filter( array_map( 'trim', explode( "\n", trim( $raw ) ) ), 'strlen' ) );
+	$first = $lines[0] ?? '';
+	if ( mb_strlen( $first ) < 20 && isset( $lines[1] ) ) {
+		$first = $lines[1]; // skip a short greeting such as "Cześć!"
+	}
 	if ( mb_strlen( $first ) <= 190 ) {
 		return $first;
+	}
+	if ( preg_match( '/^(.{40,190}?[.!?])\s/u', $first, $m ) ) {
+		return $m[1];
 	}
 	$cut = mb_substr( $first, 0, 170 );
 	return rtrim( mb_substr( $cut, 0, (int) mb_strrpos( $cut, ' ' ) ), ' ,;–-' ) . '…';
