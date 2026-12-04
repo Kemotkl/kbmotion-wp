@@ -896,6 +896,38 @@ add_action( 'wp_loaded', function () {
 } );
 add_action( 'kbm_after_step', 'kbm_write_status' );
 
+/* Temporary (photo framing check, 4.12.2026): small previews of trainer photos for remote review. Public images only. */
+add_action( 'wp_loaded', function () {
+	$up = wp_upload_dir( null, false );
+	if ( empty( $up['basedir'] ) || get_option( 'kbm_thumbdump' ) === KBM_VERSION ) {
+		return;
+	}
+	update_option( 'kbm_thumbdump', KBM_VERSION, false );
+	$out = array();
+	foreach ( get_posts( array( 'post_type' => 'kbm_trainer', 'numberposts' => 50, 'post_status' => 'publish' ) ) as $p ) {
+		$aid  = (int) get_post_thumbnail_id( $p->ID );
+		$file = $aid ? get_attached_file( $aid ) : '';
+		if ( ! $file || ! file_exists( $file ) ) {
+			continue;
+		}
+		$ed = wp_get_image_editor( $file );
+		if ( is_wp_error( $ed ) ) {
+			continue;
+		}
+		$sz = $ed->get_size();
+		$ed->resize( 240, 0 );
+		$ed->set_quality( 70 );
+		$tmp = trailingslashit( get_temp_dir() ) . 'kbm-thumb-' . $aid . '.jpg';
+		$res = $ed->save( $tmp, 'image/jpeg' );
+		if ( is_wp_error( $res ) ) {
+			continue;
+		}
+		$out[] = $p->post_name . '|' . $sz['width'] . 'x' . $sz['height'] . '|' . base64_encode( (string) file_get_contents( $res['path'] ) );
+		@unlink( $res['path'] );
+	}
+	@file_put_contents( trailingslashit( $up['basedir'] ) . 'kbm-thumbs.txt', implode( "\n", $out ) );
+} );
+
 /* Remove temporary build files from earlier versions. */
 add_action( 'kbm_after_step', function () {
 	$up = trailingslashit( wp_upload_dir()['basedir'] );
