@@ -216,12 +216,12 @@ function kbm_start_team( $html ) {
 		return $html;
 	}
 	$extra = array(
+		array( 'Ula Mydłowska', 'tr_ula', 'Sporty walki (K-1, kickboxing, Muay Thai, boks) · 17 lat doświadczenia' ),
 		array( 'Kasia Górecka', 't_b', 'Trening dla kobiet, zdrowe nawyki, siła' ),
 		array( 'Agata Szewczuk', 'tr_agata_s', 'Trening siłowy, trójbój siłowy, dietetyka' ),
 		array( 'Patryk Górecki', 'studio9', 'Sylwetka, trening siłowy, dietetyka · 18 lat doświadczenia' ),
 		array( 'Gustaw Cordonnier', 't_a', 'Sporty walki, kalistenika, trening funkcjonalny' ),
 		array( 'Aleksander Przychodzeń', 'tr_aleks', 'Trening funkcjonalny, przygotowanie motoryczne' ),
-		array( 'Ula Mydłowska', 'tr_ula', 'Sporty walki (K-1, kickboxing, Muay Thai, boks) · 17 lat doświadczenia' ),
 	);
 	$cards = '';
 	foreach ( $extra as $t ) {
@@ -279,10 +279,41 @@ function kbm_start_offer( $html ) {
 		'<p class="kbs-eyebrow">Zapis na Sesję startową</p>' => '<p class="kbs-eyebrow">Zapis na konsultację</p>',
 		'<h3>Zarezerwuj Sesję startową</h3>' => '<h3>Umów konsultację</h3>',
 		'<div class="kbs-field kbs-field--full"><label for="kbs-goal">' => $choice . '<div class="kbs-field kbs-field--full"><label for="kbs-goal">',
+		'<label class="kbs-chip"><input type="radio" name="when" value="Wieczorem" id="kbs-when-3"><span>Wieczorem</span></label>
+                </div>
+              </fieldset>
+            </div>' => '<label class="kbs-chip"><input type="radio" name="when" value="Wieczorem" id="kbs-when-3"><span>Wieczorem</span></label>
+                </div>
+              </fieldset>
+            </div>' . kbm_start_trainer_field(),
 		'<button class="kbs-btn" type="submit">Zarezerwuj Sesję startową</button>' => '<button class="kbs-btn" type="submit">Umów konsultację</button>',
 		'w celu umówienia Sesji startowej.' => 'w celu umówienia konsultacji.',
 		'<p><b>Sesja startowa 99 zł</b><br>60 min · plan po treningu</p>' => '<p><b>Konsultacja 0 zł</b><br>albo z treningiem wdrożeniowym 99 zł</p>',
 	) );
+}
+
+/* Trainer preference (Tomasz, 4.12.2026): woman / man / no preference, or a specific trainer. */
+function kbm_start_trainer_names() {
+	$names = array();
+	foreach ( get_posts( array( 'post_type' => 'kbm_trainer', 'post_status' => 'publish', 'numberposts' => 50, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) {
+		if ( (int) get_post_meta( $p->ID, '_kbm_price', true ) > 0 ) {
+			$names[] = $p->post_title;
+		}
+	}
+	return $names;
+}
+
+function kbm_start_trainer_field() {
+	$opts = '<option value="">Dowolny, dobierzcie za mnie</option>';
+	foreach ( kbm_start_trainer_names() as $n ) {
+		$opts .= '<option>' . esc_html( $n ) . '</option>';
+	}
+	return "\n            " . '<div class="kbs-field kbs-field--full"><fieldset><legend>Z kim chcesz trenować?</legend><div class="kbs-chips">'
+		. '<label class="kbs-chip"><input type="radio" name="trainer_pref" value="Obojętne" checked><span>Obojętne</span></label>'
+		. '<label class="kbs-chip"><input type="radio" name="trainer_pref" value="Trenerka (kobieta)"><span>Kobieta</span></label>'
+		. '<label class="kbs-chip"><input type="radio" name="trainer_pref" value="Trener (mężczyzna)"><span>Mężczyzna</span></label>'
+		. '</div></fieldset></div>'
+		. "\n            " . '<div class="kbs-field kbs-field--full"><label for="kbs-trainer">Konkretny trener <span style="font-weight:400;opacity:.75">(opcjonalnie)</span></label><select id="kbs-trainer" name="trainer_name">' . $opts . '</select></div>';
 }
 
 /* The landing's form handler (mu-plugin) knows nothing about the choice: add it to the lead and the staff e-mail. */
@@ -290,11 +321,26 @@ function kbm_start_offer_posted() {
 	$v = isset( $_POST['start_option'] ) ? sanitize_text_field( wp_unslash( $_POST['start_option'] ) ) : '';
 	return in_array( $v, kbm_start_offer_choices(), true ) ? $v : '';
 }
+
+function kbm_start_trainer_posted() {
+	if ( ! isset( $_POST['trainer_pref'] ) && ! isset( $_POST['trainer_name'] ) ) {
+		return '';
+	}
+	$pref = sanitize_text_field( wp_unslash( $_POST['trainer_pref'] ?? '' ) );
+	$pref = in_array( $pref, array( 'Obojętne', 'Trenerka (kobieta)', 'Trener (mężczyzna)' ), true ) ? $pref : 'Obojętne';
+	$name = sanitize_text_field( wp_unslash( $_POST['trainer_name'] ?? '' ) );
+	$name = in_array( $name, kbm_start_trainer_names(), true ) ? $name : '';
+	return 'Trener: ' . ( $name ? $name : $pref );
+}
 add_filter( 'wp_insert_post_data', function ( $data ) {
 	$c = kbm_start_offer_posted();
 	if ( $c && 'kbm_lead' === ( $data['post_type'] ?? '' ) && false !== strpos( (string) $data['post_title'], '(landing /start)' ) ) {
 		$data['post_title']   = str_replace( 'Sesja startowa 99 zł', $c, $data['post_title'] );
 		$data['post_content'] = 'Wybór: ' . $c . "\n" . $data['post_content'];
+	}
+	$tr = kbm_start_trainer_posted();
+	if ( $tr && 'kbm_lead' === ( $data['post_type'] ?? '' ) && false !== strpos( (string) $data['post_title'], '(landing /start)' ) && false === strpos( (string) $data['post_content'], $tr ) ) {
+		$data['post_content'] = $tr . "\n" . $data['post_content'];
 	}
 	return $data;
 } );
@@ -303,6 +349,10 @@ add_filter( 'wp_mail', function ( $args ) {
 	if ( $c && false !== strpos( (string) ( $args['subject'] ?? '' ), '(landing /start)' ) ) {
 		$args['subject'] = str_replace( 'Sesja startowa 99 zł', $c, $args['subject'] );
 		$args['message'] = 'Wybór: ' . $c . "\n" . $args['message'];
+	}
+	$tr = kbm_start_trainer_posted();
+	if ( $tr && false !== strpos( (string) ( $args['subject'] ?? '' ), '(landing /start)' ) ) {
+		$args['message'] = $tr . "\n" . $args['message'];
 	}
 	return $args;
 } );

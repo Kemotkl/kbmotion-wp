@@ -58,12 +58,12 @@ function kbm_trainers_data() {
 	return array(
 		array( 'Piotr Brzóstowicz', 'Treningi personalne', '', 0, 1, 200, 'tr_piotr' ),
 		array( 'Tomasz Kluzek', 'Treningi personalne', 'redukcja, siła, dietetyka', 0, 2, 200, 'tr_tomasz' ),
-		array( 'Kasia Górecka', 'Treningi personalne', '', 0, 3, 200, 't_b' ),
-		array( 'Agata Szewczuk', 'Treningi personalne', 'trening siłowy, trójbój, dietetyka', 0, 4, 150, 'tr_agata_s' ),
-		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 5, 200, 'studio9' ),
-		array( 'Gustaw Cordonnier', 'Treningi personalne', '', 0, 6, 200, 't_a' ),
-		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 7, 150, 'tr_aleks' ),
-		array( 'Ula Mydłowska', 'Treningi personalne', 'sporty walki, K-1, kickboxing, Muay Thai, boks', 0, 8, 200, 'tr_ula' ),
+		array( 'Ula Mydłowska', 'Treningi personalne', 'sporty walki, K-1, kickboxing, Muay Thai, boks', 0, 3, 200, 'tr_ula' ),
+		array( 'Kasia Górecka', 'Treningi personalne', '', 0, 4, 200, 't_b' ),
+		array( 'Agata Szewczuk', 'Treningi personalne', 'trening siłowy, trójbój, dietetyka', 0, 5, 150, 'tr_agata_s' ),
+		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 6, 200, 'studio9' ),
+		array( 'Gustaw Cordonnier', 'Treningi personalne', '', 0, 7, 200, 't_a' ),
+		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 8, 150, 'tr_aleks' ),
 		array( 'Paweł', 'Treningi personalne', '', 0, 9, 150, '', 1 ), // hidden for now (Tomasz 4.12.2026)
 		array( 'Agata Kublicka', 'Zajęcia grupowe', '', 0, 10, 0, 'tr_agata_k' ),
 	);
