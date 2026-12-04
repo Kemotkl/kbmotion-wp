@@ -83,7 +83,7 @@ Nie wierzę w chwilowe metamorfozy ani uniwersalne rozwiązania.
 Wierzę w proces oparty na indywidualnym podejściu, edukacji i konsekwencji.
 Moją rolą nie jest jedynie pomóc Ci osiągnąć wymarzoną sylwetkę, ale dać Ci wiedzę i narzędzia, dzięki którym utrzymasz swoje efekty na długie lata.
 TXT,
-		'Gustave Cordonnier' => <<<'TXT'
+		'Gustaw Cordonnier'  => <<<'TXT'
 Zawodnik z 15-letnim doświadczeniem w ringu i bilansem walk 8:0. Trener specjalizujący się w sportach walki, kalistenice oraz treningu funkcjonalnym.
 Ze sportem jestem związany od dziecka. Poza sportami walki trenowałem również piłkę nożną i uprawiałem różne sporty atletyczne, więc doświadczyłem sportu w każdej postaci.
 Przejechałem 1200 kilometrów rowerem w niecałe 10 dni, z dodatkowym 25-kilogramowym obciążeniem w sakwach, bez żadnego przygotowania. Zarówno ta wyprawa, jak i bezpośrednia rywalizacja w ringu, oktagonie czy na murawie uświadomiły mi, że kluczową rolę w pokonywaniu własnych ograniczeń odgrywa mentalność, nad którą będziemy wspólnie pracować.
@@ -178,11 +178,11 @@ function kbm_trainer_bio_teaser( $raw ) {
 
 /* Polish name forms for card links ("Poznaj Kasię", "Umów trening z Kasią"). */
 function kbm_name_accusative( $first ) {
-	$m = array( 'Piotr' => 'Piotra', 'Tomasz' => 'Tomasza', 'Patryk' => 'Patryka', 'Kasia' => 'Kasię', 'Gustave' => 'Gustave’a', 'Aleksander' => 'Aleksandra', 'Paweł' => 'Pawła', 'Agata' => 'Agatę', 'Ula' => 'Ulę' );
+	$m = array( 'Piotr' => 'Piotra', 'Tomasz' => 'Tomasza', 'Patryk' => 'Patryka', 'Kasia' => 'Kasię', 'Gustaw' => 'Gustawa', 'Aleksander' => 'Aleksandra', 'Paweł' => 'Pawła', 'Agata' => 'Agatę', 'Ula' => 'Ulę' );
 	return $m[ $first ] ?? $first;
 }
 
 function kbm_name_instrumental( $first ) {
-	$m = array( 'Piotr' => 'Piotrem', 'Tomasz' => 'Tomaszem', 'Patryk' => 'Patrykiem', 'Kasia' => 'Kasią', 'Gustave' => 'Gustave’em', 'Aleksander' => 'Aleksandrem', 'Paweł' => 'Pawłem', 'Agata' => 'Agatą', 'Ula' => 'Ulą' );
+	$m = array( 'Piotr' => 'Piotrem', 'Tomasz' => 'Tomaszem', 'Patryk' => 'Patrykiem', 'Kasia' => 'Kasią', 'Gustaw' => 'Gustawem', 'Aleksander' => 'Aleksandrem', 'Paweł' => 'Pawłem', 'Agata' => 'Agatą', 'Ula' => 'Ulą' );
 	return $m[ $first ] ?? $first;
 }

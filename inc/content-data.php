@@ -61,7 +61,7 @@ function kbm_trainers_data() {
 		array( 'Kasia Górecka', 'Treningi personalne', '', 0, 3, 200, 't_b' ),
 		array( 'Agata Szewczuk', 'Treningi personalne', 'trening siłowy, trójbój, dietetyka', 0, 4, 150, 'tr_agata_s' ),
 		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 5, 200, 'studio9' ),
-		array( 'Gustave Cordonnier', 'Treningi personalne', '', 0, 6, 150, 't_a' ),
+		array( 'Gustaw Cordonnier', 'Treningi personalne', '', 0, 6, 200, 't_a' ),
 		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 7, 150, 'tr_aleks' ),
 		array( 'Ula Mydłowska', 'Treningi personalne', 'sporty walki, K-1, kickboxing, Muay Thai, boks', 0, 8, 200, 'tr_ula' ),
 		array( 'Paweł', 'Treningi personalne', '', 0, 9, 150, '', 1 ), // hidden for now (Tomasz 4.12.2026)
@@ -107,7 +107,7 @@ function kbm_products_data() {
 		array( 'slug' => 'trening-personalny', 'name' => 'Trening personalny', 'cat' => 'treningi-personalne', 'type' => 'variable', 'order' => 2, 'attr' => 'Trener',
 			'vars' => 'TRAINERS',
 			'short' => $ul( array( 'Ty wybierasz trenera', 'Cena zależy od trenera: 150 lub 200 zł', 'Bez zobowiązań' ) ),
-			'desc' => '<p>Trening personalny z wybranym trenerem KB Motion. Cena zależy od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Ula) lub 150 zł (Agata Szewczuk, Gustave, Aleksander). Termin potwierdzamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
+			'desc' => '<p>Trening personalny z wybranym trenerem KB Motion. Cena zależy od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Ula, Gustaw) lub 150 zł (Agata Szewczuk, Aleksander). Termin potwierdzamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
 		array( 'slug' => 'trening-personalny-dla-dwoch-osob', 'name' => 'Trening personalny dla dwóch osób', 'cat' => 'treningi-personalne', 'type' => 'variable', 'order' => 3, 'attr' => 'Trener',
 			'vars' => 'TRAINERS_DUO',
 			'short' => $ul( array( 'Trening z wybranym trenerem dla 2 osób', '250 zł za trening, niezależnie od trenera', 'Bez zobowiązań' ) ),
