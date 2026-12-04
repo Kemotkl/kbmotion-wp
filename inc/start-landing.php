@@ -237,6 +237,7 @@ function kbm_start_team( $html ) {
 	$css = '
 /* Team: six coaches */
 .kbs .kbs-team{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+.kbs .kbs-coach img{object-position:50% 0}
 .kbs-team__more{margin-top:22px;color:var(--text-2);font-size:.98rem;max-width:44em}
 .kbs-team__more a{color:#7a5f2c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.kbs .kbs-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}

@@ -915,8 +915,11 @@ add_action( 'wp_loaded', function () {
 			continue;
 		}
 		$sz = $ed->get_size();
-		$ed->resize( 240, 0 );
-		$ed->set_quality( 70 );
+		if ( ! in_array( $p->post_name, array( 'agata-kublicka', 'aleksander-przychodzen', 'gustave-cordonnier' ), true ) ) {
+			continue;
+		}
+		$ed->resize( 1500, 0 );
+		$ed->set_quality( 92 );
 		$tmp = trailingslashit( get_temp_dir() ) . 'kbm-thumb-' . $aid . '.jpg';
 		$res = $ed->save( $tmp, 'image/jpeg' );
 		if ( is_wp_error( $res ) ) {
@@ -925,7 +928,7 @@ add_action( 'wp_loaded', function () {
 		$out[] = $p->post_name . '|' . $sz['width'] . 'x' . $sz['height'] . '|' . base64_encode( (string) file_get_contents( $res['path'] ) );
 		@unlink( $res['path'] );
 	}
-	@file_put_contents( trailingslashit( $up['basedir'] ) . 'kbm-photos.txt', implode( "\n", $out ) );
+	@file_put_contents( trailingslashit( $up['basedir'] ) . 'kbm-photos2.txt', implode( "\n", $out ) );
 } );
 
 /* Remove temporary build files from earlier versions. */

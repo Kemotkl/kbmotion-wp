@@ -46,7 +46,7 @@
 .kbm-trainers{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .kbm-trainer{background:var(--kbm-coal);color:#fff;border-radius:var(--kbm-radius);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--kbm-line)}
 .kbm-trainer__img{aspect-ratio:4/5;background:linear-gradient(160deg,#2a2a2f,#121214);display:grid;place-items:center;overflow:hidden}
-.kbm-trainer__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--kbm-ease);filter:grayscale(.15)}
+.kbm-trainer__img img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 100%;transition:transform .6s var(--kbm-ease);filter:grayscale(.15)}
 .kbm-trainer:hover .kbm-trainer__img img{transform:scale(1.04)}
 .kbm-trainer__initials{font-family:var(--wp--preset--font-family--display,Oswald,'Arial Narrow',Arial,sans-serif);font-size:4rem;color:var(--kbm-gold);letter-spacing:.05em}
 .kbm-trainer__body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -368,3 +368,6 @@ a.kbm-btn--gold,a.kbm-btn--gold:visited,a.kbm-btn--gold:hover,.kbm-btn--gold:foc
 .kbm-mini__tel:hover{text-decoration:underline}
 @media (max-width:860px){.kbm-mini{grid-template-columns:1fr}}
 #formularz{scroll-margin-top:110px}
+
+/* Trainer photos: anchor to the top so heads are never cut (4.12.2026) */
+.kbm-trainer-single .wp-block-post-featured-image img,.wp-block-post-featured-image img.kbm-trainer-photo{object-position:50% 0}
