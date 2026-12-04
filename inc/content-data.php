@@ -11,6 +11,8 @@ function kbm_media_sources() {
 		'tr_tomasz'     => array( KBM_URL . 'assets/img/trener-tomasz-kluzek.jpg', 'Tomasz Kluzek – trener personalny KB Motion Wrocław' ),
 		'tr_piotr'      => array( KBM_URL . 'assets/img/trener-piotr-brzostowicz.jpg', 'Piotr Brzóstowicz – trener personalny KB Motion Wrocław' ),
 		'tr_agata_s'    => array( KBM_URL . 'assets/img/trener-agata-szewczuk.jpg', 'Agata Szewczuk – trenerka personalna KB Motion Wrocław' ),
+		'tr_agata_k'    => array( KBM_URL . 'assets/img/trener-agata-kublicka.jpg', 'Agata Kublicka – instruktorka zajęć grupowych KB Motion Wrocław' ),
+		'tr_aleks'      => array( KBM_URL . 'assets/img/trener-aleksander-przychodzen.jpg', 'Aleksander Przychodzeń – trener personalny KB Motion Wrocław' ),
 		'tr_ula'        => array( KBM_URL . 'assets/img/trener-ula-mydlowska.jpg', 'Ula Mydłowska – trenerka personalna KB Motion Wrocław' ),
 		'logo'          => array( $a . 'fe78bfe3-56f3-43bb-bdde-7d90d5a46250-hyZsSB0QC2VvVEoB.png', 'Logo KB Motion' ),
 		'hero'          => array( $a . 'img_9810-rZ3PoFIyVFuNMVzZ.JPG', 'Studio KB Motion Wrocław' ),
@@ -60,10 +62,10 @@ function kbm_trainers_data() {
 		array( 'Agata Szewczuk', 'Treningi personalne', 'trening siłowy, trójbój, dietetyka', 0, 4, 150, 'tr_agata_s' ),
 		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 5, 200, 'studio9' ),
 		array( 'Gustave Cordonnier', 'Treningi personalne', '', 0, 6, 150, 't_a' ),
-		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 7, 150, 't_c' ),
+		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 7, 150, 'tr_aleks' ),
 		array( 'Ula Mydłowska', 'Treningi personalne', 'sporty walki, K-1, kickboxing, Muay Thai, boks', 0, 8, 200, 'tr_ula' ),
 		array( 'Paweł', 'Treningi personalne', '', 0, 9, 150, '', 1 ), // hidden for now (Tomasz 4.12.2026)
-		array( 'Agata Kublicka', 'Zajęcia grupowe', '', 0, 10, 0, 't_d' ),
+		array( 'Agata Kublicka', 'Zajęcia grupowe', '', 0, 10, 0, 'tr_agata_k' ),
 	);
 }
 

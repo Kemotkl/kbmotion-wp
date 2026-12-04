@@ -896,45 +896,11 @@ add_action( 'wp_loaded', function () {
 } );
 add_action( 'kbm_after_step', 'kbm_write_status' );
 
-/* Temporary (photo framing check, 4.12.2026): small previews of trainer photos for remote review. Public images only. */
-add_action( 'wp_loaded', function () {
-	$up = wp_upload_dir( null, false );
-	if ( empty( $up['basedir'] ) || get_option( 'kbm_thumbdump' ) === KBM_VERSION ) {
-		return;
-	}
-	update_option( 'kbm_thumbdump', KBM_VERSION, false );
-	$out = array();
-	foreach ( get_posts( array( 'post_type' => 'kbm_trainer', 'numberposts' => 50, 'post_status' => 'publish' ) ) as $p ) {
-		$aid  = (int) get_post_thumbnail_id( $p->ID );
-		$file = $aid ? get_attached_file( $aid ) : '';
-		if ( ! $file || ! file_exists( $file ) ) {
-			continue;
-		}
-		$ed = wp_get_image_editor( $file );
-		if ( is_wp_error( $ed ) ) {
-			continue;
-		}
-		$sz = $ed->get_size();
-		if ( ! in_array( $p->post_name, array( 'agata-kublicka', 'aleksander-przychodzen', 'gustave-cordonnier' ), true ) ) {
-			continue;
-		}
-		$ed->resize( 1500, 0 );
-		$ed->set_quality( 92 );
-		$tmp = trailingslashit( get_temp_dir() ) . 'kbm-thumb-' . $aid . '.jpg';
-		$res = $ed->save( $tmp, 'image/jpeg' );
-		if ( is_wp_error( $res ) ) {
-			continue;
-		}
-		$out[] = $p->post_name . '|' . $sz['width'] . 'x' . $sz['height'] . '|' . base64_encode( (string) file_get_contents( $res['path'] ) );
-		@unlink( $res['path'] );
-	}
-	@file_put_contents( trailingslashit( $up['basedir'] ) . 'kbm-photos2.txt', implode( "\n", $out ) );
-} );
 
 /* Remove temporary build files from earlier versions. */
 add_action( 'kbm_after_step', function () {
 	$up = trailingslashit( wp_upload_dir()['basedir'] );
-	foreach ( array( 'kbm-thumbs.txt', 'kbm-trenerzy.html' ) as $f ) {
+	foreach ( array( 'kbm-thumbs.txt', 'kbm-trenerzy.html', 'kbm-photos.txt', 'kbm-photos2.txt' ) as $f ) {
 		if ( file_exists( $up . $f ) ) {
 			@unlink( $up . $f );
 		}
@@ -947,7 +913,7 @@ add_action( 'init', function () {
 	if ( version_compare( $v, KBM_VERSION, '>=' ) || ! get_option( 'kbm_installed' ) ) {
 		return;
 	}
-	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.33', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.35', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.39', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.40', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.43', '<' ) ? array( 'media', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.44', '<' ) ? array( 'media', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.51', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.57', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.58', '<' ) ? array( 'trainers', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.59', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.61', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.64', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.65', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.66', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.68', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.69', '<' ) ? array( 'trainers', 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.71', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.72', '<' ) ? array( 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.73', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.74', '<' ) ? array( 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.75', '<' ) ? array( 'woo', 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.76', '<' ) ? array( 'media', 'woo', 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.77', '<' ) ? array( 'media', 'woo', 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.78', '<' ) ? array( 'media', 'trainers', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) );
+	$rerun = version_compare( $v, '1.0.1', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.4', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'posts', 'finalize' ) : ( version_compare( $v, '1.0.14', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.19', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.26', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.30', '<' ) ? array( 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.33', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.35', '<' ) ? array( 'woo', 'finalize' ) : ( version_compare( $v, '1.0.39', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.40', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.43', '<' ) ? array( 'media', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.44', '<' ) ? array( 'media', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.51', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.57', '<' ) ? array( 'media', 'trainers', 'woo', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.58', '<' ) ? array( 'trainers', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.59', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.61', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.64', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.65', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.66', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.68', '<' ) ? array( 'pages', 'finalize' ) : ( version_compare( $v, '1.0.69', '<' ) ? array( 'trainers', 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.71', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.72', '<' ) ? array( 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.73', '<' ) ? array( 'posts', 'pages', 'finalize' ) : ( version_compare( $v, '1.0.74', '<' ) ? array( 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.75', '<' ) ? array( 'woo', 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.76', '<' ) ? array( 'media', 'woo', 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.77', '<' ) ? array( 'media', 'woo', 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.78', '<' ) ? array( 'media', 'trainers', 'finalize' ) : ( version_compare( $v, '1.0.82', '<' ) ? array( 'media', 'trainers', 'finalize' ) : array( 'finalize' ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) );
 	$done  = array_values( array_diff( (array) get_option( 'kbm_auto_done', array() ), $rerun ) );
 	update_option( 'kbm_auto_done', $done, false );
 	update_option( 'kbm_auto_install', 1, false );
