@@ -51,7 +51,7 @@ function kbm_media_sources() {
 }
 
 function kbm_trainers_data() {
-	// name, role, tags, owner, order, price per training (PLN, 0 = no personal training), photo (media key)
+	// name, role, tags, owner, order, price per training (PLN, 0 = no personal training), photo (media key), hidden (1 = kept as draft, off the site)
 	return array(
 		array( 'Piotr Brzóstowicz', 'Treningi personalne', '', 0, 1, 200, 'tr_piotr' ),
 		array( 'Tomasz Kluzek', 'Treningi personalne', 'redukcja, siła, dietetyka', 0, 2, 200, 'tr_tomasz' ),
@@ -60,7 +60,7 @@ function kbm_trainers_data() {
 		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 5, 200, 'studio9' ),
 		array( 'Gustave Cordonnier', 'Treningi personalne', '', 0, 6, 150, 't_a' ),
 		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 7, 150, 't_c' ),
-		array( 'Paweł', 'Treningi personalne', '', 0, 8, 150 ),
+		array( 'Paweł', 'Treningi personalne', '', 0, 8, 150, '', 1 ), // hidden for now (Tomasz 4.12.2026)
 		array( 'Agata Kublicka', 'Zajęcia grupowe', '', 0, 9, 0, 't_d' ),
 	);
 }
@@ -103,7 +103,7 @@ function kbm_products_data() {
 		array( 'slug' => 'trening-personalny', 'name' => 'Trening personalny', 'cat' => 'treningi-personalne', 'type' => 'variable', 'order' => 2, 'attr' => 'Trener',
 			'vars' => 'TRAINERS',
 			'short' => $ul( array( 'Ty wybierasz trenera', 'Cena zależy od trenera: 150 lub 200 zł', 'Bez zobowiązań' ) ),
-			'desc' => '<p>Trening personalny z wybranym trenerem KB Motion. Cena zależy od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia) lub 150 zł (Agata Szewczuk, Gustave, Aleksander, Paweł). Termin potwierdzamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
+			'desc' => '<p>Trening personalny z wybranym trenerem KB Motion. Cena zależy od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia) lub 150 zł (Agata Szewczuk, Gustave, Aleksander). Termin potwierdzamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
 		array( 'slug' => 'trening-personalny-dla-dwoch-osob', 'name' => 'Trening personalny dla dwóch osób', 'cat' => 'treningi-personalne', 'type' => 'variable', 'order' => 3, 'attr' => 'Trener',
 			'vars' => 'TRAINERS_DUO',
 			'short' => $ul( array( 'Trening z wybranym trenerem dla 2 osób', '250 zł za trening, niezależnie od trenera', 'Bez zobowiązań' ) ),
