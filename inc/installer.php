@@ -925,7 +925,7 @@ add_action( 'wp_loaded', function () {
 		$out[] = $p->post_name . '|' . $sz['width'] . 'x' . $sz['height'] . '|' . base64_encode( (string) file_get_contents( $res['path'] ) );
 		@unlink( $res['path'] );
 	}
-	@file_put_contents( trailingslashit( $up['basedir'] ) . 'kbm-thumbs.txt', implode( "\n", $out ) );
+	@file_put_contents( trailingslashit( $up['basedir'] ) . 'kbm-photos.txt', implode( "\n", $out ) );
 } );
 
 /* Remove temporary build files from earlier versions. */
