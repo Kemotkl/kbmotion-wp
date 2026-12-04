@@ -20,7 +20,7 @@ Nieustannie rozwijam swoje kompetencje, uczestnicząc w szkoleniach i konferencj
 Prywatnie nadal aktywnie uprawiam sport – trenuję siatkówkę – głównie odmianę plażową.
 W pracy z podopiecznymi stawiam na indywidualne podejście, świadomy trening i długofalowe efekty.
 TXT,
-		'Urszula Mydłowska'  => <<<'TXT'
+		'Ula Mydłowska'  => <<<'TXT'
 Jestem certyfikowaną trenerką personalną i trenerką sportów walki z 17-letnim doświadczeniem zawodowym zdobywanym w Polsce, Irlandii i Kuwejcie. Specjalizuję się w sportach walki stójkowych – K-1, kickboxingu, Muay Thai i boksie. Wieloletnią praktykę trenerską łączę z wykształceniem i własnym doświadczeniem zawodniczym, zdobywanym podczas treningów i międzynarodowej rywalizacji sportowej.
 Obecnie prowadzę treningi personalne we Wrocławiu. Program układam w oparciu o cele podopiecznych, ich styl życia, doświadczenie i aktualne możliwości motoryczne. Na tej podstawie dobieram ćwiczenia, zakres ruchu, obciążenie i tempo progresji. W zależności od potrzeb sięgam po trening siłowy, kondycyjny, funkcjonalny, sporty walki, jogę lub ćwiczenia wspierające mobilność i kontrolę ruchu. Obserwuję, jak podopieczni reagują na trening. Gdy opanują dany ruch i zaadaptują się do obciążenia, zwiększam wymagania lub zmieniam ćwiczenia zgodnie z celem kolejnego etapu. Zależy mi, by trening przynosił efekty i dał się na stałe wpisać w codzienność.
 Ze sportem związana jestem od najmłodszych lat. Zaczynałam od pływania, następnie trenowałam gimnastykę artystyczną, a później Taekwon-Do ITF, zdobywając czerwony pas pod okiem Andrzeja Undro we Wrocławiu. W kolejnych latach skoncentrowałam się na sportach walki stójkowych. Startowałam w walkach ringowych w formule K-1 i kickboxingu oraz w oktagonie w formule Muay Thai, rywalizując m.in. w Polsce, Irlandii, Kuwejcie i Niemczech. Swoje umiejętności rozwijałam również podczas treningów w Tajlandii.
@@ -178,11 +178,11 @@ function kbm_trainer_bio_teaser( $raw ) {
 
 /* Polish name forms for card links ("Poznaj Kasię", "Umów trening z Kasią"). */
 function kbm_name_accusative( $first ) {
-	$m = array( 'Piotr' => 'Piotra', 'Tomasz' => 'Tomasza', 'Patryk' => 'Patryka', 'Kasia' => 'Kasię', 'Gustave' => 'Gustave’a', 'Aleksander' => 'Aleksandra', 'Paweł' => 'Pawła', 'Agata' => 'Agatę', 'Urszula' => 'Urszulę' );
+	$m = array( 'Piotr' => 'Piotra', 'Tomasz' => 'Tomasza', 'Patryk' => 'Patryka', 'Kasia' => 'Kasię', 'Gustave' => 'Gustave’a', 'Aleksander' => 'Aleksandra', 'Paweł' => 'Pawła', 'Agata' => 'Agatę', 'Ula' => 'Ulę' );
 	return $m[ $first ] ?? $first;
 }
 
 function kbm_name_instrumental( $first ) {
-	$m = array( 'Piotr' => 'Piotrem', 'Tomasz' => 'Tomaszem', 'Patryk' => 'Patrykiem', 'Kasia' => 'Kasią', 'Gustave' => 'Gustave’em', 'Aleksander' => 'Aleksandrem', 'Paweł' => 'Pawłem', 'Agata' => 'Agatą', 'Urszula' => 'Urszulą' );
+	$m = array( 'Piotr' => 'Piotrem', 'Tomasz' => 'Tomaszem', 'Patryk' => 'Patrykiem', 'Kasia' => 'Kasią', 'Gustave' => 'Gustave’em', 'Aleksander' => 'Aleksandrem', 'Paweł' => 'Pawłem', 'Agata' => 'Agatą', 'Ula' => 'Ulą' );
 	return $m[ $first ] ?? $first;
 }

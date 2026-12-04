@@ -11,7 +11,7 @@ function kbm_media_sources() {
 		'tr_tomasz'     => array( KBM_URL . 'assets/img/trener-tomasz-kluzek.jpg', 'Tomasz Kluzek – trener personalny KB Motion Wrocław' ),
 		'tr_piotr'      => array( KBM_URL . 'assets/img/trener-piotr-brzostowicz.jpg', 'Piotr Brzóstowicz – trener personalny KB Motion Wrocław' ),
 		'tr_agata_s'    => array( KBM_URL . 'assets/img/trener-agata-szewczuk.jpg', 'Agata Szewczuk – trenerka personalna KB Motion Wrocław' ),
-		'tr_urszula'    => array( KBM_URL . 'assets/img/trener-urszula-mydlowska.jpg', 'Urszula Mydłowska – trenerka personalna KB Motion Wrocław' ),
+		'tr_urszula'    => array( KBM_URL . 'assets/img/trener-urszula-mydlowska.jpg', 'Ula Mydłowska – trenerka personalna KB Motion Wrocław' ),
 		'logo'          => array( $a . 'fe78bfe3-56f3-43bb-bdde-7d90d5a46250-hyZsSB0QC2VvVEoB.png', 'Logo KB Motion' ),
 		'hero'          => array( $a . 'img_9810-rZ3PoFIyVFuNMVzZ.JPG', 'Studio KB Motion Wrocław' ),
 		'studio1'       => array( $a . 'img_9806-jmsLqJpxsfEoc2p6.JPG', 'Wnętrze studia KB Motion' ),
@@ -61,7 +61,7 @@ function kbm_trainers_data() {
 		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 5, 200, 'studio9' ),
 		array( 'Gustave Cordonnier', 'Treningi personalne', '', 0, 6, 150, 't_a' ),
 		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 7, 150, 't_c' ),
-		array( 'Urszula Mydłowska', 'Treningi personalne', 'sporty walki, K-1, kickboxing, Muay Thai, boks', 0, 8, 200, 'tr_urszula' ),
+		array( 'Ula Mydłowska', 'Treningi personalne', 'sporty walki, K-1, kickboxing, Muay Thai, boks', 0, 8, 200, 'tr_urszula' ),
 		array( 'Paweł', 'Treningi personalne', '', 0, 9, 150, '', 1 ), // hidden for now (Tomasz 4.12.2026)
 		array( 'Agata Kublicka', 'Zajęcia grupowe', '', 0, 10, 0, 't_d' ),
 	);
@@ -105,7 +105,7 @@ function kbm_products_data() {
 		array( 'slug' => 'trening-personalny', 'name' => 'Trening personalny', 'cat' => 'treningi-personalne', 'type' => 'variable', 'order' => 2, 'attr' => 'Trener',
 			'vars' => 'TRAINERS',
 			'short' => $ul( array( 'Ty wybierasz trenera', 'Cena zależy od trenera: 150 lub 200 zł', 'Bez zobowiązań' ) ),
-			'desc' => '<p>Trening personalny z wybranym trenerem KB Motion. Cena zależy od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Urszula) lub 150 zł (Agata Szewczuk, Gustave, Aleksander). Termin potwierdzamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
+			'desc' => '<p>Trening personalny z wybranym trenerem KB Motion. Cena zależy od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Ula) lub 150 zł (Agata Szewczuk, Gustave, Aleksander). Termin potwierdzamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
 		array( 'slug' => 'trening-personalny-dla-dwoch-osob', 'name' => 'Trening personalny dla dwóch osób', 'cat' => 'treningi-personalne', 'type' => 'variable', 'order' => 3, 'attr' => 'Trener',
 			'vars' => 'TRAINERS_DUO',
 			'short' => $ul( array( 'Trening z wybranym trenerem dla 2 osób', '250 zł za trening, niezależnie od trenera', 'Bez zobowiązań' ) ),

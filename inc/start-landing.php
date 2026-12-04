@@ -221,7 +221,7 @@ function kbm_start_team( $html ) {
 		array( 'Patryk Górecki', 'studio9', 'Sylwetka, trening siłowy, dietetyka · 18 lat doświadczenia' ),
 		array( 'Gustave Cordonnier', 't_a', 'Sporty walki, kalistenika, trening funkcjonalny' ),
 		array( 'Aleksander Przychodzeń', 't_c', 'Trening funkcjonalny, przygotowanie motoryczne' ),
-		array( 'Urszula Mydłowska', 'tr_urszula', 'Sporty walki (K-1, kickboxing, Muay Thai, boks) · 17 lat doświadczenia' ),
+		array( 'Ula Mydłowska', 'tr_urszula', 'Sporty walki (K-1, kickboxing, Muay Thai, boks) · 17 lat doświadczenia' ),
 	);
 	$cards = '';
 	foreach ( $extra as $t ) {
