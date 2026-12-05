@@ -29,7 +29,7 @@ Moje doświadczenie obejmuje także trening siłowy i kondycyjny, programowanie 
 Pozostaję aktywną atletką i nadal regularnie startuję. Poza sportami walki od wielu lat trenuję siłowo, uczestniczę w zawodach HYROX, biegach na 10 km, półmaratonach oraz innych wydarzeniach wytrzymałościowych. Sport jest dla mnie zawodem, wieloletnią pasją i obszarem, w którym stale rozwijam własne doświadczenie.
 TXT,
 		'Tomasz Kluzek'      => <<<'TXT'
-Cześć, jestem Tomek. Na siłowni spędziłem ponad 10 lat, a od 4 lat pomagam innym jako trener personalny.
+Na siłowni spędziłem ponad 10 lat, a od 4 lat pomagam innym jako trener personalny.
 Zaczynałem tam, gdzie dziś zaczyna wiele osób, które do mnie przychodzą: z nadwagą, problemami z jedzeniem i listą diet, które obiecywały cuda. Nic z tego nie działało na dłużej.
 Dlatego dziś robię to inaczej.
 Każdy kiedyś robił pierwszy przysiad źle. Ja też. Nie oceniam, tylko pokazuję, jak robić to dobrze i bezpiecznie.
