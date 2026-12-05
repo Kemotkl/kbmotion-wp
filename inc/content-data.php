@@ -57,16 +57,16 @@ function kbm_media_sources() {
 function kbm_trainers_data() {
 	// name, role, tags, owner, order, price per training (PLN, 0 = no personal training), photo (media key), hidden (1 = kept as draft, off the site)
 	return array(
-		array( 'Piotr Brzóstowicz', 'Treningi personalne', '', 0, 1, 200, 'tr_piotr' ),
-		array( 'Tomasz Kluzek', 'Treningi personalne', 'redukcja, siła, dietetyka', 0, 2, 200, 'tr_tomasz' ),
-		array( 'Ula Mydłowska', 'Treningi personalne', 'sporty walki, K-1, kickboxing, Muay Thai, boks', 0, 3, 200, 'tr_ula' ),
-		array( 'Kasia Górecka', 'Treningi personalne', '', 0, 4, 200, 't_b' ),
+		array( 'Piotr Brzóstowicz', 'Treningi personalne', 'sylwetka, siła, przygotowanie motoryczne', 0, 1, 200, 'tr_piotr' ),
+		array( 'Tomasz Kluzek', 'Treningi personalne', 'redukcja, siła, dietetyka, trening funkcjonalny', 0, 2, 200, 'tr_tomasz' ),
+		array( 'Ula Mydłowska', 'Treningi personalne', 'K-1, kickboxing, Muay Thai, boks, przygotowanie motoryczne, technika ćwiczeń', 0, 3, 200, 'tr_ula' ),
+		array( 'Kasia Górecka', 'Treningi personalne', 'zdrowie, nawyki, realne cele', 0, 4, 200, 't_b' ),
 		array( 'Agata Szewczuk', 'Treningi personalne', 'trening siłowy, trójbój, dietetyka', 0, 5, 150, 'tr_agata_s' ),
-		array( 'Patryk Górecki', 'Treningi personalne', '', 0, 6, 200, 'studio9' ),
-		array( 'Gustaw Cordonnier', 'Treningi personalne', '', 0, 7, 200, 't_a' ),
-		array( 'Aleksander Przychodzeń', 'Treningi personalne', '', 0, 8, 150, 'tr_aleks' ),
-		array( 'Paweł Pawelec', 'Treningi personalne', '', 0, 9, 150, 'tr_pawel2' ), // back on the site with photo (Tomasz 5.12.2026)
-		array( 'Agata Kublicka', 'Zajęcia grupowe', '', 0, 10, 0, 'tr_agata_k2' ),
+		array( 'Patryk Górecki', 'Treningi personalne', 'sylwetka, siła, nawyki, trening funkcjonalny, technika', 0, 6, 200, 'studio9' ),
+		array( 'Gustaw Cordonnier', 'Treningi personalne', 'sporty walki, kalistenika, trening funkcjonalny', 0, 7, 200, 't_a' ),
+		array( 'Aleksander Przychodzeń', 'Treningi personalne', 'trening funkcjonalny, HYROX, bieganie', 0, 8, 150, 'tr_aleks' ),
+		array( 'Paweł Pawelec', 'Treningi personalne', 'trening siłowy, zdrowie, sylwetka', 0, 9, 150, 'tr_pawel2' ), // back on the site with photo (Tomasz 5.12.2026)
+		array( 'Agata Kublicka', 'Zajęcia grupowe', 'HYROX, zajęcia grupowe, lekkoatletyka', 0, 10, 0, 'tr_agata_k2', 1 ), // hidden for now (Tomasz 5.12.2026)
 	);
 }
 

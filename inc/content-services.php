@@ -94,7 +94,7 @@ function kbm_service_pages() {
 		. kbm_photo_strip( array( array( 'g_boxes', 'Skrzynie plyometryczne, piłki lekarskie i gumy na sali KB Motion' ), array( 'g_balls', 'Piłki lekarskie i worki treningowe w KB Motion' ), array( 'g_sled', 'Sanki treningowe i lina do battle rope w KB Motion' ) ) )
 	);
 	$z .= kbm_section(
-		kbm_html( '<div id="grafik"></div>' ) . kbm_head( 'Grafik', 'Grafik zajęć na ten tydzień', 'Zajęcia prowadzi Agata Kublicka. Aktualny grafik z wolnymi miejscami jest zawsze w aplikacji klubowej.' )
+		kbm_html( '<div id="grafik"></div>' ) . kbm_head( 'Grafik', 'Grafik zajęć na ten tydzień', 'Aktualny grafik z wolnymi miejscami jest zawsze w aplikacji klubowej.' )
 		. kbm_sc( '[kbm_schedule]' ),
 		'is-sand'
 	);
@@ -110,7 +110,6 @@ function kbm_service_pages() {
 		'is-sand'
 	);
 	$z .= kbm_section( kbm_sc( '[kbm_free_entry]' ) );
-	$z .= kbm_section( kbm_head( 'Prowadząca', 'Kto prowadzi zajęcia' ) . kbm_sc( '[kbm_trainers names="Agata Kublicka"]' ) );
 	$z .= kbm_section( kbm_head( 'FAQ', 'Pytania o zajęcia grupowe' ) . kbm_sc( '[kbm_faq set="zajecia"]' ), 'is-sand' );
 	$z .= kbm_section( kbm_head( 'Zobacz też', 'Inne sposoby na trening w KB Motion' ) . kbm_html( kbm_service_links( 'zajecia-grupowe' ) ) );
 	$p['zajecia-grupowe'] = array( 'Zajęcia grupowe', $z, 'page-landing', 'Zajęcia fitness w małych grupach na Nyskiej 61A. Zapisy w aplikacji, karnet 4 lub 8 wejść od 149 zł, wejście jednorazowe 45 zł.', 'Zajęcia grupowe Wrocław Krzyki – małe grupy | KB Motion' );

@@ -232,13 +232,19 @@ add_shortcode( 'kbm_if_reviews', function ( $atts, $content = '' ) {
 function kbm_get_schedule() {
 	$posts = get_posts( array( 'post_type' => 'kbm_class', 'numberposts' => 200, 'post_status' => 'publish' ) );
 	$out   = array();
+	$hidden = array();
+	foreach ( function_exists( 'kbm_trainers_data' ) ? kbm_trainers_data() : array() as $t ) {
+		if ( ! empty( $t[7] ) ) {
+			$hidden[] = $t[0];
+		}
+	}
 	foreach ( $posts as $p ) {
 		$out[] = array(
 			'name'    => $p->post_title,
 			'day'     => (int) get_post_meta( $p->ID, '_kbm_day', true ),
 			'start'   => (string) get_post_meta( $p->ID, '_kbm_start', true ),
 			'end'     => (string) get_post_meta( $p->ID, '_kbm_end', true ),
-			'trainer' => (string) get_post_meta( $p->ID, '_kbm_trainer', true ),
+			'trainer' => in_array( (string) get_post_meta( $p->ID, '_kbm_trainer', true ), $hidden, true ) ? '' : (string) get_post_meta( $p->ID, '_kbm_trainer', true ), // trainers hidden from the site are not named in the schedule.
 			'level'   => (string) get_post_meta( $p->ID, '_kbm_level', true ),
 		);
 	}
