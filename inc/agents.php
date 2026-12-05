@@ -27,6 +27,12 @@ define( 'KBM_SEARCH_DOC', 'https://developers.cloudflare.com/ai-search/how-to/se
  * Data layer (shared by MCP, WebMCP, search, llms.txt)
  * ======================================================= */
 
+/** HTML -> one line of plain text, keeping word boundaries between tags. */
+function kbm_ag_plain( $html ) {
+	$t = wp_strip_all_tags( str_replace( '<', ' <', strip_shortcodes( (string) $html ) ) );
+	return trim( preg_replace( '/\s+/u', ' ', html_entity_decode( $t, ENT_QUOTES, 'UTF-8' ) ) );
+}
+
 function kbm_ag_abs( $path ) {
 	return home_url( $path );
 }
@@ -117,7 +123,7 @@ function kbm_ag_offers( $category = '' ) {
 				'name'        => $p->get_name(),
 				'category'    => $label,
 				'url'         => get_permalink( $p->get_id() ),
-				'description' => trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $p->get_short_description() ?: $p->get_description() ) ) ),
+				'description' => kbm_ag_plain( $p->get_short_description() ?: $p->get_description() ),
 				'currency'    => 'PLN',
 			);
 			if ( $p->is_type( 'variable' ) ) {
@@ -157,7 +163,7 @@ function kbm_ag_trainers() {
 			'name'            => $t->post_title,
 			'role'            => (string) get_post_meta( $t->ID, '_kbm_role', true ),
 			'specialisations' => (string) get_post_meta( $t->ID, '_kbm_tags', true ),
-			'bio'             => trim( wp_strip_all_tags( $t->post_excerpt ) ),
+			'bio'             => kbm_ag_plain( $t->post_excerpt ),
 			'price_per_training_pln' => $price ?: null,
 			'url'             => get_permalink( $t ),
 		) );
@@ -263,7 +269,7 @@ function kbm_ag_search( $query, $limit = 8 ) {
 	}
 	foreach ( $q->posts as $p ) {
 		$text = $p->post_excerpt ?: $p->post_content;
-		$text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( strip_shortcodes( excerpt_remove_blocks( $text ) ) ) ) );
+		$text = kbm_ag_plain( excerpt_remove_blocks( $text ) );
 		$item = array(
 			'title'   => get_the_title( $p ),
 			'url'     => get_permalink( $p ),
@@ -1044,7 +1050,7 @@ function kbm_html_to_markdown( $html ) {
 	}
 	$url = $canon ?: home_url( wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH ) );
 
-	foreach ( array( '//script', '//style', '//noscript', '//template', '//svg', '//iframe', '//form', '//button', '//select', '//input', '//textarea', '//video', '//audio', '//canvas', '//*[@aria-hidden="true"]', '//*[@hidden]', '//*[contains(concat(" ",normalize-space(@class)," ")," screen-reader-text ")]', '//*[contains(concat(" ",normalize-space(@class)," ")," kbm-hp ")]' ) as $q ) {
+	foreach ( array( '//script', '//style', '//noscript', '//template', '//svg', '//iframe', '//form[@data-kbm-form]', '//form[contains(@class,"checkout")]', '//form[contains(@class,"woocommerce-cart-form")]', '//button', '//legend', '//select', '//input', '//textarea', '//video', '//audio', '//canvas', '//*[@aria-hidden="true"]', '//*[@hidden]', '//*[contains(concat(" ",normalize-space(@class)," ")," screen-reader-text ")]', '//*[contains(concat(" ",normalize-space(@class)," ")," kbm-hp ")]' ) as $q ) {
 		$nodes = iterator_to_array( $xp->query( $q ) );
 		foreach ( $nodes as $n ) {
 			if ( $n->parentNode ) {
@@ -1139,6 +1145,21 @@ function kbm_md_node( DOMNode $n, $depth ) {
 			return "\n\n```\n" . rtrim( $n->textContent ) . "\n```\n\n";
 		case 'a':
 			$href = $n->getAttribute( 'href' );
+			$hx   = null;
+			foreach ( array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) as $h ) {
+				if ( $n->getElementsByTagName( $h )->length ) {
+					$hx = $n->getElementsByTagName( $h )->item( 0 );
+					break;
+				}
+			}
+			if ( $hx && '' !== $href && '#' !== $href[0] ) {
+				// Card link wrapping a heading and text: link the heading, keep the rest as text.
+				$ht    = kbm_md_inline( $hx, $depth );
+				$level = (int) $hx->nodeName[1];
+				$hx->parentNode->removeChild( $hx );
+				$rest = trim( kbm_md_children( $n, $depth ) );
+				return "\n\n" . str_repeat( '#', $level ) . ' [' . $ht . '](' . str_replace( ' ', '%20', kbm_md_abs( $href ) ) . ")\n\n" . $rest . "\n\n";
+			}
 			$t    = kbm_md_inline( $n, $depth );
 			if ( '' === $t ) {
 				$t = trim( $n->getAttribute( 'aria-label' ) ?: $n->getAttribute( 'title' ) );
@@ -1191,16 +1212,18 @@ function kbm_md_node( DOMNode $n, $depth ) {
 		case 'nav':
 			return '';
 		case 'span':
+			return ' ' . kbm_md_children( $n, $depth ) . ' ';
+		case 'del':
+		case 's':
+			$t = kbm_md_inline( $n, $depth );
+			return '' === $t ? '' : ' ~~' . $t . '~~ ';
 		case 'small':
 		case 'abbr':
 		case 'time':
 		case 'mark':
 		case 'sup':
 		case 'sub':
-		case 'label':
 		case 'u':
-		case 's':
-		case 'del':
 		case 'ins':
 		case 'q':
 		case 'cite':
