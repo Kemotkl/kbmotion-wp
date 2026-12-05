@@ -325,7 +325,7 @@ add_action( 'woocommerce_cart_calculate_fees', function ( $cart ) {
 add_action( 'woocommerce_single_product_summary', function () {
 	global $product;
 	if ( $product && (float) get_post_meta( $product->get_id(), '_kbm_deposit', true ) > 0 ) {
-		echo '<p class="kbm-deposit-note">+ 0,50 zł kaucji za butelkę (zwrotna przy oddaniu butelki w studiu).</p>';
+		echo '<p class="kbm-deposit-note">+ 0,50 zł kaucji za butelkę.</p>';
 	}
 }, 11 );
 
