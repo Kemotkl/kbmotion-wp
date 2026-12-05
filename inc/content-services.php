@@ -52,7 +52,7 @@ function kbm_service_pages() {
 	$s .= kbm_section(
 		kbm_head( 'Bez kolejki do recepcji', 'Jak działa wejście bez recepcji' )
 		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Kupujesz karnet online</h3><p>Płacisz kartą albo BLIK-iem. Potwierdzenie przychodzi na e-mail.</p></div><div class="kbm-step kbm-reveal"><h3>Aktywujemy aplikację</h3><p>Zwykle tego samego dnia dostajesz dostęp w aplikacji klubowej.</p></div><div class="kbm-step kbm-reveal"><h3>Wchodzisz kodem</h3><p>Przy drzwiach pokazujesz kod QR z telefonu i jesteś w środku. Gdyby coś nie zadziałało, pomoże <a href="/instrukcja/">instrukcja wejścia</a>.</p></div></div>'
-			. '<p class="kbm-lead" style="margin-top:28px">To nie jest siłownia 24/7. Studio jest otwarte codziennie od 6:00 do 23:00, także w weekendy: rano zdążysz przed pracą, a wieczorem po wszystkich obowiązkach.</p>' ),
+			. '<p class="kbm-lead" style="margin-top:28px">Studio jest otwarte codziennie od 6:00 do 23:00, także w weekendy: rano zdążysz przed pracą, a wieczorem po wszystkich obowiązkach.</p>' ),
 		'is-sand'
 	);
 	$s .= kbm_section(
@@ -191,7 +191,6 @@ function kbm_service_faq() {
 	return array(
 		'silownia' => array(
 			array( 'Czy muszę mieć trenera?', 'Nie. Karnet Siłownia daje samodzielny dostęp do strefy siłowej i sali fitness. Trenera możesz dobrać w każdej chwili.' ),
-			array( 'Czy KB Motion to siłownia 24/7?', 'Nie. Studio jest otwarte codziennie od 6:00 do 23:00, także w weekendy. Wchodzisz samodzielnie kodem z aplikacji, bez recepcji.' ),
 			array( 'Ile kosztuje karnet na siłownię?', 'Od 369 zł miesięcznie przy umowie na 12 miesięcy, 379 zł przy umowie na 6 miesięcy i 399 zł bez zobowiązań. Wejście jednorazowe kosztuje 49 zł.' ),
 			array( 'Czy jest tłoczno?', 'Nie. To kameralne studio o powierzchni 250 m², więc sprzęt jest zwykle wolny, a na sali panuje spokój.' ),
 			array( 'Czy przyjmujecie karty sportowe?', 'Na razie nie. Gdy to się zmieni, poinformujemy o tym na stronie i na Instagramie @kbmotionwroclaw.' ),

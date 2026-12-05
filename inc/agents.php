@@ -513,7 +513,7 @@ function kbm_ag_skill_md() {
 		. "Example:\n\n```bash\ncurl -s " . home_url( '/mcp' ) . " -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_offers\",\"arguments\":{\"category\":\"karnety\"}}}'\n```\n\n"
 		. "## Rules\n\n"
 		. "- Quote prices exactly as the tools return them; never estimate or invent prices, hours or services. If something is unknown (e.g. parking, a trainer's free slots), say so and give the contact details.\n"
-		. "- Never claim the gym is open 24/7. Opening hours are 06:00–23:00.\n"
+		. "- Opening hours are 06:00–23:00 every day. Never claim round-the-clock access.\n"
 		. "- There is no reception: members enter with a QR code from the eFitness club app (choose the club KB Motion). Entry instructions: " . kbm_url( 'instrukcja' ) . "\n"
 		. "- The first single visit (gym or group class) is free and is claimed online in eFitness: " . kbm_free_entry_url() . ". An in-studio consultation with a trainer is free; consultation plus a first training session costs 99 PLN: " . kbm_url( 'trening-probny' ) . "\n"
 		. "- Personal training requires an active membership (cheapest: \"Siłownia z trenerem\").\n"
