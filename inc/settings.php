@@ -33,6 +33,11 @@ function kbm_defaults() {
 		'anthropic_key'    => '',
 		'anthropic_model'  => 'claude-opus-5-5',
 		'chat_extra'       => '',
+		'invoices_enabled'    => 0,
+		'fakturownia_domain'  => '',
+		'fakturownia_token'   => '',
+		'invoice_vat_default' => '23',
+		'invoice_vat_map'     => '',
 	);
 }
 
@@ -88,7 +93,7 @@ add_action( 'admin_init', function () {
 		'sanitize_callback' => function ( $in ) {
 			$out = array();
 			foreach ( kbm_defaults() as $k => $v ) {
-				if ( 'chat_enabled' === $k ) {
+				if ( 'chat_enabled' === $k || 'invoices_enabled' === $k ) {
 					$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 				} elseif ( 'chat_extra' === $k ) {
 					$out[ $k ] = sanitize_textarea_field( $in[ $k ] ?? '' );
@@ -96,7 +101,7 @@ add_action( 'admin_init', function () {
 					$out[ $k ] = esc_url_raw( $in[ $k ] ?? '' );
 				} elseif ( in_array( $k, array( 'form_to', 'staff_email', 'email' ), true ) ) {
 					$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
-				} elseif ( 'anthropic_key' === $k || 'turnstile_secret' === $k ) {
+				} elseif ( in_array( $k, array( 'anthropic_key', 'turnstile_secret', 'fakturownia_token' ), true ) ) {
 					// Keep the stored secret when the field is left empty.
 					$val       = trim( (string) ( $in[ $k ] ?? '' ) );
 					$out[ $k ] = '' === $val ? kbm_opt( $k ) : sanitize_text_field( $val );
@@ -125,6 +130,13 @@ function kbm_settings_page() {
 			'efitness_url' => 'Adres eFitness', 'turnstile_site' => 'Cloudflare Turnstile – site key (opcjonalnie)',
 			'turnstile_secret' => 'Cloudflare Turnstile – secret (opcjonalnie)',
 		),
+		'Faktury (Fakturownia)' => array(
+			'invoices_enabled' => 'Wystawiaj i wysyłaj faktury automatycznie po opłaceniu zamówienia',
+			'fakturownia_domain' => 'Adres konta Fakturowni (np. kbmotion.fakturownia.pl)',
+			'fakturownia_token' => 'Token API Fakturowni (Ustawienia → Ustawienia konta → Integracja)',
+			'invoice_vat_default' => 'Domyślna stawka VAT (np. 23, 8, 5, zw)',
+			'invoice_vat_map' => 'Stawki VAT wg kategorii (np. bufet=5, karnety=23) – do potwierdzenia z księgową',
+		),
 		'Analityka'         => array( 'ga4_id' => 'Google Analytics 4 – ID (G-XXXX)', 'pixel_id' => 'Meta Pixel – ID' ),
 		'AI asystent'       => array(
 			'chat_enabled' => 'Włącz czat', 'anthropic_key' => 'Klucz API Anthropic',
@@ -143,15 +155,18 @@ function kbm_settings_page() {
 					$val  = kbm_opt( $key );
 					$name = 'kbm_settings[' . $key . ']'; ?>
 					<tr><th scope="row"><label for="kbm-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label></th><td>
-					<?php if ( 'chat_enabled' === $key ) : ?>
+					<?php if ( 'chat_enabled' === $key || 'invoices_enabled' === $key ) : ?>
 						<input type="checkbox" id="kbm-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $val, 1 ); ?>>
 					<?php elseif ( 'chat_extra' === $key ) : ?>
 						<textarea id="kbm-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="5" class="large-text"><?php echo esc_textarea( $val ); ?></textarea>
-					<?php elseif ( in_array( $key, array( 'anthropic_key', 'turnstile_secret' ), true ) ) : ?>
+					<?php elseif ( in_array( $key, array( 'anthropic_key', 'turnstile_secret', 'fakturownia_token' ), true ) ) : ?>
 						<input type="password" id="kbm-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="" class="regular-text" autocomplete="new-password" placeholder="<?php echo $val ? esc_attr( '•••••••• zapisany' ) : ''; ?>">
 						<p class="description">Pozostaw puste, aby zachować zapisaną wartość.</p>
 						<?php if ( 'anthropic_key' === $key && ( $kt = get_option( 'kbm_chat_keytest' ) ) ) : ?>
 							<p class="description" style="color:<?php echo ! empty( $kt['ok'] ) ? '#0a7d2c' : '#b32d2e'; ?>"><?php echo esc_html( ( ! empty( $kt['ok'] ) ? '✓ ' : '✗ ' ) . $kt['msg'] ); ?></p>
+						<?php endif; ?>
+						<?php if ( 'fakturownia_token' === $key && ( $it = get_option( 'kbm_invoice_keytest' ) ) ) : ?>
+							<p class="description" style="color:<?php echo ! empty( $it['ok'] ) ? '#0a7d2c' : '#b32d2e'; ?>"><?php echo esc_html( ( ! empty( $it['ok'] ) ? '✓ ' : '✗ ' ) . $it['msg'] ); ?></p>
 						<?php endif; ?>
 					<?php else : ?>
 						<input type="text" id="kbm-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $val ); ?>" class="regular-text">

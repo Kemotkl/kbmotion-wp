@@ -70,14 +70,41 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
 	$fields['billing']['billing_phone']['priority'] = 25;
 	$fields['billing']['billing_email']['priority'] = 22;
 
-	$fields['billing']['billing_company']['label']    = 'Firma (do faktury)';
+	/* Invoice for a company: checkbox reveals company, NIP and address (required only when ticked). */
+	$fields['billing']['kbm_want_invoice'] = array(
+		'type'     => 'checkbox',
+		'label'    => 'Chcę fakturę na firmę (NIP)',
+		'required' => false,
+		'priority' => 89,
+		'class'    => array( 'form-row-wide', 'kbm-inv-toggle' ),
+	);
+	$fields['billing']['billing_company']['label']    = 'Nazwa firmy';
 	$fields['billing']['billing_company']['priority'] = 90;
 	$fields['billing']['billing_company']['required'] = false;
+	$fields['billing']['billing_company']['class']    = array( 'form-row-wide', 'kbm-inv' );
 	$fields['billing']['billing_nip']                 = array(
-		'label'    => 'NIP (jeśli chcesz fakturę)',
+		'label'    => 'NIP',
 		'required' => false,
 		'priority' => 91,
-		'class'    => array( 'form-row-wide' ),
+		'class'    => array( 'form-row-wide', 'kbm-inv' ),
+	);
+	$fields['billing']['billing_address_1'] = array(
+		'label'    => 'Ulica i numer (adres firmy)',
+		'required' => false,
+		'priority' => 92,
+		'class'    => array( 'form-row-wide', 'kbm-inv' ),
+	);
+	$fields['billing']['billing_postcode'] = array(
+		'label'    => 'Kod pocztowy',
+		'required' => false,
+		'priority' => 93,
+		'class'    => array( 'form-row-first', 'kbm-inv' ),
+	);
+	$fields['billing']['billing_city'] = array(
+		'label'    => 'Miasto',
+		'required' => false,
+		'priority' => 94,
+		'class'    => array( 'form-row-last', 'kbm-inv' ),
 	);
 
 	if ( kbm_cart_has_cat( array( 'karnety', 'dla-trenerow' ) ) ) {
@@ -96,10 +123,18 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
 } );
 
 add_action( 'woocommerce_after_checkout_validation', function ( $data, $errors ) {
-	if ( ! empty( $_POST['billing_nip'] ) ) {
-		$nip = preg_replace( '/[^0-9]/', '', wp_unslash( $_POST['billing_nip'] ) );
+	$want_inv = ! empty( $_POST['kbm_want_invoice'] );
+	if ( $want_inv ) {
+		$nip = preg_replace( '/[^0-9]/', '', wp_unslash( $_POST['billing_nip'] ?? '' ) );
 		if ( 10 !== strlen( $nip ) ) {
-			$errors->add( 'validation', 'NIP powinien mieć 10 cyfr.' );
+			$errors->add( 'validation', 'Do faktury na firmę podaj NIP (10 cyfr).' );
+		} elseif ( function_exists( 'kbm_nip_valid' ) && ! kbm_nip_valid( $nip ) ) {
+			$errors->add( 'validation', 'Sprawdź NIP – wygląda na błędny.' );
+		}
+		foreach ( array( 'billing_company' => 'nazwę firmy', 'billing_address_1' => 'ulicę i numer firmy', 'billing_postcode' => 'kod pocztowy firmy', 'billing_city' => 'miasto firmy' ) as $f => $what ) {
+			if ( '' === trim( (string) wp_unslash( $_POST[ $f ] ?? '' ) ) ) {
+				$errors->add( 'validation', 'Do faktury na firmę podaj ' . $what . '.' );
+			}
 		}
 	}
 	if ( isset( $_POST['kbm_start_date'] ) ) {
@@ -111,8 +146,14 @@ add_action( 'woocommerce_after_checkout_validation', function ( $data, $errors )
 }, 10, 2 );
 
 add_action( 'woocommerce_checkout_create_order', function ( $order ) {
-	if ( ! empty( $_POST['billing_nip'] ) ) {
-		$order->update_meta_data( '_billing_nip', sanitize_text_field( wp_unslash( $_POST['billing_nip'] ) ) );
+	if ( ! empty( $_POST['kbm_want_invoice'] ) && ! empty( $_POST['billing_nip'] ) ) {
+		$order->update_meta_data( '_billing_nip', preg_replace( '/[^0-9]/', '', wp_unslash( $_POST['billing_nip'] ) ) );
+	} else {
+		// No company invoice wanted: don't keep half-filled company data on the order.
+		$order->set_billing_company( '' );
+		$order->set_billing_address_1( '' );
+		$order->set_billing_postcode( '' );
+		$order->set_billing_city( '' );
 	}
 	if ( ! empty( $_POST['kbm_start_date'] ) ) {
 		$order->update_meta_data( '_kbm_start_date', sanitize_text_field( wp_unslash( $_POST['kbm_start_date'] ) ) );
@@ -137,6 +178,31 @@ add_filter( 'woocommerce_email_order_meta_fields', function ( $fields, $sent_to_
 	}
 	return $fields;
 }, 10, 3 );
+
+/* Show company fields only when "Chcę fakturę na firmę" is ticked. */
+add_action( 'wp_footer', function () {
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_order_received_page() ) {
+		return;
+	}
+	?>
+	<script>
+	(function(){
+		function sync(){
+			var cb=document.getElementById('kbm_want_invoice');
+			if(!cb){return;}
+			var nip=document.getElementById('billing_nip');
+			if(nip&&nip.value&&!cb.dataset.init){cb.checked=true;}
+			cb.dataset.init='1';
+			document.querySelectorAll('.kbm-inv').forEach(function(el){el.style.display=cb.checked?'':'none';});
+		}
+		document.addEventListener('change',function(e){if(e.target&&e.target.id==='kbm_want_invoice'){sync();}});
+		document.addEventListener('DOMContentLoaded',sync);
+		if(window.jQuery){jQuery(document.body).on('updated_checkout',sync);}
+		sync();
+	})();
+	</script>
+	<?php
+}, 30 );
 
 /* Notices on checkout. */
 add_action( 'woocommerce_review_order_before_payment', function () {

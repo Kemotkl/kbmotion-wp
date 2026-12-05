@@ -880,6 +880,13 @@ function kbm_write_status() {
 			'keytest' => get_option( 'kbm_chat_keytest', '' ) ? array( 'time' => get_option( 'kbm_chat_keytest' )['time'] ?? '', 'ok' => ! empty( get_option( 'kbm_chat_keytest' )['ok'] ) ) : '',
 			'log'     => get_option( 'kbm_chat_log', array() ),
 		),
+		'invoices'    => array(
+			'enabled' => (int) kbm_opt( 'invoices_enabled' ),
+			'domain'  => kbm_opt( 'fakturownia_domain' ) ? 'set' : '',
+			'token'   => kbm_opt( 'fakturownia_token' ) ? 'set' : '',
+			'keytest' => get_option( 'kbm_invoice_keytest', '' ),
+			'log'     => get_option( 'kbm_invoice_log', array() ),
+		),
 		'login_log'   => get_option( 'kbm_login_log', array() ),
 		'login_reset' => get_option( 'kbm_login_reset', '' ),
 		'php'         => PHP_VERSION,
