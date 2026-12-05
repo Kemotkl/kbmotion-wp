@@ -1023,6 +1023,7 @@ add_action( 'shutdown', function () {
 	header( 'Vary: Accept' );
 	header( 'x-markdown-tokens: ' . $tokens );
 	header( 'Cache-Control: private, no-cache' );
+	header( 'X-LiteSpeed-Cache-Control: no-cache' );
 	header( 'X-Robots-Tag: noindex' );
 	header( 'Content-Signal: ' . KBM_CONTENT_SIGNAL );
 	if ( 'HEAD' !== strtoupper( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) {
@@ -1281,3 +1282,23 @@ add_action( 'wp_enqueue_scripts', function () {
 		'tools' => kbm_mcp_tools(),
 	) );
 } );
+
+/* LiteSpeed page cache ignores Vary: Accept, so cached HTML would be served to agents asking for markdown.
+ * This .htaccess rule makes LiteSpeed skip its cache for Accept: text/markdown requests (one-shot, re-run on rev change). */
+define( 'KBM_MD_HTACCESS_REV', '1' );
+add_action( 'init', function () {
+	if ( get_option( 'kbm_md_htaccess' ) === KBM_MD_HTACCESS_REV ) {
+		return;
+	}
+	$file = ABSPATH . '.htaccess';
+	if ( ! is_readable( $file ) || ! is_writable( $file ) ) {
+		update_option( 'kbm_md_htaccess', 'not-writable' );
+		return;
+	}
+	$cur   = (string) file_get_contents( $file );
+	$cur   = preg_replace( '/# BEGIN KBM markdown.*?# END KBM markdown\s*/s', '', $cur );
+	$block = "# BEGIN KBM markdown\n<IfModule LiteSpeed>\nRewriteEngine On\nRewriteCond %{HTTP_ACCEPT} text/markdown [NC]\nRewriteRule .* - [E=Cache-Control:no-cache]\n</IfModule>\n# END KBM markdown\n\n";
+	if ( false !== file_put_contents( $file, $block . $cur, LOCK_EX ) ) {
+		update_option( 'kbm_md_htaccess', KBM_MD_HTACCESS_REV );
+	}
+}, 20 );
