@@ -48,6 +48,13 @@ Studiuję dietetykę i przygotowałem już ponad 1000 planów treningowych i ży
 Nie obiecuję „−10 kg w miesiąc”. Obiecuję plan, który da się utrzymać przy pracy, domu i dzieciach. Pierwsze zmiany zwykle czujesz po 3–4 tygodniach, a w lustrze widzisz je po 6–8.
 Chcę, żeby z czasem trening i jedzenie stały się dla Ciebie czymś oczywistym, bez mnie przy każdym kroku. Głowa i ciało to jedno.
 TXT,
+		'Paweł Pawelec'      => <<<'TXT'
+Wszystko się zaczęło, jak miałem 7 lat i mój kolega-sąsiad zaczął odnosić sukcesy w sportach walki. Również chciałem zaimponować rodzicom i tak zostałem członkiem sekcji Taekwon-do. Jedyny problem polegał na tym, że to nie do końca było moje, więc ta przygoda nie potrwała długo. Z dobrych rzeczy: poznałem smak sportowej rywalizacji i ten dreszczyk emocji.
+Dalej była koszykówka i siatkówka, które towarzyszą mi do dziś. Szybko jednak się okazało, że z dość skromnymi warunkami fizycznymi trudno jest rywalizować z wyższymi zawodnikami. I wtedy, zainspirowany niskimi graczami NBA, polubiłem się z treningiem siłowym oraz elementami plyometryki.
+We własnym zakresie poszerzałem wiedzę na temat treningu oraz dietetyki sportowej, uczestnicząc w licznych kursach i szkoleniach. Przetestowałem na sobie różne metody ćwiczeń i schematy żywienia, np. przytyłem 16 kg, żeby później to zrzucić… Nie polecam, to nie było mądre, ale dzięki temu Wy już nie musicie tego robić :)
+Osobiście bardzo lubię naukowe podejście, więc nie zdziw się, jak podczas treningu czasem wtrącę coś z zakresu biomechaniki.
+Jestem przeciwnikiem podejścia „100% albo nic”. Dla większości z nas to ma być zadbanie o zdrowie, poprawa sylwetki czy odstresowanie się, więc zróbmy to najlepiej, jak możemy na ten moment, nie tracąc przy tym zabawy.
+TXT,
 		'Kasia Górecka'      => <<<'TXT'
 Jestem certyfikowaną trenerką personalną i instruktorką siłowni, która osobiście doświadczyła, jak trudna potrafi być relacja z własnym ciałem.
 Swoją przygodę z treningiem siłowym rozpoczęłam w 2012 roku jako ultra szczupła osoba, która od zawsze miała problem z przytyciem. Nowa pasja pozwoliła mi poczuć się zdrowo w swoim ciele, zmienić swoje nawyki żywieniowe oraz sylwetkę.
