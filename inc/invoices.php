@@ -281,3 +281,41 @@ add_action( 'update_option_kbm_settings', function ( $old, $new ) {
 		'msg'  => is_wp_error( $r ) ? 'Połączenie z Fakturownią nie działa: ' . $r->get_error_message() : 'Połączenie z Fakturownią działa.',
 	), false );
 }, 10, 2 );
+
+/*
+ * One-time setup file: wp-content/uploads/kbm-inv-setup.json {"domain":"…","token":"…","enabled":1}
+ * uploaded by an admin through the hosting file manager. Values go into kbm_settings
+ * (token is never written anywhere else) and the file is deleted right away.
+ */
+add_action( 'init', function () {
+	$up = wp_upload_dir( null, false );
+	if ( empty( $up['basedir'] ) ) {
+		return;
+	}
+	$f = trailingslashit( $up['basedir'] ) . 'kbm-inv-setup.json';
+	if ( ! file_exists( $f ) ) {
+		return;
+	}
+	$cfg = json_decode( (string) @file_get_contents( $f ), true );
+	@unlink( $f );
+	if ( ! is_array( $cfg ) ) {
+		kbm_inv_log( 0, false, 'setup file unreadable' );
+		return;
+	}
+	$opts = wp_parse_args( (array) get_option( 'kbm_settings', array() ), kbm_defaults() );
+	if ( ! empty( $cfg['domain'] ) ) {
+		$opts['fakturownia_domain'] = sanitize_text_field( $cfg['domain'] );
+	}
+	if ( ! empty( $cfg['token'] ) ) {
+		$opts['fakturownia_token'] = sanitize_text_field( $cfg['token'] );
+	}
+	if ( isset( $cfg['enabled'] ) ) {
+		$opts['invoices_enabled'] = $cfg['enabled'] ? 1 : 0;
+	}
+	delete_option( 'kbm_invoice_keytest' );
+	update_option( 'kbm_settings', $opts );
+	kbm_inv_log( 0, true, 'setup file applied' );
+	if ( function_exists( 'kbm_write_status' ) ) {
+		kbm_write_status();
+	}
+}, 5 );
