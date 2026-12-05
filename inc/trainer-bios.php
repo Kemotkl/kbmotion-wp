@@ -95,8 +95,7 @@ Treningi prowadzę w miłej atmosferze, jednak nie zmienia to faktu, że jestem 
 Pracujemy nad sprawnym ciałem i pewnością siebie, a dobra sylwetka jest efektem ubocznym naszej pracy.
 TXT,
 		'Aleksander Przychodzeń' => <<<'TXT'
-Aleksander to certyfikowany trener personalny, który zaraża dobrą energią i miłością do sportu. Specjalizuje się w treningu funkcjonalnym i przygotowaniu motorycznym.
-W pracy z podopiecznymi wykorzystuje doświadczenie zdobyte jako tenisista i zawodnik kadry narodowej w żeglarstwie. Sam uwielbia wyzwania: maraton, Hyrox czy wyścigi kolarskie nie są mu straszne, więc doskonale wie, jak wygląda droga od pierwszego treningu do linii startu.
+Specjalizuje się w treningu funkcjonalnym i przygotowaniu motorycznym, wykorzystuje doświadczenie zdobyte jako tenisista i zawodnik kadry narodowej w żeglarstwie. Sam uwielbia wyzwania: maraton, Hyrox czy wyścigi kolarskie nie są mu straszne, więc doskonale wie, jak wygląda droga od pierwszego treningu do linii startu.
 Jego doświadczenie to nie tylko sukcesy.
 Po ciężkiej kontuzji ręki wrócił do profesjonalnego sportu, dlatego wie, jak trudny jest powrót do formy i jak ważne są cierpliwość, odpowiednia progresja i zaufanie do własnego ciała. Dzięki temu świetnie rozumie osoby, które wracają do aktywności po urazie, i potrafi bezpiecznie poprowadzić je krok po kroku.
 Do każdego podchodzi kompleksowo i dba o szczegóły, od treningu, przez dietę, po regenerację. Plan powstaje indywidualnie, po konsultacji i ustaleniu celów.
@@ -105,8 +104,7 @@ Jeśli chcesz:
 * przygotować się do startu w zawodach;
 * wrócić do sprawności po kontuzji;
 * zmienić nawyki;
-* przesunąć własne granice,
-Aleksander wykorzysta Twój potencjał i będzie Cię motywować na każdym etapie.
+* przesunąć własne granice.
 TXT,
 		'Agata Kublicka'     => <<<'TXT'
 Hej! Mów mi Aga! 👋 Sport to ważna część mojego życia i zdecydowanie coś więcej niż tylko sposób na spędzanie wolnego czasu.
