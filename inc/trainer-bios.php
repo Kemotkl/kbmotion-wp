@@ -31,13 +31,20 @@ TXT,
 		'Tomasz Kluzek'      => <<<'TXT'
 Na siłowni spędziłem ponad 10 lat, a od 4 lat pomagam innym jako trener personalny.
 Zaczynałem tam, gdzie dziś zaczyna wiele osób, które do mnie przychodzą: z nadwagą, problemami z jedzeniem i listą diet, które obiecywały cuda. Nic z tego nie działało na dłużej.
-Dlatego dziś robię to inaczej.
+Około 10 lat temu okazało się, że mam:
+* dyskopatię,
+* zmiany zwyrodnieniowe w stawach międzywyrostkowych kręgosłupa,
+* skoliozę,
+* lordozę lędźwiową,
+* spina bifida S1.
+Sumarycznie: od lekarza sportowego zakaz podnoszenia jakichkolwiek ciężarów.
+Zaraz po tych badaniach co zrobiłem? Zacząłem ćwiczyć i zmieniło to moje życie o 180 stopni. Bóle kręgosłupa zniknęły, sylwetka zmieniła się nie do poznania i teraz podnoszę z ziemi 200 kg :)
 Każdy kiedyś robił pierwszy przysiad źle. Ja też. Nie oceniam, tylko pokazuję, jak robić to dobrze i bezpiecznie.
 Z czym możesz do mnie przyjść?
 * redukcja masy ciała bez głodówek,
 * budowanie siły i sylwetki,
 * jedzenie, które pasuje do Twojego życia, a nie odwrotnie.
-Studiuję dietetykę, więc trening i odżywianie układam razem. Przygotowałem już ponad 1000 planów treningowych i żywieniowych dla osób z całej Polski.
+Studiuję dietetykę i przygotowałem już ponad 1000 planów treningowych i żywieniowych dla osób z całej Polski.
 Nie obiecuję „−10 kg w miesiąc”. Obiecuję plan, który da się utrzymać przy pracy, domu i dzieciach. Pierwsze zmiany zwykle czujesz po 3–4 tygodniach, a w lustrze widzisz je po 6–8.
 Chcę, żeby z czasem trening i jedzenie stały się dla Ciebie czymś oczywistym, bez mnie przy każdym kroku. Głowa i ciało to jedno.
 TXT,
