@@ -244,6 +244,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		el.addEventListener('click', function (e) { e.preventDefault(); toggle(true); });
 	});
 	if (location.hash === '#czat') { toggle(true); }
+	window.kbmChat = { open: function () { toggle(true); }, ask: function (q) { toggle(true); return send(q); } };
 	chips.addEventListener('click', function (e) {
 		if (e.target.tagName === 'BUTTON') send(e.target.textContent);
 	});
@@ -254,7 +255,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	var busy = false;
 	function send(text) {
 		text = (text || '').trim();
-		if (!text || busy) return;
+		if (!text || busy) return Promise.resolve(null);
 		busy = true;
 		chips.hidden = true;
 		input.value = '';
@@ -264,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		var t = bubble('', 'bot');
 		t.classList.add('kbm-msg--typing');
 		t.innerHTML = '<span></span><span></span><span></span>';
-		fetch(C.rest + 'chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }) })
+		return fetch(C.rest + 'chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }) })
 			.then(function (r) { return r.json(); })
 			.then(function (j) {
 				t.remove();
@@ -273,10 +274,12 @@ document.addEventListener('DOMContentLoaded', function () {
 				history.push({ role: 'assistant', content: reply });
 				persist();
 				track('chat_message');
+				return reply;
 			})
 			.catch(function () {
 				t.remove();
 				bubble('Brak połączenia. Spróbuj ponownie za chwilę albo napisz do nas przez formularz kontaktowy.', 'bot', [{ label: 'Kontakt', url: C.buyUrl.replace(/karnety\/?$/, 'kontakt/') }]);
+				return null;
 			})
 			.finally(function () { busy = false; });
 	}

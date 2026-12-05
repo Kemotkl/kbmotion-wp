@@ -45,7 +45,16 @@ add_shortcode( 'kbm_form', function ( $atts ) {
 
 	ob_start();
 	?>
-	<form class="kbm-form" id="<?php echo esc_attr( $uid ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" novalidate data-kbm-form>
+	<?php
+	// WebMCP declarative API: agents can fill this form for the visitor, who reviews and submits it.
+	$wm = array(
+		'contact' => array( 'send_contact_message', 'Fill in the KB Motion contact form (question to the gym or a chosen trainer). The visitor reviews it, accepts the privacy consent and submits it.' ),
+		'trainer' => array( 'request_personal_training', 'Fill in the KB Motion personal training booking request: contact details, preferred trainer, package and time of day. The visitor reviews it, accepts the privacy consent and submits it; the club calls back to confirm.' ),
+		'trial'   => array( 'book_free_consultation', 'Fill in the request for a free in-studio consultation with a KB Motion trainer: contact details, goal and preferred time. The visitor reviews it, accepts the privacy consent and submits it.' ),
+	);
+	$wm = $wm[ $type ] ?? array( 'kbm_form_' . $type, 'KB Motion form.' );
+	?>
+	<form class="kbm-form" id="<?php echo esc_attr( $uid ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" novalidate data-kbm-form toolname="<?php echo esc_attr( $wm[0] ); ?>" tooldescription="<?php echo esc_attr( $wm[1] ); ?>">
 		<input type="hidden" name="action" value="kbm_form">
 		<input type="hidden" name="kbm_type" value="<?php echo esc_attr( $type ); ?>">
 		<input type="hidden" name="kbm_token" value="<?php echo esc_attr( kbm_form_token() ); ?>">
@@ -53,9 +62,9 @@ add_shortcode( 'kbm_form', function ( $atts ) {
 		<div class="kbm-hp" aria-hidden="true"><label>Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 		<div class="kbm-form__grid">
 			<?php
-			echo $f( 'name', 'Imię i nazwisko <span aria-hidden="true">*</span>', '<input id="' . $id( 'name' ) . '" name="name" type="text" autocomplete="name" required maxlength="120">' );
-			echo $f( 'email', 'E-mail <span aria-hidden="true">*</span>', '<input id="' . $id( 'email' ) . '" name="email" type="email" autocomplete="email" required maxlength="160">' );
-			echo $f( 'phone', 'Telefon' . ( 'contact' === $type ? '' : ' <span aria-hidden="true">*</span>' ), '<input id="' . $id( 'phone' ) . '" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"' . ( 'contact' === $type ? '' : ' required' ) . '>' );
+			echo $f( 'name', 'Imię i nazwisko <span aria-hidden="true">*</span>', '<input id="' . $id( 'name' ) . '" name="name" toolparamdescription="Full name of the visitor" type="text" autocomplete="name" required maxlength="120">' );
+			echo $f( 'email', 'E-mail <span aria-hidden="true">*</span>', '<input id="' . $id( 'email' ) . '" name="email" toolparamdescription="Visitor e-mail address for the reply" type="email" autocomplete="email" required maxlength="160">' );
+			echo $f( 'phone', 'Telefon' . ( 'contact' === $type ? '' : ' <span aria-hidden="true">*</span>' ), '<input id="' . $id( 'phone' ) . '" name="phone" toolparamdescription="Visitor phone number, e.g. +48 600 000 000" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"' . ( 'contact' === $type ? '' : ' required' ) . '>' );
 
 			if ( 'contact' === $type || 'trainer' === $type ) {
 				$opts = '<option value="">' . ( 'trainer' === $type ? 'Dobierzcie trenera za mnie' : 'Dowolny / nie wiem' ) . '</option>';
@@ -63,19 +72,19 @@ add_shortcode( 'kbm_form', function ( $atts ) {
 					$pr    = 'trainer' === $type ? kbm_trainer_price( $n ) : 0;
 					$opts .= '<option value="' . esc_attr( $n ) . '"' . selected( $pre_t, $n, false ) . '>' . esc_html( $n . ( $pr ? ' – ' . $pr . ' zł / trening' : '' ) ) . '</option>';
 				}
-				echo $f( 'trainer', 'contact' === $type ? 'Z którym trenerem chcesz się skontaktować?' : 'Preferowany trener', '<select id="' . $id( 'trainer' ) . '" name="trainer">' . $opts . '</select>' );
+				echo $f( 'trainer', 'contact' === $type ? 'Z którym trenerem chcesz się skontaktować?' : 'Preferowany trener', '<select id="' . $id( 'trainer' ) . '" name="trainer" toolparamdescription="Preferred trainer (empty = let the club choose)">' . $opts . '</select>' );
 			}
 			if ( 'trainer' === $type ) {
-				echo $f( 'package', 'Co Cię interesuje?', '<select id="' . $id( 'package' ) . '" name="package"><option>Konsultacja + pierwszy trening w studiu (99 zł)</option><option>Trening personalny (cena zależna od trenera)</option><option>Trening personalny dla dwóch osób (250 zł)</option><option>Trening rodzic + dziecko 7–15 lat (200 zł)</option><option>Pakiet 10 treningów z trenerem klubowym (1500 zł)</option><option>Pakiet 10 treningów dla dwóch osób (2500 zł)</option><option>Jeszcze nie wiem, doradźcie</option></select>' );
-				echo $f( 'when', 'Kiedy możesz trenować?', '<select id="' . $id( 'when' ) . '" name="when"><option>Rano (6–10)</option><option>W ciągu dnia (10–16)</option><option>Po pracy (16–20)</option><option>Wieczorem (20–23)</option><option>Elastycznie</option></select>' );
+				echo $f( 'package', 'Co Cię interesuje?', '<select id="' . $id( 'package' ) . '" name="package" toolparamdescription="What the visitor is interested in (option text)"><option>Konsultacja + pierwszy trening w studiu (99 zł)</option><option>Trening personalny (cena zależna od trenera)</option><option>Trening personalny dla dwóch osób (250 zł)</option><option>Trening rodzic + dziecko 7–15 lat (200 zł)</option><option>Pakiet 10 treningów z trenerem klubowym (1500 zł)</option><option>Pakiet 10 treningów dla dwóch osób (2500 zł)</option><option>Jeszcze nie wiem, doradźcie</option></select>' );
+				echo $f( 'when', 'Kiedy możesz trenować?', '<select id="' . $id( 'when' ) . '" name="when" toolparamdescription="Preferred time of day for training"><option>Rano (6–10)</option><option>W ciągu dnia (10–16)</option><option>Po pracy (16–20)</option><option>Wieczorem (20–23)</option><option>Elastycznie</option></select>' );
 			}
 			if ( 'trial' === $type ) {
-				echo $f( 'goal', 'Twój główny cel', '<select id="' . $id( 'goal' ) . '" name="goal"><option>Redukcja tkanki tłuszczowej</option><option>Budowa siły i sylwetki</option><option>Zdrowy kręgosłup i mobilność</option><option>Powrót do formy po przerwie</option><option>Przygotowanie motoryczne</option><option>Inny</option></select>' );
-				echo $f( 'when', 'Preferowana pora', '<select id="' . $id( 'when' ) . '" name="when"><option>Rano (6–10)</option><option>W ciągu dnia (10–16)</option><option>Po pracy (16–20)</option><option>Wieczorem (20–23)</option><option>Elastycznie</option></select>' );
+				echo $f( 'goal', 'Twój główny cel', '<select id="' . $id( 'goal' ) . '" name="goal" toolparamdescription="Main training goal"><option>Redukcja tkanki tłuszczowej</option><option>Budowa siły i sylwetki</option><option>Zdrowy kręgosłup i mobilność</option><option>Powrót do formy po przerwie</option><option>Przygotowanie motoryczne</option><option>Inny</option></select>' );
+				echo $f( 'when', 'Preferowana pora', '<select id="' . $id( 'when' ) . '" name="when" toolparamdescription="Preferred time of day for training"><option>Rano (6–10)</option><option>W ciągu dnia (10–16)</option><option>Po pracy (16–20)</option><option>Wieczorem (20–23)</option><option>Elastycznie</option></select>' );
 			}
 			$msg_label = 'contact' === $type ? 'Wiadomość <span aria-hidden="true">*</span>' : 'Dodatkowe informacje (kontuzje, oczekiwania)';
 			$msg_pre   = ( 'contact' === $type && isset( $_GET['temat'] ) && 'mini-grupa' === $_GET['temat'] ) ? "Chcę zapisać się na treningi w mini grupie (3–4 osoby, 75 zł za trening).\nMam już ekipę / szukam grupy (niepotrzebne skreśl).\nPasujące dni i godziny: " : '';
-			echo $f( 'message', $msg_label, '<textarea id="' . $id( 'message' ) . '" name="message" rows="5" maxlength="3000"' . ( 'contact' === $type ? ' required' : '' ) . '>' . esc_textarea( $msg_pre ) . '</textarea>' );
+			echo $f( 'message', $msg_label, '<textarea id="' . $id( 'message' ) . '" name="message" toolparamdescription="Message, questions, injuries or expectations" rows="5" maxlength="3000"' . ( 'contact' === $type ? ' required' : '' ) . '>' . esc_textarea( $msg_pre ) . '</textarea>' );
 			?>
 		</div>
 		<div class="kbm-consents">
