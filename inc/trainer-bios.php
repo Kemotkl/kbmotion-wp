@@ -31,20 +31,14 @@ TXT,
 		'Tomasz Kluzek'      => <<<'TXT'
 Na siłowni spędziłem ponad 10 lat, a od 4 lat pomagam innym jako trener personalny.
 Zaczynałem tam, gdzie dziś zaczyna wiele osób, które do mnie przychodzą: z nadwagą, problemami z jedzeniem i listą diet, które obiecywały cuda. Nic z tego nie działało na dłużej.
-## Mój kręgosłup
-> Lekarz zabronił mi dźwigać. Dziś podnoszę z ziemi 200 kg.
-Około 10 lat temu badania pokazały u mnie cały zestaw:
-- dyskopatia
-- zmiany zwyrodnieniowe w stawach międzywyrostkowych kręgosłupa
-- skolioza
-- lordoza lędźwiowa
-- spina bifida S1
-Werdykt lekarza sportowego był krótki: zakaz podnoszenia jakichkolwiek ciężarów.
-Co zrobiłem zaraz po tych badaniach? Zacząłem ćwiczyć. I zmieniło to moje życie o 180 stopni.
-Bóle kręgosłupa zniknęły, sylwetka zmieniła się nie do poznania, a dziś podnoszę z ziemi 200 kg 🙂
-+ 10 lat | od diagnozy i zakazu dźwigania
-+ 180° | tyle trening zmienił w moim życiu
-+ 200 kg | podnoszę dziś z ziemi
+Około 10 lat temu okazało się, że mam:
+* dyskopatię,
+* zmiany zwyrodnieniowe w stawach międzywyrostkowych kręgosłupa,
+* skoliozę,
+* lordozę lędźwiową,
+* spina bifida S1.
+Sumarycznie: od lekarza sportowego zakaz podnoszenia jakichkolwiek ciężarów.
+Zaraz po tych badaniach co zrobiłem? Zacząłem ćwiczyć i zmieniło to moje życie o 180 stopni. Bóle kręgosłupa zniknęły, sylwetka zmieniła się nie do poznania i teraz podnoszę z ziemi 200 kg :)
 Każdy kiedyś robił pierwszy przysiad źle. Ja też. Nie oceniam, tylko pokazuję, jak robić to dobrze i bezpiecznie.
 Z czym możesz do mnie przyjść?
 * redukcja masy ciała bez głodówek,
@@ -145,30 +139,16 @@ TXT,
 
 /* Block markup for a bio. */
 function kbm_trainer_bio_blocks( $raw ) {
-	// Plain-text format: "* " list item, "- " chip item, "## " small eyebrow, "> " highlighted line, "+ value | label" stat tile, short line ending in "?" = heading.
-	$out   = '';
-	$list  = array();
-	$chips = array();
-	$stats = array();
-	$flush = function () use ( &$list, &$chips, &$stats, &$out ) {
-		foreach ( array( '' => &$list, ' kbm-bio-chips' => &$chips ) as $cls => &$items ) {
-			if ( $items ) {
-				$out .= ( $cls ? '<!-- wp:list {"className":"' . trim( $cls ) . '"} -->' : '<!-- wp:list -->' ) . '<ul class="wp-block-list' . $cls . '">';
-				foreach ( $items as $li ) {
-					$out .= '<!-- wp:list-item --><li>' . esc_html( $li ) . '</li><!-- /wp:list-item -->';
-				}
-				$out .= '</ul><!-- /wp:list -->' . "\n";
-				$items = array();
+	$out  = '';
+	$list = array();
+	$flush = function () use ( &$list, &$out ) {
+		if ( $list ) {
+			$out .= '<!-- wp:list --><ul class="wp-block-list">';
+			foreach ( $list as $li ) {
+				$out .= '<!-- wp:list-item --><li>' . esc_html( $li ) . '</li><!-- /wp:list-item -->';
 			}
-		}
-		unset( $items );
-		if ( $stats ) {
-			$out .= '<!-- wp:html --><div class="kbm-bio-stats">';
-			foreach ( $stats as $st ) {
-				$out .= '<div class="kbm-bio-stat"><strong>' . esc_html( $st[0] ) . '</strong><span>' . esc_html( $st[1] ) . '</span></div>';
-			}
-			$out .= '</div><!-- /wp:html -->' . "\n";
-			$stats = array();
+			$out .= '</ul><!-- /wp:list -->' . "\n";
+			$list = array();
 		}
 	};
 	foreach ( preg_split( '/\R/u', trim( $raw ) ) as $line ) {
@@ -180,20 +160,8 @@ function kbm_trainer_bio_blocks( $raw ) {
 			$list[] = trim( substr( $line, 2 ) );
 			continue;
 		}
-		if ( 0 === strpos( $line, '- ' ) ) {
-			$chips[] = trim( substr( $line, 2 ) );
-			continue;
-		}
-		if ( 0 === strpos( $line, '+ ' ) && false !== strpos( $line, '|' ) ) {
-			$stats[] = array_map( 'trim', explode( '|', substr( $line, 2 ), 2 ) );
-			continue;
-		}
 		$flush();
-		if ( 0 === strpos( $line, '## ' ) ) {
-			$out .= '<!-- wp:paragraph {"className":"kbm-bio-eyebrow"} --><p class="kbm-bio-eyebrow">' . esc_html( trim( substr( $line, 3 ) ) ) . '</p><!-- /wp:paragraph -->' . "\n";
-		} elseif ( 0 === strpos( $line, '> ' ) ) {
-			$out .= '<!-- wp:paragraph {"className":"kbm-bio-quote"} --><p class="kbm-bio-quote">' . esc_html( trim( substr( $line, 2 ) ) ) . '</p><!-- /wp:paragraph -->' . "\n";
-		} elseif ( mb_strlen( $line ) < 60 && '?' === mb_substr( $line, -1 ) ) {
+		if ( mb_strlen( $line ) < 60 && '?' === mb_substr( $line, -1 ) ) {
 			$out .= '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html( $line ) . '</h3><!-- /wp:heading -->' . "\n";
 		} else {
 			$out .= '<!-- wp:paragraph --><p>' . esc_html( $line ) . '</p><!-- /wp:paragraph -->' . "\n";

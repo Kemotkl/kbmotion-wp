@@ -371,24 +371,3 @@ a.kbm-btn--gold,a.kbm-btn--gold:visited,a.kbm-btn--gold:hover,.kbm-btn--gold:foc
 
 /* Trainer photos: anchor to the top so heads are never cut (4.12.2026) */
 .kbm-trainer-single .wp-block-post-featured-image img,.wp-block-post-featured-image img.kbm-trainer-photo{object-position:50% 0}
-
-/* Trainer profile page: bio typography, sticky photo, story blocks ("## " eyebrow, "> " quote, "- " chips, "+ " stats). */
-.kbm-trainer-single{gap:clamp(28px,5vw,72px)!important;align-items:flex-start!important}
-@media (min-width:782px){.kbm-trainer-single>.wp-block-column:first-child{position:sticky;top:96px}}
-.kbm-trainer-single .wp-block-post-title{margin:.1em 0 .6em;line-height:1.02}
-.kbm-trainer-single .wp-block-post-content{max-width:66ch;font-size:1.04rem;line-height:1.75}
-.kbm-trainer-single .wp-block-post-content>p:first-child{font-size:1.2rem;line-height:1.6;font-weight:600;color:var(--kbm-text)}
-.kbm-trainer-single .wp-block-post-content p{margin:0 0 1em}
-.kbm-trainer-single .wp-block-post-content h3{margin:1.8em 0 .7em;font-size:clamp(1.3rem,2.2vw,1.6rem);text-transform:uppercase;letter-spacing:.02em}
-.kbm-trainer-single .wp-block-post-content ul.wp-block-list:not(.kbm-bio-chips){list-style:none;padding:0;margin:0 0 1.4em}
-.kbm-trainer-single .wp-block-post-content ul.wp-block-list:not(.kbm-bio-chips) li{position:relative;padding-left:1.6em;margin:.45em 0}
-.kbm-trainer-single .wp-block-post-content ul.wp-block-list:not(.kbm-bio-chips) li::before{content:"";position:absolute;left:0;top:.68em;width:.75em;height:2px;background:var(--kbm-gold)}
-.kbm-bio-eyebrow{margin:2.4em 0 .5em!important;padding-top:1.6em;border-top:1px solid rgba(200,161,90,.45);font-size:.78rem!important;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#8a6a2f!important}
-.kbm-bio-quote{margin:0 0 .9em!important;font-family:var(--wp--preset--font-family--heading,Oswald,sans-serif);font-size:clamp(1.6rem,3.2vw,2.3rem)!important;line-height:1.12!important;font-weight:600!important;text-transform:uppercase;color:var(--kbm-ink)!important}
-ul.kbm-bio-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:.2em 0 1.3em}
-ul.kbm-bio-chips li{margin:0;padding:.5em .95em;border-radius:999px;background:var(--kbm-ink);color:#fff;font-size:.88rem;line-height:1.3;font-weight:600}
-.kbm-bio-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1.6em 0 2.2em}
-.kbm-bio-stat{background:var(--kbm-ink);color:#fff;border-radius:var(--kbm-radius);padding:18px 16px 16px}
-.kbm-bio-stat strong{display:block;font-family:var(--wp--preset--font-family--heading,Oswald,sans-serif);font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1;font-weight:600;color:var(--kbm-gold);margin-bottom:.35em;white-space:nowrap}
-.kbm-bio-stat span{display:block;font-size:.84rem;line-height:1.4;color:rgba(255,255,255,.78)}
-@media (max-width:560px){.kbm-bio-stats{grid-template-columns:1fr}.kbm-bio-stat{display:flex;align-items:baseline;gap:14px}.kbm-bio-stat strong{min-width:4.2em;margin:0}}
