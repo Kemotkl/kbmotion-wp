@@ -12,7 +12,7 @@ function kbm_media_sources() {
 		'tr_piotr'      => array( KBM_URL . 'assets/img/trener-piotr-brzostowicz.jpg', 'Piotr Brzóstowicz – trener personalny KB Motion Wrocław' ),
 		'tr_agata_s'    => array( KBM_URL . 'assets/img/trener-agata-szewczuk.jpg', 'Agata Szewczuk – trenerka personalna KB Motion Wrocław' ),
 		'tr_agata_k2'   => array( KBM_URL . 'assets/img/trener-agata-kublicka-2.jpg', 'Agata Kublicka – instruktorka zajęć grupowych KB Motion Wrocław' ),
-		'tr_pawel2'     => array( KBM_URL . 'assets/img/trener-pawel-pawelec.jpg', 'Paweł Pawelec – trener personalny KB Motion Wrocław' ),
+		'tr_pawel3'     => array( KBM_URL . 'assets/img/trener-pawel-pawelec-2.jpg', 'Paweł Pawelec – trener personalny KB Motion Wrocław' ),
 		'tr_aleks'      => array( KBM_URL . 'assets/img/trener-aleksander-przychodzen.jpg', 'Aleksander Przychodzeń – trener personalny KB Motion Wrocław' ),
 		'tr_ula'        => array( KBM_URL . 'assets/img/trener-ula-mydlowska.jpg', 'Ula Mydłowska – trenerka personalna KB Motion Wrocław' ),
 		'logo'          => array( $a . 'fe78bfe3-56f3-43bb-bdde-7d90d5a46250-hyZsSB0QC2VvVEoB.png', 'Logo KB Motion' ),
@@ -65,7 +65,7 @@ function kbm_trainers_data() {
 		array( 'Patryk Górecki', 'Treningi personalne', 'sylwetka, siła, nawyki, trening funkcjonalny, technika', 0, 6, 200, 'studio9' ),
 		array( 'Gustaw Cordonnier', 'Treningi personalne', 'sporty walki, kalistenika, trening funkcjonalny', 0, 7, 200, 't_a' ),
 		array( 'Aleksander Przychodzeń', 'Treningi personalne', 'trening funkcjonalny, HYROX, bieganie', 0, 8, 150, 'tr_aleks' ),
-		array( 'Paweł Pawelec', 'Treningi personalne', 'trening siłowy, zdrowie, sylwetka', 0, 9, 150, 'tr_pawel2' ), // back on the site with photo (Tomasz 5.12.2026)
+		array( 'Paweł Pawelec', 'Treningi personalne', 'trening siłowy, zdrowie, sylwetka', 0, 9, 150, 'tr_pawel3' ), // back on the site with photo (Tomasz 5.12.2026)
 		array( 'Agata Kublicka', 'Zajęcia grupowe', 'HYROX, zajęcia grupowe, lekkoatletyka', 0, 10, 0, 'tr_agata_k2', 1 ), // hidden for now (Tomasz 5.12.2026)
 	);
 }
