@@ -35,7 +35,7 @@ Około 10 lat temu okazało się, że mam:
 * dyskopatię,
 * zmiany zwyrodnieniowe w stawach międzywyrostkowych kręgosłupa,
 * skoliozę,
-* lordozę lędźwiową,
+* spłycenie lordozy lędźwiowej,
 * spina bifida S1.
 Sumarycznie: od lekarza sportowego zakaz podnoszenia jakichkolwiek ciężarów.
 Zaraz po tych badaniach co zrobiłem? Zacząłem ćwiczyć i zmieniło to moje życie o 180 stopni. Bóle kręgosłupa zniknęły, sylwetka zmieniła się nie do poznania i teraz podnoszę z ziemi 200 kg :)
