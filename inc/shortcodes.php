@@ -80,7 +80,8 @@ add_shortcode( 'kbm_pricing', function ( $atts ) {
 			echo '<span class="kbm-price__badge">Najczęściej wybierany</span>';
 		}
 		echo '<h3 class="kbm-price__name">' . esc_html( $p->get_name() ) . '</h3>';
-		echo '<form class="kbm-price__form" method="get" action="' . esc_url( $checkout ) . '">';
+		$ext = function_exists( 'kbm_is_efitness_product' ) && kbm_is_efitness_product( $p->get_id() ); // memberships are bought in eFitness (Tomasz 11.12.2026).
+		echo $ext ? '<div class="kbm-price__form">' : '<form class="kbm-price__form" method="get" action="' . esc_url( $checkout ) . '">';
 		if ( $p->is_type( 'variable' ) ) {
 			$vars  = $p->get_available_variations( 'objects' );
 			$first = true;
@@ -107,21 +108,30 @@ add_shortcode( 'kbm_pricing', function ( $atts ) {
 				$first = false;
 			}
 			echo '</fieldset>';
-			echo '<input type="hidden" name="add-to-cart" value="' . (int) $p->get_id() . '">';
+			if ( ! $ext ) {
+				echo '<input type="hidden" name="add-to-cart" value="' . (int) $p->get_id() . '">';
+			}
 		} else {
 			$was = $sale_to ? '<del class="kbm-price__was">' . wp_kses_post( wc_price( wc_get_price_to_display( $p, array( 'price' => $p->get_regular_price() ) ), array( 'decimals' => 0 ) ) ) . '</del> ' : '';
 			echo '<p class="kbm-price__amount">' . $was . wp_kses_post( wc_price( wc_get_price_to_display( $p ), array( 'decimals' => 0 ) ) ) . ( $unit ? '<small> ' . esc_html( $unit ) . '</small>' : '' ) . '</p>';
 			if ( $sale_to ) {
 				echo '<p class="kbm-price__note">Cena przy zakupie do ' . esc_html( wp_date( 'j.m.Y', $sale_to->getTimestamp() ) ) . ', później ' . wp_kses_post( wc_price( wc_get_price_to_display( $p, array( 'price' => $p->get_regular_price() ) ), array( 'decimals' => 0 ) ) ) . esc_html( $unit ? ' ' . rtrim( $unit, '.' ) : '' ) . '.</p>';
 			}
-			echo '<input type="hidden" name="add-to-cart" value="' . (int) $p->get_id() . '">';
+			if ( ! $ext ) {
+				echo '<input type="hidden" name="add-to-cart" value="' . (int) $p->get_id() . '">';
+			}
 		}
 		$desc = $p->get_short_description();
 		if ( $desc ) {
 			echo '<div class="kbm-price__desc">' . wp_kses_post( wpautop( $desc ) ) . '</div>';
 		}
-		echo '<button type="submit" class="kbm-btn kbm-btn--' . ( $featured ? 'gold' : 'dark' ) . ' kbm-price__cta">' . esc_html( $p->get_meta( '_kbm_cta' ) ?: 'Kup teraz' ) . '</button>';
-		echo '</form></article>';
+		if ( $ext ) {
+			echo '<a class="kbm-btn kbm-btn--' . ( $featured ? 'gold' : 'dark' ) . ' kbm-price__cta" href="' . esc_url( kbm_efitness_buy_url() ) . '">' . esc_html( $p->get_meta( '_kbm_cta' ) ?: 'Kup teraz' ) . '</a>';
+			echo '</div></article>';
+		} else {
+			echo '<button type="submit" class="kbm-btn kbm-btn--' . ( $featured ? 'gold' : 'dark' ) . ' kbm-price__cta">' . esc_html( $p->get_meta( '_kbm_cta' ) ?: 'Kup teraz' ) . '</button>';
+			echo '</form></article>';
+		}
 	}
 	echo '</div>';
 	return ob_get_clean();

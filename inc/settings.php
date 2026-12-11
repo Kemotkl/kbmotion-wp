@@ -69,6 +69,20 @@ function kbm_free_entry_url() {
 	return trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kup-karnet';
 }
 
+/** eFitness shop where every membership and single entry is bought (Tomasz 11.12.2026). */
+function kbm_efitness_buy_url() {
+	return trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kup-karnet';
+}
+
+/** Products sold in eFitness, not in WooCommerce: everything in the "karnety" category (memberships and single entry). */
+function kbm_is_efitness_product( $pid ) {
+	$pid = (int) $pid;
+	if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
+		$pid = (int) wp_get_post_parent_id( $pid );
+	}
+	return $pid && has_term( 'karnety', 'product_cat', $pid );
+}
+
 /** eFitness member app (choose the club KB Motion from the list after installing). */
 function kbm_app_links() {
 	return array(
