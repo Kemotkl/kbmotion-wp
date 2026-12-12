@@ -302,3 +302,13 @@ document.addEventListener('DOMContentLoaded', function () {
 	window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
 	if (window.jQuery) { jQuery(document.body).on('added_to_cart removed_from_cart updated_cart_totals wc_fragments_refreshed', refresh); }
 })();
+
+/* Weekly schedule: mark today's day (client side, so cached pages stay correct). */
+(function () {
+	var d = new Date().getDay() || 7;
+	document.querySelectorAll('.kbm-schedule__day[data-day="' + d + '"]').forEach(function (el) {
+		el.classList.add('is-today');
+		var b = el.querySelector('.kbm-schedule__today');
+		if (b) { b.hidden = false; }
+	});
+})();

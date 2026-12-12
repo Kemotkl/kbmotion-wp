@@ -89,11 +89,6 @@ function kbm_service_pages() {
 		'<span>Karnet 4 wejścia 149 zł</span><span>8 wejść 279 zł</span><span>Wejście jednorazowe 45 zł</span>'
 	);
 	$z .= kbm_section(
-		kbm_head( 'Zajęcia', 'Jakie zajęcia prowadzimy' )
-		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><p class="kbm-eyebrow">Mini grupa · maks. 6 osób</p><h3>HRX: trening wytrzymałościowo-siłowy</h3><p>Bieg przeplatany funkcjonalnymi ćwiczeniami siłowymi, w mini grupie maksymalnie 6 osób. Trener pilnuje techniki i dobiera intensywność do Twojego poziomu, więc poradzisz sobie bez względu na to, od czego zaczynasz. W jednym treningu budujesz wydolność i siłę.</p></div><div class="kbm-feature kbm-reveal"><h3>Małe grupy</h3><p>W kameralnej sali prowadząca widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji klubowej, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
-		. kbm_photo_strip( array( array( 'g_boxes', 'Skrzynie plyometryczne, piłki lekarskie i gumy na sali KB Motion' ), array( 'g_balls', 'Piłki lekarskie i worki treningowe w KB Motion' ), array( 'g_sled', 'Sanki treningowe i lina do battle rope w KB Motion' ) ) )
-	);
-	$z .= kbm_section(
 		kbm_html( '<div id="grafik"></div>' ) . kbm_head( 'Grafik', 'Grafik zajęć na ten tydzień', 'Aktualny grafik z wolnymi miejscami jest zawsze w aplikacji klubowej.' )
 		. kbm_sc( '[kbm_schedule]' ),
 		'is-sand'
@@ -104,6 +99,12 @@ function kbm_service_pages() {
 		'is-dark'
 	);
 	$z .= kbm_section( kbm_sc( '[kbm_app]' ) );
+	$z .= kbm_section(
+		kbm_head( 'Zajęcia', 'Jakie zajęcia prowadzimy' )
+		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><p class="kbm-eyebrow">Mini grupa · maks. 6 osób</p><h3>HRX: trening wytrzymałościowo-siłowy</h3><p>Bieg przeplatany funkcjonalnymi ćwiczeniami siłowymi, w mini grupie maksymalnie 6 osób. Trener pilnuje techniki i dobiera intensywność do Twojego poziomu, więc poradzisz sobie bez względu na to, od czego zaczynasz. W jednym treningu budujesz wydolność i siłę.</p></div><div class="kbm-feature kbm-reveal"><h3>Małe grupy</h3><p>W kameralnej sali prowadząca widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji klubowej, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
+		. kbm_photo_strip( array( array( 'g_boxes', 'Skrzynie plyometryczne, piłki lekarskie i gumy na sali KB Motion' ), array( 'g_balls', 'Piłki lekarskie i worki treningowe w KB Motion' ), array( 'g_sled', 'Sanki treningowe i lina do battle rope w KB Motion' ) ) ),
+		'is-dark'
+	);
 	$z .= kbm_section(
 		kbm_html( '<div id="ceny-zajec"></div>' ) . kbm_head( 'Cennik', 'Ceny zajęć grupowych', 'Karnet na 4 wejścia w miesiącu kosztuje 149 zł, na 8 wejść 279 zł. Jednorazowe wejście na zajęcia to 45 zł.', true )
 		. kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:zajecia-grupowe}},{{prod:wejscie-jednorazowe}}"]' ),

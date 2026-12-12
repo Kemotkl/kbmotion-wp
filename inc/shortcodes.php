@@ -279,8 +279,9 @@ add_shortcode( 'kbm_schedule', function () {
 	ob_start();
 	echo '<div class="kbm-schedule" role="list">';
 	foreach ( $days as $n => $label ) {
-		echo '<section class="kbm-schedule__day" role="listitem"><h3>' . esc_html( $label ) . '</h3>';
-		if ( empty( $by[ $n ] ) ) {
+		$has = ! empty( $by[ $n ] );
+		echo '<section class="kbm-schedule__day ' . ( $has ? 'is-class' : 'is-rest' ) . '" data-day="' . (int) $n . '" role="listitem"><h3><span class="kbm-schedule__long">' . esc_html( $label ) . '</span><span class="kbm-schedule__short" aria-hidden="true">' . esc_html( mb_substr( $label, 0, 3 ) ) . '</span><span class="kbm-schedule__today" hidden>Dziś</span></h3>';
+		if ( ! $has ) {
 			echo '<p class="kbm-schedule__none">Trening własny i treningi personalne</p>';
 		} else {
 			foreach ( $by[ $n ] as $it ) {
@@ -300,6 +301,7 @@ add_shortcode( 'kbm_schedule', function () {
 			$about[ $it['name'] ] = $it;
 		}
 	}
+	echo '<div class="kbm-schedule__foot">';
 	if ( $about ) {
 		echo '<div class="kbm-schedule__about">';
 		foreach ( $about as $name => $it ) {
@@ -313,7 +315,8 @@ add_shortcode( 'kbm_schedule', function () {
 		}
 		echo '</div>';
 	}
-	echo '<p class="kbm-schedule__cta"><a class="kbm-btn kbm-btn--gold" href="' . esc_url( $app ) . '" target="_blank" rel="noopener">Zarezerwuj miejsce w aplikacji</a></p>';
+	echo '<div class="kbm-schedule__cta"><p class="kbm-schedule__cta-title">Zapisy w aplikacji klubowej</p><p class="kbm-schedule__cta-text">Wolne miejsca widzisz na bieżąco. Rezerwacja zajmuje kilka sekund.</p><a class="kbm-btn kbm-btn--gold" href="' . esc_url( $app ) . '" target="_blank" rel="noopener">Zarezerwuj miejsce w aplikacji</a></div>';
+	echo '</div>';
 	return ob_get_clean();
 } );
 
