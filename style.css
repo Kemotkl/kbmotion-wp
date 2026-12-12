@@ -3,7 +3,7 @@ Theme Name: KB Motion
 Theme URI: https://kbmotion.pl
 Author: KB Motion
 Description: Motyw blokowy dla studia treningu personalnego KB Motion we Wrocławiu. Czerń i złoto, mobile first, gotowy pod WooCommerce.
-Version: 1.0.7
+Version: 1.0.8
 Requires at least: 6.5
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -55,7 +55,7 @@ img{max-width:100%;height:auto}
 @media (max-width:600px){.kbm-header__cta .kbm-btn{display:none}.kbm-logo img{max-height:44px}:root{--kbm-header-h:66px}}
 /* Navigation block breakpoint: show hamburger up to 1024px */
 @media (min-width:600px) and (max-width:1024px){
-	.kbm-nav .wp-block-navigation__responsive-container-open:not(.always-shown){display:flex!important}
+	.kbm-nav .wp-block-navigation__responsive-container-open:not(.always-shown){display:flex!important;align-items:center;justify-content:center}
 	.kbm-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open){display:none!important}
 }
 
