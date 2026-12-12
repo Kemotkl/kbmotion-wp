@@ -276,8 +276,12 @@ add_shortcode( 'kbm_schedule', function () {
 	foreach ( $items as $it ) {
 		$by[ $it['day'] ][] = $it;
 	}
+	$cols = array();
+	foreach ( $days as $n => $label ) {
+		$cols[] = empty( $by[ $n ] ) ? 'minmax(0,1fr)' : 'minmax(0,1.6fr)';
+	}
 	ob_start();
-	echo '<div class="kbm-schedule" role="list">';
+	echo '<div class="kbm-schedule" role="list" style="--kbm-cols:' . esc_attr( implode( ' ', $cols ) ) . '">';
 	foreach ( $days as $n => $label ) {
 		$has = ! empty( $by[ $n ] );
 		echo '<section class="kbm-schedule__day ' . ( $has ? 'is-class' : 'is-rest' ) . '" data-day="' . (int) $n . '" role="listitem"><h3><span class="kbm-schedule__long">' . esc_html( $label ) . '</span><span class="kbm-schedule__short" aria-hidden="true">' . esc_html( mb_substr( $label, 0, 3 ) ) . '</span><span class="kbm-schedule__today" hidden>Dziś</span></h3>';

@@ -378,7 +378,7 @@ a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-al
 @media (max-width:480px){.kbs-btn.kbs-btn{justify-content:center;text-align:center}}
 
 /* Weekly schedule (1.0.112): one row of 7 days on desktop, agenda list on tablet/phone */
-.kbm-schedule{display:grid;gap:10px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.kbm-schedule{display:grid;gap:10px;grid-template-columns:var(--kbm-cols,repeat(7,minmax(0,1fr)))}
 .kbm-schedule__day{position:relative;background:rgba(255,255,255,.55);border:1px dashed #d9d1c2;border-radius:16px;padding:16px 14px;color:var(--kbm-text);display:flex;flex-direction:column;gap:8px;min-width:0}
 .kbm-schedule__day h3{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#7b756b}
 .kbm-schedule__short{display:none}
@@ -390,7 +390,7 @@ a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-al
 .kbm-schedule__day.is-today{border-color:var(--kbm-gold);border-style:solid;box-shadow:0 0 0 2px var(--kbm-gold)}
 .kbm-class{display:grid;gap:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
 .kbm-class__time{font-weight:800;font-size:1.25rem;line-height:1.1;color:var(--kbm-gold);font-variant-numeric:tabular-nums}
-.kbm-class__name{font-size:.95rem;line-height:1.3;overflow-wrap:anywhere;hyphens:auto}
+.kbm-class__name{font-size:.95rem;line-height:1.3;overflow-wrap:break-word}
 .kbm-class__meta{font-size:.8rem;color:#bdb7ad;margin:0}
 .kbm-schedule__foot{margin-top:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(260px,340px);align-items:stretch}
 .kbm-schedule__about{display:grid;gap:12px}
