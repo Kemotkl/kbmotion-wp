@@ -419,3 +419,8 @@ add_action( 'template_redirect', function () {
 		}
 	}
 }, 5 );
+
+/* Stripe 11.x "optimized checkout" shows its untranslated English title in the classic checkout (QA 12.12.2026, Tomasz: change it). */
+add_filter( 'woocommerce_gateway_title', function ( $title, $id = '' ) {
+	return ( 'stripe' === $id && 'Payment options' === trim( (string) $title ) ) ? 'Płatność' : $title;
+}, 20, 2 );
