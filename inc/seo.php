@@ -274,6 +274,9 @@ add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
 	if ( 'page' === $post_type && function_exists( 'wc_get_page_id' ) ) {
 		$args['post__not_in'] = array_filter( array( wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ), wc_get_page_id( 'shop' ) ) );
 	}
+	if ( 'product' === $post_type ) { // memberships are sold in eFitness: their product URLs point off-site (QA 12.12.2026).
+		$args['tax_query'] = array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => array( 'karnety' ), 'operator' => 'NOT IN' ) );
+	}
 	if ( 'page' === $post_type && function_exists( 'kbms_page_id' ) && kbms_page_id() ) {
 		$args['post__not_in']   = (array) ( $args['post__not_in'] ?? array() );
 		$args['post__not_in'][] = kbms_page_id();
@@ -345,4 +348,13 @@ add_action( 'template_redirect', function () {
 /* Meta (Facebook) domain verification for kbmotion.pl — must stay in <head> of the home page. */
 add_action( 'wp_head', function () {
 	echo '<meta name="facebook-domain-verification" content="gr9gppjrg4xobyg9etcgoi21611x37" />' . "\n";
+}, 1 );
+
+/* Old sitemap address used by SEO plugins: send to the core sitemap instead of a soft 404 (QA 12.12.2026). */
+add_action( 'init', function () {
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( 'sitemap_index.xml' === $path ) {
+		wp_safe_redirect( home_url( '/wp-sitemap.xml' ), 301 );
+		exit;
+	}
 }, 1 );

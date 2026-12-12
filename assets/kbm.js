@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	box.id = 'czat';
 	box.hidden = true;
 	box.setAttribute('aria-label', 'Czat z asystentem KB Motion');
-	box.innerHTML = '<header class="kbm-chat__head"><span class="kbm-chat__avatar">KB</span><div><div class="kbm-chat__title">' + C.chatName + '</div><div class="kbm-chat__sub">Odpowiadam od razu, 24/7</div></div><button class="kbm-chat__close" type="button" aria-label="Zamknij czat">×</button></header>' +
+	box.innerHTML = '<header class="kbm-chat__head"><span class="kbm-chat__avatar">KB</span><div><div class="kbm-chat__title">' + C.chatName + '</div><div class="kbm-chat__sub">Odpowiadam od razu, o każdej porze</div></div><button class="kbm-chat__close" type="button" aria-label="Zamknij czat">×</button></header>' +
 		'<div class="kbm-chat__log" role="log" aria-live="polite"></div>' +
 		'<div class="kbm-chat__chips"><button type="button">Ile kosztuje karnet?</button><button type="button">Jak zacząć z trenerem?</button><button type="button">Godziny otwarcia</button></div>' +
 		'<form class="kbm-chat__form"><label class="screen-reader-text" for="kbm-chat-input">Twoje pytanie</label><input id="kbm-chat-input" type="text" maxlength="1000" placeholder="Zadaj pytanie…" autocomplete="off"><button type="submit" aria-label="Wyślij"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 5.5 12 3 20.5Z"/></svg></button></form>' +

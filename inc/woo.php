@@ -408,3 +408,14 @@ add_filter( 'woocommerce_product_add_to_cart_url', function ( $url, $product ) {
 add_filter( 'woocommerce_add_to_cart_validation', function ( $ok, $pid ) {
 	return kbm_is_efitness_product( $pid ) ? false : $ok; // also blocks Store API / AJAX adds.
 }, 20, 2 );
+
+/* Direct buy lands on checkout: drop the "added to cart" success notice there (QA 12.12.2026). */
+add_action( 'template_redirect', function () {
+	if ( function_exists( 'is_checkout' ) && is_checkout() && ! is_wc_endpoint_url() && WC()->session ) {
+		$n = (array) WC()->session->get( 'wc_notices', array() );
+		if ( isset( $n['success'] ) ) {
+			unset( $n['success'] );
+			WC()->session->set( 'wc_notices', $n );
+		}
+	}
+}, 5 );

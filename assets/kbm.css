@@ -371,3 +371,5 @@ a.kbm-btn--gold,a.kbm-btn--gold:visited,a.kbm-btn--gold:hover,.kbm-btn--gold:foc
 
 /* Trainer photos: anchor to the top so heads are never cut (4.12.2026) */
 .kbm-trainer-single .wp-block-post-featured-image img,.wp-block-post-featured-image img.kbm-trainer-photo{object-position:50% 0}
+/* QA 12.12.2026: link-style price CTA (eFitness) must not overflow on phones. */
+a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-align:center}
