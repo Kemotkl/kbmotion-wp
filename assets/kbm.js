@@ -238,6 +238,8 @@ document.addEventListener('DOMContentLoaded', function () {
 		if (open) { greet(); setTimeout(function () { input.focus(); }, 50); }
 	}
 	fab.addEventListener('click', function () { toggle(box.hidden); });
+	document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.matches && t.matches('input:not([type=checkbox]):not([type=radio]),textarea,select') && !t.closest('.kbm-chat')) { document.body.classList.add('kbm-input-focus'); } });
+	document.addEventListener('focusout', function () { document.body.classList.remove('kbm-input-focus'); });
 	box.querySelector('.kbm-chat__close').addEventListener('click', function () { toggle(false); fab.focus(); });
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) toggle(false); });
 	document.querySelectorAll('[data-kbm-chat-open], a[href="#czat"]').forEach(function (el) {
