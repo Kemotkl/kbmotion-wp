@@ -83,6 +83,11 @@
 .kbm-class__time{font-weight:700;color:var(--kbm-gold)}
 .kbm-class__meta,.kbm-schedule__none{font-size:.85rem;color:#7b756b;margin:0}
 .kbm-schedule__cta{margin-top:20px}
+.kbm-schedule__about{margin-top:16px;display:grid;gap:12px}
+.kbm-schedule__about-item{background:#fff;border:1px solid #e7e1d6;border-left:3px solid var(--kbm-gold);border-radius:14px;padding:18px 20px;color:var(--kbm-text)}
+.kbm-schedule__about-item h3{margin:0 0 4px;font-size:1.1rem}
+.kbm-schedule__about-item p{margin:0;line-height:1.55}
+.kbm-schedule__when{font-size:.85rem;font-weight:700;color:var(--kbm-gold);margin-bottom:8px!important}
 .kbm-schedule-empty{padding:28px;border-radius:var(--kbm-radius);background:var(--kbm-coal);color:#fff;text-align:center}
 
 /* Contact + map */
@@ -373,3 +378,13 @@ a.kbm-btn--gold,a.kbm-btn--gold:visited,a.kbm-btn--gold:hover,.kbm-btn--gold:foc
 .kbm-trainer-single .wp-block-post-featured-image img,.wp-block-post-featured-image img.kbm-trainer-photo{object-position:50% 0}
 /* QA 12.12.2026: link-style price CTA (eFitness) must not overflow on phones. */
 a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-align:center}
+/* QA 12.12.2026 (2): one button height everywhere. Some .kbm-btn were content-box, so min-height + padding made them 63-83 px tall and unequal side by side (hero, footer, map, header). */
+.kbm-btn,a.kbm-btn,button.kbm-btn{box-sizing:border-box}
+/* Narrow phones (iPhone SE, 320 px): long button labels wrap instead of pushing the page sideways. */
+.kbm-split>*{min-width:0}
+.kbm-form__submit{max-width:100%;white-space:normal;text-align:center;line-height:1.25}
+.kbm-hero .wp-block-cover__inner-container{box-sizing:border-box}
+@media (max-width:480px){.kbm-btn-row .kbm-btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25}.kbs-ig .kbs-btn.kbs-btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25}}
+/* Shop grid: two-line "Dodaj do koszyka" grew past a fixed height, text sat 4 px low. Flex keeps it centred. */
+.woocommerce ul.products li.product a.button{display:inline-flex;align-items:center;justify-content:center;text-align:center;height:auto;min-height:44px;box-sizing:border-box;line-height:1.2}
+@media (max-width:480px){.kbs-btn.kbs-btn{justify-content:center;text-align:center}}

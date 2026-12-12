@@ -15,8 +15,8 @@ function kbm_faq_data() {
 			array( 'Czy mogę odstąpić od umowy?', 'Kupując online jako konsument, możesz odstąpić od umowy w ciągu 14 dni. Jeśli na Twoje wyraźne żądanie zaczniesz korzystać z usługi wcześniej, zwracamy kwotę proporcjonalną do niewykorzystanej części. Szczegóły znajdziesz w regulaminie sklepu.' ),
 		),
 		'treningi' => array(
-			array( 'Jak zacząć współpracę z trenerem?', 'Masz dwie możliwości. Konsultacja stacjonarna z trenerem w studiu jest bezpłatna. Konsultacja razem z pierwszym treningiem wdrożeniowym (ok. 60 minut) kosztuje 99 zł: poznamy Twoje cele, sprawdzimy technikę i ułożymy plan.' ),
-			array( 'Ile kosztuje trening personalny?', 'Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Kolejne treningi zależą od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Ula, Gustaw) lub 150 zł (Agata Szewczuk, Aleksander, Paweł). Pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Trening personalny dla dwóch osób kosztuje 250 zł, a pakiet 10 treningów dla dwóch osób 2500 zł. Wspólny trening rodzica z dzieckiem (7–15 lat) kosztuje 200 zł.' ),
+			array( 'Jak zacząć współpracę z trenerem?', 'Masz dwie możliwości. Konsultacja stacjonarna z trenerem w studiu jest bezpłatna. Konsultacja razem z pierwszym treningiem wdrożeniowym (ok. 60 minut) kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł: poznamy Twoje cele, sprawdzimy technikę i ułożymy plan.' ),
+			array( 'Ile kosztuje trening personalny?', 'Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł. Kolejne treningi zależą od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Ula, Gustaw) lub 150 zł (Agata Szewczuk, Aleksander, Paweł). Pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Trening personalny dla dwóch osób kosztuje 250 zł, a pakiet 10 treningów dla dwóch osób 2500 zł. Wspólny trening rodzica z dzieckiem (7–15 lat) kosztuje 200 zł.' ),
 			array( 'Czy mogę trenować razem z dzieckiem?', 'Tak. Trening rodzic + dziecko jest dla dzieci w wieku od 7 do 15 lat i kosztuje 200 zł za wspólny trening. Wchodzicie razem na jednym karnecie rodzica, a na pierwszy trening możecie przyjść bez karnetu. Trenera dobiera klub, dopasowując go do wieku dziecka i Waszego celu.' ),
 			array( 'Czy do treningów personalnych potrzebuję karnetu?', 'Tak, do treningów i pakietów potrzebny jest aktywny karnet na wejście do studia. Najkorzystniejszy jest karnet Siłownia z trenerem (219 zł/mies.) albo Siłownia 4 wejścia w miesiącu (149 zł). Przy treningu rodzic + dziecko wystarczy jeden karnet rodzica, a pierwszy trening odbywa się bez karnetu.' ),
 			array( 'Czy mogę wybrać konkretnego trenera?', 'Tak. Przy pojedynczym treningu wybierasz trenera przy zakupie albo w formularzu rezerwacji, gdzie przy każdym nazwisku widać cenę. W pakiecie 10 treningów trenera dobiera klub.' ),
@@ -256,6 +256,7 @@ function kbm_get_schedule() {
 			'end'     => (string) get_post_meta( $p->ID, '_kbm_end', true ),
 			'trainer' => in_array( (string) get_post_meta( $p->ID, '_kbm_trainer', true ), $hidden, true ) ? '' : (string) get_post_meta( $p->ID, '_kbm_trainer', true ), // trainers hidden from the site are not named in the schedule.
 			'level'   => (string) get_post_meta( $p->ID, '_kbm_level', true ),
+			'desc'    => (string) $p->post_excerpt,
 		);
 	}
 	usort( $out, function ( $a, $b ) {
@@ -292,7 +293,27 @@ add_shortcode( 'kbm_schedule', function () {
 		}
 		echo '</section>';
 	}
-	echo '</div><p class="kbm-schedule__cta"><a class="kbm-btn kbm-btn--gold" href="' . esc_url( $app ) . '" target="_blank" rel="noopener">Zarezerwuj miejsce w aplikacji</a></p>';
+	echo '</div>';
+	$about = array(); // one description per class name, shown under the week grid.
+	foreach ( $items as $it ) {
+		if ( '' !== $it['desc'] && ! isset( $about[ $it['name'] ] ) ) {
+			$about[ $it['name'] ] = $it;
+		}
+	}
+	if ( $about ) {
+		echo '<div class="kbm-schedule__about">';
+		foreach ( $about as $name => $it ) {
+			$when = array();
+			foreach ( $items as $x ) {
+				if ( $x['name'] === $name ) {
+					$when[] = mb_strtolower( $days[ $x['day'] ] ?? '' ) . ' ' . $x['start'];
+				}
+			}
+			echo '<div class="kbm-schedule__about-item"><h3>' . esc_html( $name ) . '</h3><p class="kbm-schedule__when">' . esc_html( implode( ' · ', array_unique( $when ) ) . ( $it['level'] ? ' · ' . $it['level'] : '' ) ) . '</p><p>' . esc_html( $it['desc'] ) . '</p></div>';
+		}
+		echo '</div>';
+	}
+	echo '<p class="kbm-schedule__cta"><a class="kbm-btn kbm-btn--gold" href="' . esc_url( $app ) . '" target="_blank" rel="noopener">Zarezerwuj miejsce w aplikacji</a></p>';
 	return ob_get_clean();
 } );
 

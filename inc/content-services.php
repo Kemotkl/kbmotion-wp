@@ -90,7 +90,7 @@ function kbm_service_pages() {
 	);
 	$z .= kbm_section(
 		kbm_head( 'Zajęcia', 'Jakie zajęcia prowadzimy' )
-		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><h3>Przygotowanie do zawodów HYROX</h3><p>55 minut przygotowania do zawodów HYROX: wytrzymałość i siła w jednym, praca na stacjach przeplatana biegiem. Dla osób, które chcą się porządnie zmęczyć, ale pod okiem prowadzącej, która pilnuje techniki. Każde ćwiczenie ma łatwiejszą wersję.</p></div><div class="kbm-feature kbm-reveal"><h3>Małe grupy</h3><p>W kameralnej sali prowadząca widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji klubowej, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
+		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><p class="kbm-eyebrow">Mini grupa · maks. 6 osób</p><h3>HRX: trening wytrzymałościowo-siłowy</h3><p>Bieg przeplatany funkcjonalnymi ćwiczeniami siłowymi, w mini grupie maksymalnie 6 osób. Trener pilnuje techniki i dobiera intensywność do Twojego poziomu, więc poradzisz sobie bez względu na to, od czego zaczynasz. W jednym treningu budujesz wydolność i siłę.</p></div><div class="kbm-feature kbm-reveal"><h3>Małe grupy</h3><p>W kameralnej sali prowadząca widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji klubowej, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
 		. kbm_photo_strip( array( array( 'g_boxes', 'Skrzynie plyometryczne, piłki lekarskie i gumy na sali KB Motion' ), array( 'g_balls', 'Piłki lekarskie i worki treningowe w KB Motion' ), array( 'g_sled', 'Sanki treningowe i lina do battle rope w KB Motion' ) ) )
 	);
 	$z .= kbm_section(
@@ -180,7 +180,7 @@ function kbm_service_pages() {
 	$k .= kbm_section( kbm_head( 'FAQ', 'Pytania przed pierwszym treningiem' ) . kbm_sc( '[kbm_faq set="kobiety"]' ) );
 	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
 	$k .= kbm_section( kbm_sc( '[kbm_app]' ) );
-	$p['trening-dla-kobiet'] = array( 'Trening dla kobiet', $k, 'page-landing', 'Spokojna siłownia i trening personalny dla kobiet na Krzykach. Bez tłumu, z trenerką lub trenerem, od pierwszego treningu za 99 zł.', 'Trening dla kobiet Wrocław – siłownia i trener | KB Motion' );
+	$p['trening-dla-kobiet'] = array( 'Trening dla kobiet', $k, 'page-landing', 'Spokojna siłownia i trening personalny dla kobiet na Krzykach. Bez tłumu, z trenerką lub trenerem, od pierwszego treningu za 99 zł.', 'Trener personalny dla kobiet Wrocław Krzyki | KB Motion' );
 
 	return $p;
 }

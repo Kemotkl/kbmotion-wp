@@ -143,6 +143,7 @@ function kbm_gym_schema() {
 		'@type'                     => array( 'ExerciseGym', 'LocalBusiness' ),
 		'@id'                       => home_url( '/#gym' ),
 		'name'                      => 'KB Motion',
+		'alternateName'             => 'KB Motion – Studio treningu personalnego',
 		'description'               => 'Kameralne studio treningu personalnego we Wrocławiu: treningi personalne, przygotowanie motoryczne, redukcja tkanki tłuszczowej, siłownia i zajęcia grupowe.',
 		'url'                       => home_url( '/' ),
 		'email'                     => kbm_opt( 'email' ),
@@ -166,6 +167,9 @@ function kbm_gym_schema() {
 		),
 		'floorSize'                 => array( '@type' => 'QuantitativeValue', 'value' => 250, 'unitCode' => 'MTK' ),
 		'hasMap'                    => 'https://www.google.com/maps?q=' . rawurlencode( 'KB Motion ' . kbm_opt( 'street' ) . ' ' . kbm_opt( 'city' ) ),
+		'areaServed'                => kbm_seo_area_served(),
+		'knowsAbout'                => array( 'Trening personalny', 'Redukcja tkanki tłuszczowej', 'Trening siłowy', 'Przygotowanie motoryczne', 'Zdrowy kręgosłup' ),
+		'hasOfferCatalog'           => kbm_seo_offer_catalog(),
 	);
 	if ( kbm_opt( 'phone' ) ) {
 		$s['telephone'] = kbm_opt( 'phone' );
@@ -190,7 +194,7 @@ function kbm_gym_schema() {
 	if ( get_option( 'kbm_og_image' ) ) {
 		$s['image'] = get_option( 'kbm_og_image' );
 	}
-	$same = array_values( array_filter( array( kbm_opt( 'instagram' ), kbm_opt( 'facebook' ), kbm_opt( 'gbp_url' ) ) ) );
+	$same = array_values( array_unique( array_filter( array( kbm_opt( 'instagram' ), kbm_opt( 'facebook' ) ?: 'https://www.facebook.com/Kbmotionwroclaw', kbm_opt( 'gbp_url' ) ?: 'https://g.page/r/Cbs_XhMTXJ7cEBM' ) ) ) );
 	if ( $same ) {
 		$s['sameAs'] = $same;
 	}
@@ -255,7 +259,16 @@ add_action( 'wp_footer', function () {
 		$graph[] = $post;
 	}
 	if ( is_singular( 'kbm_trainer' ) ) {
-		$graph[] = array( '@context' => 'https://schema.org', '@type' => 'Person', 'name' => get_the_title(), 'jobTitle' => get_post_meta( get_the_ID(), '_kbm_role', true ) ?: 'Trener personalny', 'worksFor' => array( '@id' => home_url( '/#gym' ) ) );
+		$tid    = get_the_ID();
+		$person = array( '@context' => 'https://schema.org', '@type' => 'Person', 'name' => get_the_title(), 'jobTitle' => get_post_meta( $tid, '_kbm_role', true ) ?: 'Trener personalny', 'url' => get_permalink( $tid ), 'worksFor' => array( '@id' => home_url( '/#gym' ) ), 'workLocation' => array( '@id' => home_url( '/#gym' ) ) );
+		$tags   = array_values( array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $tid, '_kbm_tags', true ) ) ) ) );
+		if ( $tags ) {
+			$person['knowsAbout'] = $tags;
+		}
+		if ( has_post_thumbnail( $tid ) ) {
+			$person['image'] = get_the_post_thumbnail_url( $tid, 'large' );
+		}
+		$graph[] = $person;
 	}
 	foreach ( $graph as $g ) {
 		echo '<script type="application/ld+json">' . wp_json_encode( $g, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
@@ -358,3 +371,65 @@ add_action( 'init', function () {
 		exit;
 	}
 }, 1 );
+
+
+/* Local SEO 2026-12-11: districts served by the studio (schema areaServed). */
+function kbm_seo_area_served() {
+	$out = array();
+	foreach ( array( 'Krzyki', 'Gaj', 'Tarnogaj', 'Huby', 'Borek', 'Brochów' ) as $n ) {
+		$out[] = array( '@type' => 'Place', 'name' => $n . ', Wrocław' );
+	}
+	$out[] = array( '@type' => 'City', 'name' => 'Wrocław' );
+	return $out;
+}
+
+/* Local SEO 2026-12-11: personal training offers with prices (schema hasOfferCatalog). */
+function kbm_seo_offer_catalog() {
+	$items = array(
+		array( 'Konsultacja + trening wdrożeniowy (ok. 60 min)', 99 ),
+		array( 'Trening personalny', 150 ),
+		array( 'Trening personalny dla dwóch osób', 250 ),
+		array( 'Pakiet 10 treningów personalnych', 1500 ),
+	);
+	$offers = array();
+	foreach ( $items as $it ) {
+		$offers[] = array(
+			'@type'         => 'Offer',
+			'priceCurrency' => 'PLN',
+			'price'         => $it[1],
+			'itemOffered'   => array( '@type' => 'Service', 'name' => $it[0], 'serviceType' => 'Trening personalny' ),
+		);
+	}
+	$offers[1]['priceSpecification'] = array( '@type' => 'PriceSpecification', 'minPrice' => 150, 'maxPrice' => 200, 'priceCurrency' => 'PLN' );
+	return array( '@type' => 'OfferCatalog', 'name' => 'Treningi personalne', 'itemListElement' => $offers );
+}
+
+/* Local SEO 2026-12-11: hero image on the home page gets a descriptive alt. */
+add_filter( 'render_block_core/cover', function ( $html ) {
+	if ( ! is_front_page() || false === strpos( $html, 'kbm-hero' ) ) {
+		return $html;
+	}
+	return preg_replace( '/(<img class="wp-block-cover__image-background[^"]*") alt=""/', '$1 alt="' . esc_attr( 'Strefa treningowa studia treningu personalnego KB Motion na Krzykach we Wrocławiu' ) . '"', $html, 1 );
+} );
+
+/* Local SEO 2026-12-11: one-time update of titles/descriptions also on pages whose SEO box was edited by hand. */
+add_action( 'init', function () {
+	if ( '1' === get_option( 'kbm_seo_local_rev' ) || ! function_exists( 'kbm_find_post' ) ) {
+		return;
+	}
+	$set = array(
+		'strona-glowna'      => array( 'Studio treningu personalnego Wrocław Krzyki | KB Motion', 'Kameralne studio treningu personalnego na Nyskiej 61A (Krzyki, przy Gaju i Tarnogaju). Trener personalny od 150 zł, pierwszy trening 99 zł. Otwarte 6–23.' ),
+		'trening-dla-kobiet' => array( 'Trener personalny dla kobiet Wrocław Krzyki | KB Motion', '' ),
+	);
+	foreach ( $set as $slug => $v ) {
+		$id = kbm_find_post( $slug, 'page' );
+		if ( ! $id ) {
+			continue;
+		}
+		update_post_meta( $id, '_kbm_title', $v[0] );
+		if ( $v[1] ) {
+			update_post_meta( $id, '_kbm_desc', $v[1] );
+		}
+	}
+	update_option( 'kbm_seo_local_rev', '1', false );
+}, 20 );
