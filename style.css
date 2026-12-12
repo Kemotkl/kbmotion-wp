@@ -3,7 +3,7 @@ Theme Name: KB Motion
 Theme URI: https://kbmotion.pl
 Author: KB Motion
 Description: Motyw blokowy dla studia treningu personalnego KB Motion we Wrocławiu. Czerń i złoto, mobile first, gotowy pod WooCommerce.
-Version: 1.0.8
+Version: 1.0.9
 Requires at least: 6.5
 Requires PHP: 8.0
 License: GPL-2.0-or-later
@@ -219,7 +219,7 @@ img{max-width:100%;height:auto}
 .kbm-stat b{white-space:nowrap;font-size:clamp(2.2rem,4.4vw,3.4rem)}
 .kbm-deposit-note{font-size:.9rem;color:var(--kbm-muted,#6b6b6b);margin:.4em 0 1em}
 .alignfull.has-global-padding,.kbm-hero .wp-block-cover__inner-container{padding-left:var(--wp--style--root--padding-left)!important;padding-right:var(--wp--style--root--padding-right)!important}
-@media (max-width:781px){body:not(.kbm-no-mbar) .kbm-consent{bottom:calc(80px + env(safe-area-inset-bottom))}body:not(.kbm-no-mbar) .kbm-chat-fab,body:not(.kbm-no-mbar) .kbm-chat{bottom:calc(84px + env(safe-area-inset-bottom))!important}}
+@media (max-width:781px){body:not(.kbm-no-mbar) .kbm-consent{bottom:calc(80px + env(safe-area-inset-bottom))}.kbm-chat-fab{width:52px!important;height:52px!important;right:12px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;transition:transform .2s ease,opacity .2s ease}.kbm-chat-fab svg{width:22px;height:22px}.kbm-mbar{padding-right:76px}.kbm-chat{bottom:calc(84px + env(safe-area-inset-bottom))!important}body.kbm-no-mbar .kbm-footer::after{content:"";display:block;height:72px}body.kbm-input-focus .kbm-chat-fab{opacity:0;transform:scale(.6);pointer-events:none}}
 /* Product grids (bufet, sklep, kategorie): CSS grid instead of Woo floats */
 .woocommerce ul.products{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin:0 0 2em!important;padding:0}
 .woocommerce ul.products::before,.woocommerce ul.products::after{display:none!important;content:none!important}
