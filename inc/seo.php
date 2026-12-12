@@ -11,7 +11,7 @@ function kbm_is_start_landing() {
 
 function kbm_meta_description() {
 	if ( kbm_is_start_landing() ) { // /start campaign landing prints its own meta description.
-		return 'Sesja startowa w KB Motion: 60 minut z trenerem personalnym – rozmowa i pierwszy trening. 99 zł, ul. Nyska 61A, Wrocław Tarnogaj.';
+		return 'Sesja startowa w KB Motion: 70 minut z trenerem personalnym – rozmowa i pierwszy trening. 99 zł, ul. Nyska 61A, Wrocław Tarnogaj.';
 	}
 	if ( is_front_page() ) {
 		$d = get_post_meta( (int) get_option( 'page_on_front' ), '_kbm_desc', true );
@@ -386,7 +386,7 @@ function kbm_seo_area_served() {
 /* Local SEO 2026-12-11: personal training offers with prices (schema hasOfferCatalog). */
 function kbm_seo_offer_catalog() {
 	$items = array(
-		array( 'Konsultacja + trening wdrożeniowy (ok. 60 min)', 99 ),
+		array( 'Konsultacja + trening wdrożeniowy (ok. 70 min)', 99 ),
 		array( 'Trening personalny', 150 ),
 		array( 'Trening personalny dla dwóch osób', 250 ),
 		array( 'Pakiet 10 treningów personalnych', 1500 ),

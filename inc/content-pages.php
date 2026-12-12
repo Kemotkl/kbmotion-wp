@@ -31,7 +31,7 @@ function kbm_head( $eyebrow, $title, $lead = '', $center = false, $tag = 'h2' ) 
 function kbm_consult_compare_html() {
 	return kbm_html( '<div class="kbm-consult" role="group" aria-label="Jak zacząć: konsultacja stacjonarna lub konsultacja z treningiem">'
 		. '<div class="kbm-consult__card"><p class="kbm-eyebrow">W studiu, ul. Nyska 61A</p><h3>Konsultacja stacjonarna</h3><p class="kbm-consult__price">0 zł</p><p>Spotkanie z trenerem w studiu: rozmowa o Twoim celu, zdrowiu i dotychczasowych treningach, a przy okazji poznasz salę i sprzęt. Doradzimy, od czego zacząć i jaki karnet lub pakiet wybrać.</p><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/#zapis">Zapisz się bezpłatnie</a></div>'
-		. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Od razu z treningiem</p><h3>Konsultacja + trening</h3><p class="kbm-consult__price">99 zł</p><p><small>Z Kartą Nasz Wrocław: 49 zł</small></p><p>Ok. 60 minut z wybranym trenerem na miejscu: konsultacja, pierwszy trening wdrożeniowy i ocena techniki.</p><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#pakiety">Kup za 99 zł</a></div>'
+		. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Od razu z treningiem</p><h3>Konsultacja + trening</h3><p class="kbm-consult__price">99 zł</p><p><small>Z Kartą Nasz Wrocław: 49 zł</small></p><p>Ok. 70 minut z wybranym trenerem na miejscu: konsultacja, pierwszy trening wdrożeniowy i ocena techniki.</p><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#pakiety">Kup za 99 zł</a></div>'
 		. '</div>' );
 }
 

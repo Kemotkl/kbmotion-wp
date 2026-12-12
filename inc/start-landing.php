@@ -253,7 +253,7 @@ function kbm_start_offer_choices() {
 }
 
 function kbm_start_offer( $html ) {
-	$ticket = '<aside class="kbs-ticket" aria-label="Jak zacząć w skrócie"><p class="kbs-eyebrow">Na start do wyboru</p><p class="kbs-ticket__price">0 zł <small>/ konsultacja</small></p><ul><li>Rozmowa o Twoim celu</li><li>Rozmowa o zdrowiu i dawnych kontuzjach</li><li>Propozycja możliwych opcji treningu</li></ul><p class="kbs-ticket__note"><b style="color:#fff">Albo od razu 99 zł:</b> konsultacja + trening wdrożeniowy z trenerem, około 60 minut.</p></aside>';
+	$ticket = '<aside class="kbs-ticket" aria-label="Jak zacząć w skrócie"><p class="kbs-eyebrow">Na start do wyboru</p><p class="kbs-ticket__price">0 zł <small>/ konsultacja</small></p><ul><li>Rozmowa o Twoim celu</li><li>Rozmowa o zdrowiu i dawnych kontuzjach</li><li>Propozycja możliwych opcji treningu</li></ul><p class="kbs-ticket__note"><b style="color:#fff">Albo od razu 99 zł:</b> konsultacja + trening wdrożeniowy z trenerem, około 70 minut.</p></aside>';
 	$html   = preg_replace( '#<aside class="kbs-ticket".*?</aside>#s', $ticket, $html, 1 );
 	$promise = '<ul class="kbs-promise"><li><b>Dziś</b>oddzwonimy tego samego dnia</li><li><b>0 zł</b>bezpłatna konsultacja: cel, zdrowie i możliwe opcje</li><li><b>99 zł</b>od razu konsultacja + trening wdrożeniowy</li></ul>';
 	$html    = preg_replace( '#<ul class="kbs-promise">.*?</ul>#s', $promise, $html, 1 );
