@@ -373,11 +373,13 @@ add_shortcode( 'kbm_app', function ( $atts ) {
 } );
 
 /* One-time free entry to the gym or a group class, claimed in eFitness. [kbm_free_entry] – light "ticket" card, distinct from the dark CTA boxes. */
-add_shortcode( 'kbm_free_entry', function () {
+add_shortcode( 'kbm_free_entry', function ( $atts ) {
+	$atts = shortcode_atts( array( 'h1' => '' ), $atts );
+	$tag  = $atts['h1'] ? 'h1' : 'h2';
 	$chk = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11.2-11.2-1.4-1.4z"/></svg>';
 	return '<div class="kbm-ticket kbm-reveal">'
 		. '<div class="kbm-ticket__stub" aria-hidden="true"><span class="kbm-ticket__price">0<small>zł</small></span><span class="kbm-ticket__lbl">wejście<br>na start</span></div>'
-		. '<div class="kbm-ticket__body"><p class="kbm-eyebrow">Na dobry początek</p><h2>Darmowe wejście na siłownię i zajęcia grupowe</h2>'
+		. '<div class="kbm-ticket__body"><p class="kbm-eyebrow">Na dobry początek</p><' . $tag . '>Darmowe wejście na siłownię i zajęcia grupowe</' . $tag . '>'
 		. '<p>Jedno wejście za darmo, żeby sprawdzić studio, zanim kupisz karnet. Potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie. Wejście odbierasz online w systemie klubowym eFitness: karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł.</p>'
 		. '<ul class="kbm-ticket__perks"><li>' . $chk . 'Siłownia codziennie 6:00–23:00</li><li>' . $chk . 'Zajęcia w małych grupach</li><li>' . $chk . 'Bez zobowiązań</li></ul>'
 		. '<div class="kbm-ticket__cta"><a class="kbm-btn kbm-btn--dark" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Odbierz darmowe wejście</a><a class="kbm-link-arrow" href="' . esc_url( kbm_url( 'karnety' ) ) . '">Zobacz karnety</a></div>'

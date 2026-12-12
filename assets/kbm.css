@@ -279,7 +279,7 @@ a.kbm-service-link:focus-visible{outline:2px solid var(--kbm-gold,#c8a25a);outli
 .kbm-ticket__lbl{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;line-height:1.35}
 .kbm-ticket__body{padding:clamp(26px,4vw,48px) clamp(24px,4vw,52px) clamp(26px,4vw,44px) clamp(30px,4.5vw,56px)}
 .kbm-ticket__body .kbm-eyebrow{color:#8a6a2f}
-.kbm-ticket__body h2{margin:.15em 0 .45em;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.05}
+.kbm-ticket__body h1,.kbm-ticket__body h2{margin:.15em 0 .45em;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.05}
 .kbm-ticket__body>p{margin:0;max-width:58ch;color:#4a463f}
 .kbm-ticket__perks{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
 .kbm-ticket__perks li{display:inline-flex;align-items:center;gap:6px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--kbm-sand);font-size:.88rem;font-weight:600;color:#2b2822}

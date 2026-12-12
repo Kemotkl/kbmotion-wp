@@ -80,14 +80,7 @@ function kbm_service_pages() {
 	$p['silownia-wroclaw'] = array( 'Siłownia Wrocław Krzyki', $s, 'page-landing', 'Siłownia na Tarnogaju bez tłumu i bez recepcji: wchodzisz kodem z aplikacji codziennie 6–23. Strefa siłowa, sala fitness. Karnet od 369 zł.', 'Siłownia Wrocław Krzyki, Nyska 61A – czynna 6–23 | KB Motion' );
 
 	/* ---------------- ZAJĘCIA GRUPOWE ---------------- */
-	$z  = kbm_hero(
-		'{{img:g_functional}}',
-		'Zajęcia grupowe Wrocław Krzyki',
-		'Zajęcia grupowe <em>w małych grupach</em> na Krzykach',
-		'Na zajęciach w KB Motion nie stoisz w dziesiątym rzędzie. Grupy są małe, więc prowadząca widzi każdą osobę i poprawia technikę na bieżąco. Zapisujesz się w aplikacji, przychodzisz na Nyską 61A i trenujesz.',
-		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="#grafik">Zobacz grafik</a><a class="kbm-btn kbm-btn--ghost" href="#ceny-zajec">Ceny zajęć</a></div>',
-		'<span>Karnet 4 wejścia 149 zł</span><span>8 wejść 279 zł</span><span>Wejście jednorazowe 45 zł</span>'
-	);
+	$z  = kbm_section( kbm_sc( '[kbm_free_entry h1="1"]' ) );
 	$z .= kbm_section(
 		kbm_html( '<div id="grafik"></div>' ) . kbm_head( 'Grafik', 'Grafik zajęć na ten tydzień', 'Aktualny grafik z wolnymi miejscami jest zawsze w aplikacji klubowej.' )
 		. kbm_sc( '[kbm_schedule]' ),
@@ -110,9 +103,8 @@ function kbm_service_pages() {
 		. kbm_sc( '[kbm_pricing cat="karnety" ids="{{prod:zajecia-grupowe}},{{prod:wejscie-jednorazowe}}"]' ),
 		'is-sand'
 	);
-	$z .= kbm_section( kbm_sc( '[kbm_free_entry]' ) );
-	$z .= kbm_section( kbm_head( 'FAQ', 'Pytania o zajęcia grupowe' ) . kbm_sc( '[kbm_faq set="zajecia"]' ), 'is-sand' );
-	$z .= kbm_section( kbm_head( 'Zobacz też', 'Inne sposoby na trening w KB Motion' ) . kbm_html( kbm_service_links( 'zajecia-grupowe' ) ) );
+	$z .= kbm_section( kbm_head( 'FAQ', 'Pytania o zajęcia grupowe' ) . kbm_sc( '[kbm_faq set="zajecia"]' ) );
+	$z .= kbm_section( kbm_head( 'Zobacz też', 'Inne sposoby na trening w KB Motion' ) . kbm_html( kbm_service_links( 'zajecia-grupowe' ) ), 'is-sand' );
 	$p['zajecia-grupowe'] = array( 'Zajęcia grupowe', $z, 'page-landing', 'Zajęcia fitness w małych grupach na Nyskiej 61A. Zapisy w aplikacji, karnet 4 lub 8 wejść od 149 zł, wejście jednorazowe 45 zł.', 'Zajęcia grupowe Wrocław Krzyki – małe grupy | KB Motion' );
 
 	/* ---------------- TRENING BIEGOWY ---------------- */
