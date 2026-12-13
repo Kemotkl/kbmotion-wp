@@ -146,7 +146,7 @@ function kbm_service_pages() {
 		'{{img:studio1}}',
 		'Trening dla kobiet · Wrocław Krzyki',
 		'Trening dla kobiet <em>bez tłumu i bez oceniania</em>',
-		'Spokojna siłownia i trening personalny przy Nyskiej 61A. Trenujesz w kameralnym studiu, w swoim tempie, z trenerką lub trenerem, którzy znają Cię z imienia.',
+		'Kameralna siłownia i trening personalny przy Nyskiej 61A. Trenujesz w małym studiu, w swoim tempie, z trenerką lub trenerem, którzy znają Cię z imienia.',
 		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#rezerwacja">Umów pierwszy trening</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Darmowe pierwsze wejście</a></div>',
 		'<span>Darmowe pierwsze wejście</span><span>Start z trenerem 99 zł</span><span>Codziennie 6:00–23:00</span>'
 	);
@@ -173,7 +173,7 @@ function kbm_service_pages() {
 	$k .= kbm_section( kbm_head( 'FAQ', 'Pytania przed pierwszym treningiem' ) . kbm_sc( '[kbm_faq set="kobiety"]' ) );
 	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
 	$k .= kbm_section( kbm_sc( '[kbm_app]' ) );
-	$p['trening-dla-kobiet'] = array( 'Trening dla kobiet', $k, 'page-landing', 'Spokojna siłownia i trening personalny dla kobiet na Krzykach. Bez tłumu, z trenerką lub trenerem, od pierwszego treningu za 99 zł.', 'Trener personalny dla kobiet Wrocław Krzyki | KB Motion' );
+	$p['trening-dla-kobiet'] = array( 'Trening dla kobiet', $k, 'page-landing', 'Kameralna siłownia i trening personalny dla kobiet na Krzykach. Bez tłumu, z trenerką lub trenerem, od pierwszego treningu za 99 zł.', 'Trener personalny dla kobiet Wrocław Krzyki | KB Motion' );
 
 	return $p;
 }
