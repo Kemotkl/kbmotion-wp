@@ -80,8 +80,60 @@ function kbm_is_efitness_product( $pid ) {
 	if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
 		$pid = (int) wp_get_post_parent_id( $pid );
 	}
+	if ( $pid && kbm_single_entry_bypass() && $pid === (int) kbm_find_post( 'wejscie-jednorazowe', 'product' ) ) {
+		return false; // hidden direct link: single entry bought on the site (Tomasz 14.12.2026).
+	}
 	return $pid && has_term( 'karnety', 'product_cat', $pid );
 }
+
+/**
+ * Hidden direct purchase of the single entry on the site (Tomasz 14.12.2026).
+ * Everything public still points to eFitness. Only a visitor who opened
+ * /produkt/wejscie-jednorazowe/?dostep=<key> can buy it through the normal Woo checkout.
+ * The key is generated on the server and kept out of the public repository.
+ */
+function kbm_single_entry_key() {
+	$k = (string) get_option( 'kbm_single_entry_key', '' );
+	if ( '' === $k ) {
+		$k = strtolower( wp_generate_password( 12, false, false ) );
+		update_option( 'kbm_single_entry_key', $k, false );
+	}
+	$f = WP_CONTENT_DIR . '/kbm-single-entry-key.php';
+	if ( ! file_exists( $f ) ) {
+		@file_put_contents( $f, "<?php exit; ?>\n" . $k . "\n" ); // readable over the hosting file API only.
+	}
+	return $k;
+}
+function kbm_single_entry_link() {
+	return add_query_arg( 'dostep', kbm_single_entry_key(), home_url( '/produkt/wejscie-jednorazowe/' ) );
+}
+function kbm_single_entry_bypass() {
+	static $on = null;
+	if ( null !== $on ) {
+		return $on;
+	}
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return $on = false;
+	}
+	$k = kbm_single_entry_key();
+	if ( isset( $_GET['dostep'] ) && hash_equals( $k, sanitize_text_field( wp_unslash( $_GET['dostep'] ) ) ) ) {
+		if ( ! headers_sent() ) {
+			setcookie( 'kbm_wj', $k, time() + 2 * DAY_IN_SECONDS, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+		}
+		$_COOKIE['kbm_wj'] = $k;
+	}
+	$on = isset( $_COOKIE['kbm_wj'] ) && hash_equals( $k, (string) $_COOKIE['kbm_wj'] );
+	if ( $on && ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true );
+	}
+	return $on;
+}
+add_action( 'send_headers', function () {
+	if ( kbm_single_entry_bypass() ) {
+		nocache_headers();
+		header( 'X-Robots-Tag: noindex, nofollow', true );
+	}
+} );
 
 /** eFitness member app (choose the club KB Motion from the list after installing). */
 function kbm_app_links() {
