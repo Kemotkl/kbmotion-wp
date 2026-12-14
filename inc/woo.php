@@ -424,3 +424,12 @@ add_action( 'template_redirect', function () {
 add_filter( 'wc_stripe_optimized_checkout_title', function () {
 	return 'Płatność';
 }, 20 );
+
+/* Hidden single-entry page (Tomasz 14.12.2026): never show the Woo placeholder, use a studio photo instead. */
+add_filter( 'woocommerce_product_get_image_id', function ( $id, $product ) {
+	if ( $id || 'wejscie-jednorazowe' !== $product->get_slug() ) {
+		return $id;
+	}
+	$map = function_exists( 'kbm_media_map' ) ? kbm_media_map() : array();
+	return ! empty( $map['g_rack'] ) ? (int) $map['g_rack'] : ( ! empty( $map['studio2'] ) ? (int) $map['studio2'] : $id );
+}, 10, 2 );
