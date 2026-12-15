@@ -224,3 +224,90 @@ function kbm_posts_data() {
 		),
 	);
 }
+
+/**
+ * Weekly group-class schedule (Tomasz 15.12.2026, valid from 4.01.2027).
+ * Rows: day (1 = Monday), start, end, name, trainer. One description per class name (kbm_class_descriptions).
+ * Changing this list: bump KBM_CLASSES_REV so the installer replaces the kbm_class posts.
+ */
+define( 'KBM_CLASSES_REV', '2027-01' );
+define( 'KBM_CLASSES_FROM', '2027-01-04' );
+
+function kbm_classes_data() {
+	$a  = 'Aleksander Przychodzeń';
+	$u  = 'Ula Mydłowska';
+	$g  = 'Agata Kublicka';
+	$ua = 'Ula Mydłowska / Aleksander Przychodzeń';
+	return array(
+		array( 1, '18:00', '18:55', 'Kondycja: bieg i siła', $g ),
+		array( 1, '19:15', '20:10', 'Stretching i mobilność', $g ),
+		array( 1, '19:15', '20:10', 'Motoryka sportowa', $a ),
+		array( 1, '20:15', '21:10', 'Mobilność sportowca', $a ),
+		array( 2, '07:00', '07:55', 'Motoryka: rakiety i golf', $a ),
+		array( 2, '08:15', '09:10', 'Kondycja: wytrzymałość', $a ),
+		array( 2, '17:15', '18:10', 'Siła i technika', $u ),
+		array( 2, '18:30', '19:25', 'Pośladki i core', $u ),
+		array( 2, '19:45', '20:40', 'Core i mobilność', $u ),
+		array( 3, '07:00', '07:55', 'Kondycja: baza tlenowa', $ua ),
+		array( 3, '08:00', '08:55', 'Joga i mobilność', $ua ),
+		array( 3, '18:00', '18:55', 'Siła i sylwetka', $a ),
+		array( 3, '19:15', '20:10', 'Core i mobilność', $a ),
+		array( 4, '07:00', '07:55', 'Kondycja: siła', $a ),
+		array( 4, '08:00', '08:55', 'Motoryka: gry zespołowe', $a ),
+		array( 4, '18:00', '18:55', 'Kondycja: bieg i siła', $g ),
+		array( 4, '19:15', '20:10', 'Stretching i mobilność', $g ),
+		array( 5, '07:00', '07:55', 'Kondycja: wytrzymałość', $a ),
+		array( 5, '08:15', '09:10', 'Reset i mobilność', $a ),
+	);
+}
+
+function kbm_class_descriptions() {
+	return array(
+		'Kondycja: bieg i siła'    => 'Krótkie odcinki biegu przeplatane prostymi ćwiczeniami siłowymi. Nie musisz mieć formy na start: trener pokazuje każde ćwiczenie i dobiera tempo tak, żeby trening dawał satysfakcję, a nie wyczerpywał.',
+		'Stretching i mobilność'   => 'Spokojne rozciąganie i ćwiczenia na zakres ruchu bioder, kręgosłupa i barków. Nie potrzebujesz żadnej elastyczności na start, bo każde ćwiczenie ma łatwiejszą wersję.',
+		'Motoryka sportowa'        => 'Szybkość, zwinność, koordynacja i zmiany kierunku dla grających w tenisa, padla, golfa i sporty zespołowe. Ćwiczenia, które przekładają się wprost na kort i boisko.',
+		'Mobilność sportowca'      => 'Mobilność bioder, odcinka piersiowego i barków plus stabilny core, czyli to, czego potrzebuje każda rotacja w uderzeniu. Dla graczy i dla każdego, kto chce ruszać się swobodniej.',
+		'Motoryka: rakiety i golf' => 'Rotacja tułowia, praca nóg i szybka reakcja. Poranna sesja dla grających w tenisa, padla, squasha i golfa.',
+		'Kondycja: wytrzymałość'   => 'Obwód ćwiczeń cardio i funkcjonalnych w równym, wymagającym tempie. Budujesz wydolność, którą czuć na co dzień.',
+		'Siła i technika'          => 'Krok po kroku uczysz się podstawowych ćwiczeń: przysiadu, martwego ciągu, wyciskania i przyciągania. Zaczynasz od lekkiego obciążenia, a trener poprawia technikę na bieżąco, więc to dobre miejsce na pierwszy kontakt z treningiem siłowym.',
+		'Pośladki i core'          => 'Ćwiczenia na pośladki i mięśnie brzucha z gumami i hantlami, w tempie, które da się utrzymać od pierwszych zajęć. Trener pokazuje każdy ruch i podpowiada, jak dobrać obciążenie.',
+		'Core i mobilność'         => 'Spokojne wzmacnianie brzucha i mięśni głębokich połączone z ćwiczeniami na zakres ruchu. Bez skakania i bez pośpiechu: dobry wybór na początek, na lżejszy dzień i jako uzupełnienie innych treningów.',
+		'Kondycja: baza tlenowa'   => 'Trening w równym, umiarkowanym tempie, który stopniowo buduje kondycję. Każdy pracuje swoim tempem, więc zajęcia sprawdzą się też wtedy, gdy dopiero wracasz do ruchu.',
+		'Joga i mobilność'         => 'Proste sekwencje jogi i ćwiczenia mobilności w spokojnym tempie, z uważnym oddechem. Nie trzeba mieć doświadczenia z jogą, wszystko jest pokazywane od podstaw.',
+		'Siła i sylwetka'          => 'Trening siłowy całego ciała z wolnymi ciężarami, ułożony tak, by budować mięśnie i kształtować sylwetkę. Trener czuwa nad techniką i progresją.',
+		'Kondycja: siła'           => 'Obwód ćwiczeń siłowych w tempie, które podnosi tętno. Siła i kondycja w jednym porannym treningu.',
+		'Motoryka: gry zespołowe'  => 'Przyspieszenia, hamowanie, zmiany kierunku i skoczność, czyli fundament gry w piłkę, koszykówkę i siatkówkę, a także w tenisa i padla.',
+		'Reset i mobilność'        => 'Rozluźnienie po tygodniu: mobilność, rolowanie i spokojny oddech. Wychodzisz lżejszy i gotowy na weekend.',
+	);
+}
+
+/**
+ * Polish public holidays that fall on Monday–Friday in a year (no group classes on these days).
+ * Returns 'Y-m-d' => label.
+ */
+function kbm_pl_holidays( $year ) {
+	$y = (int) $year;
+	// Easter Sunday (anonymous Gregorian algorithm).
+	$a = $y % 19; $b = intdiv( $y, 100 ); $c = $y % 100; $d = intdiv( $b, 4 ); $e = $b % 4;
+	$f = intdiv( $b + 8, 25 ); $g = intdiv( $b - $f + 1, 3 ); $h = ( 19 * $a + $b - $d - $g + 15 ) % 30;
+	$i = intdiv( $c, 4 ); $k = $c % 4; $l = ( 32 + 2 * $e + 2 * $i - $h - $k ) % 7; $m = intdiv( $a + 11 * $h + 22 * $l, 451 );
+	$easter = gmmktime( 0, 0, 0, intdiv( $h + $l - 7 * $m + 114, 31 ), ( ( $h + $l - 7 * $m + 114 ) % 31 ) + 1, $y );
+	$list = array(
+		"$y-01-01" => 'Nowy Rok',
+		"$y-01-06" => 'Trzech Króli',
+		gmdate( 'Y-m-d', $easter + DAY_IN_SECONDS ) => 'Poniedziałek Wielkanocny',
+		"$y-05-01" => 'Święto Pracy',
+		"$y-05-03" => 'Święto Konstytucji 3 Maja',
+		gmdate( 'Y-m-d', $easter + 60 * DAY_IN_SECONDS ) => 'Boże Ciało',
+		"$y-08-15" => 'Wniebowzięcie NMP',
+		"$y-11-01" => 'Wszystkich Świętych',
+		"$y-11-11" => 'Święto Niepodległości',
+		"$y-12-24" => 'Wigilia',
+		"$y-12-25" => 'Boże Narodzenie',
+		"$y-12-26" => 'Boże Narodzenie (drugi dzień)',
+	);
+	ksort( $list );
+	return array_filter( $list, function ( $day ) {
+		return (int) gmdate( 'N', strtotime( $day . ' 00:00:00 UTC' ) ) <= 5;
+	}, ARRAY_FILTER_USE_KEY );
+}

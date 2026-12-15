@@ -265,6 +265,41 @@ function kbm_get_schedule() {
 	return $out;
 }
 
+/* Validity date, mini-group note and the weekday public holidays without classes (Tomasz 15.12.2026). */
+function kbm_schedule_info() {
+	$from   = defined( 'KBM_CLASSES_FROM' ) ? KBM_CLASSES_FROM : '';
+	$months = array( 1 => 'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia' );
+	$wd     = array( 1 => 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.', 'niedz.' );
+	$today  = function_exists( 'wp_date' ) ? wp_date( 'Y-m-d' ) : gmdate( 'Y-m-d' );
+	$fmt    = function ( $ymd ) use ( $months ) {
+		$t = strtotime( $ymd . ' 00:00:00 UTC' );
+		return (int) gmdate( 'j', $t ) . ' ' . $months[ (int) gmdate( 'n', $t ) ];
+	};
+	echo '<div class="kbm-schedule__info">';
+	echo '<p class="kbm-schedule__info-main">';
+	if ( $from && $today < $from ) {
+		echo '<strong>Grafik obowiązuje od ' . esc_html( $fmt( $from ) . ' ' . substr( $from, 0, 4 ) ) . '.</strong> ';
+	}
+	echo 'Wszystkie zajęcia prowadzimy w mini grupach, więc trener ma czas dla każdej osoby na sali.</p>';
+	if ( function_exists( 'kbm_pl_holidays' ) ) {
+		$year = max( (int) substr( $today, 0, 4 ), (int) substr( $from ?: $today, 0, 4 ) );
+		$hol  = array();
+		foreach ( kbm_pl_holidays( $year ) as $day => $label ) {
+			if ( $day >= max( $today, $from ) ) {
+				$hol[ $day ] = $label;
+			}
+		}
+		if ( $hol ) {
+			echo '<div class="kbm-schedule__holidays"><p class="kbm-schedule__holidays-title">W święta zajęcia się nie odbywają. Dni bez zajęć w ' . (int) $year . ':</p><ul>';
+			foreach ( $hol as $day => $label ) {
+				echo '<li><strong>' . esc_html( $fmt( $day ) ) . '</strong> ' . esc_html( $wd[ (int) gmdate( 'N', strtotime( $day . ' 00:00:00 UTC' ) ) ] . ' · ' . $label ) . '</li>';
+			}
+			echo '</ul></div>';
+		}
+	}
+	echo '</div>';
+}
+
 add_shortcode( 'kbm_schedule', function () {
 	$items = kbm_get_schedule();
 	$app   = trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kalendarz-zajec';
@@ -276,11 +311,15 @@ add_shortcode( 'kbm_schedule', function () {
 	foreach ( $items as $it ) {
 		$by[ $it['day'] ][] = $it;
 	}
+	ob_start();
+	kbm_schedule_info();
+	$info = ob_get_clean();
 	$cols = array();
 	foreach ( $days as $n => $label ) {
 		$cols[] = empty( $by[ $n ] ) ? 'minmax(0,1fr)' : 'minmax(0,1.6fr)';
 	}
 	ob_start();
+	echo $info; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in kbm_schedule_info().
 	echo '<div class="kbm-schedule" role="list" style="--kbm-cols:' . esc_attr( implode( ' ', $cols ) ) . '">';
 	foreach ( $days as $n => $label ) {
 		$has = ! empty( $by[ $n ] );

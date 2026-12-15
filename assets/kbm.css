@@ -393,12 +393,18 @@ a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-al
 .kbm-class__name{font-size:.95rem;line-height:1.3;overflow-wrap:break-word}
 .kbm-class__meta{font-size:.8rem;color:#bdb7ad;margin:0}
 .kbm-schedule__foot{margin-top:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(260px,340px);align-items:stretch}
-.kbm-schedule__about{display:grid;gap:12px}
+.kbm-schedule__about{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-content:start}
+.kbm-schedule__info{display:grid;gap:12px;margin:0 0 14px;padding:16px 20px;background:#fff;border:1px solid #e7e1d6;border-left:3px solid var(--kbm-gold);border-radius:16px;color:var(--kbm-text)}
+.kbm-schedule__info-main{margin:0;line-height:1.5}
+.kbm-schedule__holidays-title{margin:0 0 8px;font-size:.85rem;color:#7b756b}
+.kbm-schedule__holidays ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.kbm-schedule__holidays li{font-size:.8rem;line-height:1.3;padding:.4em .75em;border-radius:999px;background:var(--kbm-sand);border:1px solid #e7e1d6;color:#5f5a52}
+.kbm-schedule__holidays li strong{color:var(--kbm-text)}
 .kbm-schedule__about-item{background:#fff;border:1px solid #e7e1d6;border-left:3px solid var(--kbm-gold);border-radius:16px;padding:20px 22px;color:var(--kbm-text)}
 .kbm-schedule__about-item h3{margin:0 0 4px;font-size:1.1rem}
 .kbm-schedule__about-item p{margin:0;line-height:1.55}
 .kbm-schedule__when{font-size:.85rem;font-weight:700;color:var(--kbm-gold);margin-bottom:8px!important}
-.kbm-schedule__cta{background:var(--kbm-ink);color:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:0}
+.kbm-schedule__cta{background:var(--kbm-ink);color:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:0;align-self:start;position:sticky;top:96px}
 .kbm-schedule__cta-title{margin:0;font-weight:800;font-size:1.05rem}
 .kbm-schedule__cta-text{margin:0 0 6px;font-size:.88rem;color:#bdb7ad;line-height:1.45}
 .kbm-schedule__cta .kbm-btn{justify-content:center;text-align:center;width:100%;box-sizing:border-box}
@@ -411,6 +417,11 @@ a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-al
 .kbm-class+.kbm-class{border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
 .kbm-class__meta{grid-column:2}
 .kbm-schedule__foot{grid-template-columns:1fr}
+.kbm-schedule__cta{position:static}
+.kbm-schedule__day.is-class{align-items:start;row-gap:0}
+.kbm-schedule__day.is-class .kbm-class+.kbm-class{margin-top:10px}
+.kbm-schedule__day.is-class h3{grid-column:1;grid-row:1/span 12;align-self:start;padding-top:4px}
+.kbm-schedule__day.is-class .kbm-class{grid-column:2}
 }
 @media (max-width:520px){
 .kbm-schedule__day{grid-template-columns:64px minmax(0,1fr);column-gap:10px}
