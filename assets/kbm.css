@@ -431,3 +431,15 @@ a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-al
 .kbm-class__meta{grid-column:auto}
 .kbm-class__time{font-size:1.1rem}
 }
+
+/* Group-class instructors (1.0.121) */
+.kbm-ctrainers__title{margin:36px 0 14px;font-size:1.3rem}
+.kbm-ctrainers{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-bottom:28px}
+.kbm-ctrainers__card{display:flex;gap:16px;align-items:center;padding:14px;border-radius:16px;background:var(--kbm-graphite);border:1px solid var(--kbm-line);color:#fff;text-decoration:none;transition:border-color .2s}
+a.kbm-ctrainers__card:hover{border-color:var(--kbm-gold)}
+.kbm-ctrainers__photo{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:#2a2a2e}
+.kbm-ctrainers__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.kbm-ctrainers__body{display:grid;gap:4px;min-width:0}
+.kbm-ctrainers__name{font-size:1.05rem}
+.kbm-ctrainers__classes{font-size:.85rem;color:#bdb7ad;line-height:1.45}
+.kbm-ctrainers__more{font-size:.8rem;font-weight:700;color:var(--kbm-gold)}

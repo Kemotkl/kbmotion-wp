@@ -244,7 +244,7 @@ function kbm_get_schedule() {
 	$out   = array();
 	$hidden = array();
 	foreach ( function_exists( 'kbm_trainers_data' ) ? kbm_trainers_data() : array() as $t ) {
-		if ( ! empty( $t[7] ) ) {
+		if ( ! empty( $t[7] ) && 'Zajęcia grupowe' !== $t[1] ) { // group-class instructors are named in the schedule even without a profile (Tomasz 16.12.2026).
 			$hidden[] = $t[0];
 		}
 	}
@@ -565,4 +565,42 @@ add_shortcode( 'kbm_mini', function () {
 		. '<p class="kbm-mini__cmp">Trening personalny 1:1 to 150–200 zł</p>'
 		. '<a class="kbm-btn kbm-btn--gold" href="' . esc_url( kbm_mini_signup_url() ) . '">Zapisz się do mini grupy</a>'
 		. $tel . '</div></div>';
+} );
+
+
+/* Who leads the group classes: photo, name and their classes. Hidden trainers get no profile link and no bio (Tomasz 16.12.2026). */
+add_shortcode( 'kbm_class_trainers', function () {
+	if ( ! function_exists( 'kbm_classes_data' ) || ! function_exists( 'kbm_trainers_data' ) ) {
+		return '';
+	}
+	$tr = array();
+	foreach ( kbm_trainers_data() as $t ) {
+		$tr[ $t[0] ] = $t;
+	}
+	$who = array();
+	foreach ( kbm_classes_data() as $c ) {
+		foreach ( array_map( 'trim', explode( '/', $c[4] ) ) as $n ) {
+			if ( isset( $tr[ $n ] ) ) {
+				$who[ $n ][ $c[3] ] = true;
+			}
+		}
+	}
+	if ( ! $who ) {
+		return '';
+	}
+	uksort( $who, function ( $a, $b ) use ( $tr ) {
+		return $tr[ $a ][4] <=> $tr[ $b ][4];
+	} );
+	$h = '<div class="kbm-ctrainers">';
+	foreach ( $who as $name => $classes ) {
+		$t      = $tr[ $name ];
+		$img    = function_exists( 'kbm_media_url' ) ? kbm_media_url( $t[6], 'large' ) : '';
+		$link   = empty( $t[7] ) ? home_url( '/trener/' . sanitize_title( $name ) . '/' ) : '';
+		$inner  = '<span class="kbm-ctrainers__photo">' . ( $img ? '<img src="' . esc_url( $img ) . '" alt="' . esc_attr( $name ) . ' – zajęcia grupowe KB Motion" loading="lazy">' : '' ) . '</span>';
+		$inner .= '<span class="kbm-ctrainers__body"><strong class="kbm-ctrainers__name">' . esc_html( $name ) . '</strong><span class="kbm-ctrainers__classes">' . esc_html( implode( ' · ', array_keys( $classes ) ) ) . '</span>';
+		$inner .= $link ? '<span class="kbm-ctrainers__more">Profil trenera</span>' : '';
+		$inner .= '</span>';
+		$h     .= $link ? '<a class="kbm-ctrainers__card" href="' . esc_url( $link ) . '">' . $inner . '</a>' : '<div class="kbm-ctrainers__card">' . $inner . '</div>';
+	}
+	return $h . '</div>';
 } );
