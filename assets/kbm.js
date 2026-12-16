@@ -312,3 +312,14 @@ document.addEventListener('DOMContentLoaded', function () {
 		if (b) { b.hidden = false; }
 	});
 })();
+
+/* After the new timetable starts, drop the "running now / from 4 January" marks even on a cached page. */
+(function () {
+	var l = document.querySelector('[data-kbm-until]');
+	if (!l) { return; }
+	var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+	if (t < l.getAttribute('data-kbm-until')) { return; }
+	l.remove();
+	document.querySelectorAll('.kbm-class__badge').forEach(function (b) { b.remove(); });
+	document.querySelectorAll('.kbm-class.is-now,.kbm-class.is-soon').forEach(function (c) { c.classList.remove('is-now', 'is-soon'); });
+})();
