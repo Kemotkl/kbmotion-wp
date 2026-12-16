@@ -95,7 +95,6 @@ function kbm_service_pages() {
 	$z .= kbm_section(
 		kbm_head( 'Zajęcia', 'Jakie zajęcia prowadzimy' )
 		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><p class="kbm-eyebrow">Od poniedziałku do piątku</p><h3>Rano i wieczorem</h3><p>Siła, kondycja, mobilność i motoryka sportowa. Wiele zajęć jest przygotowanych z myślą o osobach początkujących, a trener dobiera wersję ćwiczeń do Twojego poziomu.</p></div><div class="kbm-feature kbm-reveal"><h3>Mini grupy</h3><p>Wszystkie zajęcia prowadzimy w mini grupach, więc trener widzi każdego uczestnika. Dzięki temu początkujący nie gubią się w tłumie, a zaawansowani dostają mocniejsze warianty.</p></div><div class="kbm-feature kbm-reveal"><h3>Zapisy w aplikacji</h3><p>Miejsce rezerwujesz w aplikacji klubowej, a na sali jesteś zawsze pewny, że masz swoje stanowisko.</p></div></div>' )
-		. kbm_html( '<h3 class="kbm-ctrainers__title">Kto prowadzi zajęcia</h3>' ) . kbm_sc( '[kbm_class_trainers]' )
 		. kbm_photo_strip( array( array( 'g_boxes', 'Skrzynie plyometryczne, piłki lekarskie i gumy na sali KB Motion' ), array( 'g_balls', 'Piłki lekarskie i worki treningowe w KB Motion' ), array( 'g_sled', 'Sanki treningowe i lina do battle rope w KB Motion' ) ) ),
 		'is-dark'
 	);
