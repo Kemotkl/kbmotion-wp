@@ -344,7 +344,7 @@ add_shortcode( 'kbm_schedule', function () {
 					$cls  .= $now ? ' is-now' : ' is-soon';
 					$badge = $now ? '<span class="kbm-class__badge is-now">Już teraz</span>' : '<span class="kbm-class__badge is-soon">Od ' . esc_html( $from_label ) . '</span>';
 				}
-				echo '<div class="' . esc_attr( $cls ) . '"><span class="kbm-class__time">' . esc_html( $it['start'] . ( $it['end'] ? '–' . $it['end'] : '' ) ) . '</span><strong class="kbm-class__name">' . esc_html( $it['name'] ) . $badge . '</strong>';
+				echo '<div class="' . esc_attr( $cls ) . '"><span class="kbm-class__time">' . esc_html( $it['start'] . ( $it['end'] ? '–' . $it['end'] : '' ) ) . '</span><strong class="kbm-class__name">' . esc_html( $it['name'] ) . ( $badge ? ' ' . $badge : '' ) . '</strong>';
 				if ( $it['trainer'] || $it['level'] ) {
 					echo '<span class="kbm-class__meta">' . esc_html( trim( $it['trainer'] . ( $it['trainer'] && $it['level'] ? ' · ' : '' ) . $it['level'] ) ) . '</span>';
 				}
