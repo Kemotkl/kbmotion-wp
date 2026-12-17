@@ -616,24 +616,25 @@ add_shortcode( 'kbm_quick_buy', function () {
 			$desc0  = '';
 			foreach ( $opts as $val => $o ) {
 				$price = wp_kses_post( wc_price( wc_get_price_to_display( $o[0] ), array( 'decimals' => 0 ) ) );
+				$href  = add_query_arg( array_merge( array( 'add-to-cart' => $single->get_id(), 'variation_id' => $o[0]->get_id() ), array_map( 'rawurlencode', $o[1] ) ), $checkout );
 				if ( $first ) {
 					$price0 = $price;
 					$desc0  = $copy[ $val ][1];
+					$href0  = $href;
 				}
-				$radios .= '<label class="kbm-quick__opt"><input type="radio" name="' . esc_attr( (string) key( $o[1] ) ) . '" value="' . esc_attr( $val ) . '"' . ( $first ? ' checked' : '' )
-					. ' data-price="' . esc_attr( $price ) . '" data-desc="' . esc_attr( $copy[ $val ][1] ) . '">'
+				$radios .= '<label class="kbm-quick__opt"><input type="radio" name="kbm_entry" value="' . esc_attr( $val ) . '"' . ( $first ? ' checked' : '' )
+					. ' data-price="' . esc_attr( $price ) . '" data-desc="' . esc_attr( $copy[ $val ][1] ) . '" data-href="' . esc_url( $href ) . '">'
 					. '<span>' . esc_html( $copy[ $val ][0] ) . ' <b>' . $price . '</b></span></label>';
 				$first = false;
 			}
 			$entry = '<article class="kbm-quick__card kbm-quick__card--entry" role="listitem" data-kbm-entry>'
 				. '<h3 class="kbm-quick__name">Wejściówka</h3>'
-				. '<form class="kbm-quick__form" method="get" action="' . esc_url( $checkout ) . '">'
-				. '<input type="hidden" name="add-to-cart" value="' . esc_attr( $single->get_id() ) . '">'
+				. '<div class="kbm-quick__form">'
 				. '<fieldset class="kbm-quick__opts"><legend>Wybierz, na co wchodzisz</legend>' . $radios . '</fieldset>'
 				. '<p class="kbm-quick__price" data-kbm-price>' . $price0 . '<small> za wejście</small></p>'
 				. '<p class="kbm-quick__desc" data-kbm-desc>' . esc_html( $desc0 ) . '</p>'
-				. '<button type="submit" class="kbm-btn kbm-btn--gold kbm-quick__cta">Kup wejściówkę</button>'
-				. '</form></article>';
+				. '<a class="kbm-btn kbm-btn--gold kbm-quick__cta" href="' . esc_url( $href0 ) . '" rel="nofollow" data-kbm-buy>Kup wejściówkę</a>'
+				. '</div></article>';
 		}
 	}
 	$kid = wc_get_product( kbm_find_post( 'trening-rodzic-z-dzieckiem', 'product' ) );

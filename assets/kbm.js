@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* Wejściówka card: gym / group class choice updates price and description (Tomasz 17.12.2026). */
 (function () {
 	document.querySelectorAll('[data-kbm-entry]').forEach(function (card) {
-		var price = card.querySelector('[data-kbm-price]'), desc = card.querySelector('[data-kbm-desc]');
+		var price = card.querySelector('[data-kbm-price]'), desc = card.querySelector('[data-kbm-desc]'), buy = card.querySelector('[data-kbm-buy]');
 		card.addEventListener('change', function (e) {
 			var r = e.target;
 			if (!r || r.type !== 'radio' || !r.checked) { return; }
@@ -335,6 +335,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			price.innerHTML = r.getAttribute('data-price');
 			if (small) { price.appendChild(small); }
 			desc.textContent = r.getAttribute('data-desc');
+			buy.setAttribute('href', r.getAttribute('data-href'));
 		});
 	});
 })();
