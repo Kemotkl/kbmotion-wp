@@ -60,7 +60,7 @@ function kbm_pages_content() {
 	/* Order under the hero (Tomasz 17.12.2026): free entry first, then a button + the personal training section; single entries further down. */
 	$home .= kbm_section(
 		kbm_sc( '[kbm_free_entry]' )
-		. kbm_html( '<div class="kbm-pt-jump"><a class="kbm-btn kbm-btn--dark" href="/treningi-personalne/">Trening personalny</a></div>' ),
+		. kbm_html( '<div class="kbm-pt-jump"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz trening personalny</a></div>' ),
 		'is-sand'
 	);
 	$home .= kbm_section(
