@@ -150,7 +150,7 @@ function kbm_pages_content() {
 		'Trener personalny we Wrocławiu, <em>który zna Cię z imienia</em>',
 		'Redukcja tkanki tłuszczowej, budowa siły, przygotowanie motoryczne i zdrowy kręgosłup. Indywidualny plan, pełna uwaga trenera i kameralne warunki.',
 		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="#pakiety">Zobacz ceny</a><a class="kbm-btn kbm-btn--ghost" href="#rezerwacja">Zarezerwuj trenera</a></div>',
-		'<span>Pierwszy trening + konsultacja 99 zł</span><span>Treningi od 150 zł</span><span>Pakiet 10 treningów 1500 zł</span><span>Trening dla dwóch osób 250 zł</span><span>Rodzic + dziecko 200 zł</span>'
+		'<span>Pierwszy trening + konsultacja 99 zł</span><span>Treningi od 150 zł</span><span>Pakiet 10 treningów z wybranym trenerem 1900 zł</span><span>Pakiet 10 treningów 1500 zł</span><span>Trening dla dwóch osób 250 zł</span><span>Rodzic + dziecko 200 zł</span>'
 	);
 	$t .= kbm_section(
 		kbm_head( 'Dla kogo', 'Z czym przychodzą do nas klienci' )
