@@ -211,14 +211,13 @@ function kbm_legal_pages() {
 	/* ---------- Regulamin aplikacji (z obecnej strony) ---------- */
 	$ra  = '<p><strong>' . $org . '</strong> · e-mail: ' . $mail . ' · studio: ul. Nyska 61A, Wrocław.</p>';
 	$ra .= '<p>Obowiązuje od 21 listopada 2026 r. Niniejszy dokument określa zasady korzystania z aplikacji mobilnej KB Motion, rejestracji konta, rezerwacji zajęć oraz wstępu do studia treningu personalnego we Wrocławiu.</p>';
-	$ra .= '<h2>1. Cel aplikacji i rejestracja</h2><p>Aplikacja służy do planowania treningów, kontaktu z trenerem, rezerwacji zajęć, obsługi karnetów i wejść do klubu. Konto zakłada się przez aplikację, z kodem zaproszenia od studia.</p>';
+	$ra .= '<h2>1. Cel aplikacji i rejestracja</h2><p>Aplikacja służy do planowania treningów, kontaktu z trenerem, rezerwacji zajęć i obsługi karnetów. Konto zakłada się przez aplikację, z kodem zaproszenia od studia.</p>';
 	$ra .= '<h2>2. Karnety i opłaty</h2><p>Rodzaje, ceny i okres ważności określa <a href="/karnety/">cennik</a>. Karnet jest imienny i nie można go przekazać innej osobie.</p>';
-	$ra .= '<h2>3. Wejście do klubu (QR)</h2><p>Wejście do klubu odbywa się na podstawie kodu QR z aplikacji. Udostępnianie kodu innym osobom jest zabronione.</p>';
-	$ra .= '<h2>4. Rezerwacje i odwołania</h2><p>Rezerwacje zajęć można odwołać najpóźniej w terminie podanym w aplikacji. Nieobecność bez odwołania może skutkować wykorzystaniem wejścia.</p>';
+		$ra .= '<h2>4. Rezerwacje i odwołania</h2><p>Rezerwacje zajęć można odwołać najpóźniej w terminie podanym w aplikacji. Nieobecność bez odwołania może skutkować wykorzystaniem wejścia.</p>';
 	$ra .= '<h2>5. Zdrowie i ankieta PAR-Q</h2><p>Klient oświadcza, że jego stan zdrowia pozwala na udział w treningach, a o przeciwwskazaniach informuje trenera (ankieta PAR-Q). Propozycje ciężarów w aplikacji mają charakter pomocniczy; o obciążeniu decyduje klient wspólnie z trenerem.</p>';
 	$ra .= '<h2>6. Reklamacje i odstąpienie</h2><p>Reklamacje dotyczące usług i aplikacji można zgłaszać na adres ' . $mail . '. Odpowiadamy w ciągu 14 dni. Konsument może odstąpić od umowy zawartej na odległość w terminie 14 dni, z zastrzeżeniem przepisów o usługach rozpoczętych za wyraźną zgodą konsumenta.</p>';
 	$ra .= '<h2>Zarządzanie kontem</h2><p>Użytkownik może w każdej chwili usunąć konto w aplikacji (ścieżka: Profil → Moje dane → Usuń konto).</p><p>Usługodawca może zmienić regulamin z ważnych przyczyn. O zmianie użytkownik zostanie poinformowany w aplikacji i poproszony o akceptację nowej wersji. W sprawach nieuregulowanych stosuje się przepisy prawa polskiego.</p><p>Masz pytania dotyczące polityki prywatności, przetwarzania danych lub aplikacji? Skontaktuj się bezpośrednio z obsługą studia KB Motion: ' . $mail . '.</p>';
-	$pages['regulamin-aplikacji'] = array( 'Regulamin aplikacji', $ra, '', 'Regulamin aplikacji mobilnej KB Motion: rejestracja, karnety, wejście QR, rezerwacje i odwołania, ankieta PAR-Q, usuwanie konta.', 'Regulamin aplikacji | KB Motion' );
+	$pages['regulamin-aplikacji'] = array( 'Regulamin aplikacji', $ra, '', 'Regulamin aplikacji mobilnej KB Motion: rejestracja, karnety, rezerwacje i odwołania, ankieta PAR-Q, usuwanie konta.', 'Regulamin aplikacji | KB Motion' );
 
 	return $pages;
 }

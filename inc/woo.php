@@ -207,7 +207,7 @@ add_action( 'wp_footer', function () {
 /* Notices on checkout. */
 add_action( 'woocommerce_review_order_before_payment', function () {
 	if ( kbm_cart_has_cat( array( 'karnety', 'dla-trenerow' ) ) ) {
-		echo '<div class="kbm-checkout-note"><strong>Co dalej?</strong> Po opłaceniu aktywujemy karnet w systemie klubowym od wybranej daty i wyślemy Ci zaproszenie do aplikacji klubowej z kodem QR do wejścia.</div>';
+		echo '<div class="kbm-checkout-note"><strong>Co dalej?</strong> Po opłaceniu aktywujemy karnet w systemie klubowym od wybranej daty i potwierdzimy to e-mailem.</div>';
 	}
 	if ( kbm_cart_has_cat( 'treningi-personalne' ) ) {
 		echo '<div class="kbm-checkout-note"><strong>Termin treningu</strong> ustalimy telefonicznie lub mailowo w ciągu jednego dnia roboczego. Przy pakietach potrzebny jest aktywny karnet.</div>';
@@ -274,7 +274,7 @@ add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_
 		return;
 	}
 	if ( kbm_order_has_cat( $order, array( 'karnety', 'dla-trenerow' ) ) ) {
-		echo '<p>Dziękujemy za zakup karnetu w KB Motion! Aktywujemy go od wybranej daty (zwykle tego samego dnia) i wyślemy Ci zaproszenie do aplikacji z kodem QR do wejścia.</p>';
+		echo '<p>Dziękujemy za zakup karnetu w KB Motion! Aktywujemy go od wybranej daty (zwykle tego samego dnia) i potwierdzimy to e-mailem.</p>';
 	}
 	if ( kbm_order_has_cat( $order, 'treningi-personalne' ) ) {
 		echo '<p>Odezwiemy się w ciągu jednego dnia roboczego, aby ustalić termin treningu.</p>';

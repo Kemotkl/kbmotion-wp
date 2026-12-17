@@ -8,7 +8,7 @@ function kbm_faq_data() {
 	return ( function_exists( 'kbm_service_faq' ) ? kbm_service_faq() : array() ) + array(
 		'karnety'  => array(
 			array( 'Jaki karnet wybrać na start?', 'Jeśli chcesz trenować samodzielnie, wybierz karnet Siłownia: 399 zł miesięcznie bez zobowiązań albo taniej w umowie na 6 miesięcy (379 zł/mies.) lub 12 miesięcy (369 zł/mies.). Jeśli trenujesz z trenerem personalnym, wystarczy karnet Siłownia z trenerem za 219 zł miesięcznie, na czas nieokreślony i bez okresu wypowiedzenia.' ),
-			array( 'Jak wygląda wejście do studia po zakupie?', 'Po opłaceniu zamówienia aktywujemy Twój karnet w systemie klubowym (zwykle tego samego dnia) i wysyłamy zaproszenie do aplikacji klubowej. Do studia wchodzisz na kod QR z aplikacji, w godzinach 06:00–23:00.' ),
+			array( 'Jak wygląda wejście do studia po zakupie?', 'Po opłaceniu zamówienia aktywujemy Twój karnet w systemie klubowym (zwykle tego samego dnia) i potwierdzamy to e-mailem. Trenujesz w godzinach 06:00–23:00.' ),
 			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze wejście na siłownię albo zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym eFitness, wybierając karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł. Każde kolejne wejście jednorazowe kosztuje 49 zł na siłownię i 45 zł na zajęcia grupowe.' ),
 			array( 'Czy karnet można przekazać innej osobie?', 'Nie. Karnety są imienne i przypisane do Twojego konta w aplikacji.' ),
 			array( 'Jakie formy płatności akceptujecie?', 'Płacisz online kartą, BLIK-iem lub szybkim przelewem. Potwierdzenie i paragon dostajesz na e-mail.' ),
@@ -419,10 +419,10 @@ add_shortcode( 'kbm_app', function ( $atts ) {
 	$atts = shortcode_atts( array( 'variant' => 'band' ), $atts );
 	$note = '<p class="kbm-app__note"><strong>Ważne:</strong> po zainstalowaniu aplikacji eFitness wybierz z listy klub <strong>KB Motion</strong>.</p>';
 	if ( 'compact' === $atts['variant'] ) {
-		return '<div class="kbm-app kbm-app--compact"><p class="kbm-app__lead"><strong>Bez aplikacji nie wejdziesz do klubu.</strong> Drzwi otwierasz kodem QR z aplikacji eFitness, więc zainstaluj ją przed pierwszą wizytą.</p>' . kbm_app_buttons_html() . $note . '</div>';
+		return '<div class="kbm-app kbm-app--compact"><p class="kbm-app__lead"><strong>Zapisy na zajęcia w aplikacji.</strong> W aplikacji eFitness zapisujesz się na zajęcia i sprawdzasz swój karnet.</p>' . kbm_app_buttons_html() . $note . '</div>';
 	}
-	return '<div class="kbm-app kbm-reveal"><div class="kbm-app__txt"><p class="kbm-eyebrow">Aplikacja klubowa</p><h2>Bez aplikacji nie wejdziesz do klubu</h2>'
-		. '<p>Drzwi studia otwierasz kodem QR z aplikacji klubowej eFitness, na miejscu nie ma recepcji. W aplikacji zapisujesz się też na zajęcia i sprawdzasz swój karnet. Zainstaluj ją, zanim przyjdziesz.</p>'
+	return '<div class="kbm-app kbm-reveal"><div class="kbm-app__txt"><p class="kbm-eyebrow">Aplikacja klubowa</p><h2>Zapisy na zajęcia w aplikacji</h2>'
+		. '<p>W aplikacji klubowej eFitness zapisujesz się na zajęcia grupowe i sprawdzasz swój karnet.</p>'
 		. '<ol class="kbm-app__steps"><li><b>1</b><span>Pobierz aplikację eFitness</span></li><li><b>2</b><span>Z listy klubów wybierz <strong>KB Motion</strong></span></li><li><b>3</b><span>Zaloguj się danymi (e-mail i hasło), które ustawiasz przy zakupie karnetu</span></li></ol></div>'
 		. '<div class="kbm-app__side">' . kbm_app_buttons_html() . '<p class="kbm-app__hint">iPhone: App Store · Android: Google Play</p></div></div>';
 } );

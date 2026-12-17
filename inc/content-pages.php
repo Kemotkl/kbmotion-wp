@@ -52,7 +52,7 @@ function kbm_pages_content() {
 		'{{img:hero}}',
 		'Wrocław · ul. Nyska 61A',
 		'<em>Kameralna</em> siłownia i studio treningu personalnego we Wrocławiu',
-		'250 m² bez tłumów, profesjonalni trenerzy i wejście przez aplikację codziennie od 6:00 do 23:00.',
+		'250 m² bez tłumów i profesjonalni trenerzy. Otwarte codziennie od 6:00 do 23:00.',
 		kbm_cta_html( 'Kup karnet', 'Umów trening' ),
 		'<span>Darmowe pierwsze wejście</span><span>Treningi personalne od 150 zł</span><span>Otwarte codziennie 6–23</span>'
 	);
@@ -75,7 +75,7 @@ function kbm_pages_content() {
 		. kbm_html( '<div class="kbm-features">'
 			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">01</span><h3>Profesjonalna kadra</h3><p>Trenerzy personalni, którzy uczą świadomego ruchu, pilnują techniki i układają plan pod Ciebie.</p></div>'
 			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">02</span><h3>Strefa siłowa i sala fitness</h3><p>Sprzęt najwyższej klasy w kameralnej przestrzeni. Zawsze znajdziesz wolne stanowisko.</p></div>'
-			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">03</span><h3>Wejście przez aplikację</h3><p>Kod QR zamiast karty, zapisy na zajęcia i karnety w telefonie. Wchodzisz, kiedy chcesz, od 6:00 do 23:00.</p></div>'
+			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">03</span><h3>Zapisy w aplikacji</h3><p>Zapisy na zajęcia i karnet w telefonie, w aplikacji klubowej eFitness. Trenujesz, kiedy chcesz, od 6:00 do 23:00.</p></div>'
 			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">04</span><h3>Prywatność i spokój</h3><p>Elegancja zamiast zgiełku. Skupiasz się na treningu, nie na tłumie dookoła.</p></div>'
 			. '</div>' )
 	);
@@ -94,7 +94,7 @@ function kbm_pages_content() {
 	$home .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście albo trening z dzieckiem', 'Nie potrzebujesz karnetu. Wybierasz, płacisz online i przychodzisz na Nyską 61A.' ) . kbm_sc( '[kbm_quick_buy]' ), '' );
 	$home .= kbm_section(
 		kbm_head( 'Jak zacząć', 'Trzy kroki do pierwszego treningu', '', true )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Wybierz</h3><p>Karnet na siłownię, zajęcia grupowe albo trening z trenerem. Nie wiesz, co wybrać? Zapytaj asystenta w czacie.</p></div><div class="kbm-step kbm-reveal"><h3>Zapłać online</h3><p>BLIK, karta lub szybki przelew. Zajmuje to mniej niż minutę.</p></div><div class="kbm-step kbm-reveal"><h3>Trenuj</h3><p>Aktywujemy karnet i wysyłamy zaproszenie do aplikacji. Wchodzisz na kod QR.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Wybierz</h3><p>Karnet na siłownię, zajęcia grupowe albo trening z trenerem. Nie wiesz, co wybrać? Zapytaj asystenta w czacie.</p></div><div class="kbm-step kbm-reveal"><h3>Zapłać online</h3><p>BLIK, karta lub szybki przelew. Zajmuje to mniej niż minutę.</p></div><div class="kbm-step kbm-reveal"><h3>Trenuj</h3><p>Aktywujemy karnet, zwykle tego samego dnia, i przychodzisz na Nyską 61A.</p></div></div>' ),
 		'is-dark'
 	);
 	$home .= kbm_section(
@@ -121,7 +121,7 @@ function kbm_pages_content() {
 
 	/* ---------------- KARNETY ---------------- */
 	$k  = kbm_section(
-		kbm_head( 'Wybierz karnet i zacznij jeszcze dziś', 'Cennik i karnety KB Motion', 'Kupujesz online w trzech krokach. Po płatności aktywujemy karnet w aplikacji, a do studia wchodzisz na kod QR, codziennie od 6:00 do 23:00.', false, 'h1' )
+		kbm_head( 'Wybierz karnet i zacznij jeszcze dziś', 'Cennik i karnety KB Motion', 'Kupujesz online w trzech krokach. Po płatności aktywujemy karnet i trenujesz codziennie od 6:00 do 23:00.', false, 'h1' )
 		. kbm_sc( '[kbm_pricing cat="karnety"]' ),
 		'is-sand'
 	);
@@ -219,10 +219,10 @@ function kbm_pages_content() {
 		kbm_cta_html( 'Zobacz karnety', 'Umów trening' )
 	);
 	$o .= kbm_section(
-		kbm_html( '<div class="kbm-split"><div><p class="kbm-eyebrow">Nasze credo</p><h2>Świadomy ruch to klucz do zdrowia</h2><p class="kbm-lead">Wierzymy, że świadomy ruch to klucz do trwałego zdrowia, komfortu i pełnej swobody w każdym aspekcie życia.</p><p>Każdy detal wnętrza zaprojektowaliśmy z myślą o estetyce i funkcjonalności: 250 m² przemyślanej przestrzeni, strefa siłowa, sala fitness i wejście przez aplikację mobilną.</p><ul class="kbm-checklist"><li>Kameralna przestrzeń bez tłumów</li><li>Profesjonalna opieka trenerska</li><li>Nowoczesny wstęp przez aplikację (kod QR)</li><li>Otwarte codziennie od 6:00 do 23:00</li></ul></div><div><img src="{{img:studio2}}" alt="Studio KB Motion – strefa siłowa" loading="lazy"></div></div>' )
+		kbm_html( '<div class="kbm-split"><div><p class="kbm-eyebrow">Nasze credo</p><h2>Świadomy ruch to klucz do zdrowia</h2><p class="kbm-lead">Wierzymy, że świadomy ruch to klucz do trwałego zdrowia, komfortu i pełnej swobody w każdym aspekcie życia.</p><p>Każdy detal wnętrza zaprojektowaliśmy z myślą o estetyce i funkcjonalności: 250 m² przemyślanej przestrzeni, strefa siłowa i sala fitness.</p><ul class="kbm-checklist"><li>Kameralna przestrzeń bez tłumów</li><li>Profesjonalna opieka trenerska</li><li>Otwarte codziennie od 6:00 do 23:00</li></ul></div><div><img src="{{img:studio2}}" alt="Studio KB Motion – strefa siłowa" loading="lazy"></div></div>' )
 	);
 	$o .= kbm_section(
-		kbm_html( '<div class="kbm-stats"><div class="kbm-stat"><b>250 m²</b><span>przestrzeni treningowej</span></div><div class="kbm-stat"><b>17 h</b><span>dziennie otwarte, 7 dni w tygodniu</span></div><div class="kbm-stat"><b>QR</b><span>wejście przez aplikację</span></div><div class="kbm-stat"><b>1:1</b><span>pełna uwaga trenera</span></div></div>' ),
+		kbm_html( '<div class="kbm-stats"><div class="kbm-stat"><b>250 m²</b><span>przestrzeni treningowej</span></div><div class="kbm-stat"><b>17 h</b><span>dziennie otwarte, 7 dni w tygodniu</span></div><div class="kbm-stat"><b>1:1</b><span>pełna uwaga trenera</span></div></div>' ),
 		'is-dark'
 	);
 	$o .= kbm_section( kbm_head( 'Zespół', 'Ludzie KB Motion' ) . kbm_sc( '[kbm_trainers limit="8"]' ) );
@@ -240,7 +240,7 @@ function kbm_pages_content() {
 
 	/* ---------------- KONTAKT ---------------- */
 	$c  = kbm_section(
-		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Dyskretna przestrzeń treningowa</p><h1>Kontakt i dojazd: ul. Nyska 61A, Wrocław</h1><p class="kbm-lead">Kameralne studio we Wrocławiu łączące nowoczesny wstęp przez aplikację z dedykowaną opieką trenerską.</p>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<p style="margin-top:20px">Masz szybkie pytanie? <a href="#czat">Zapytaj asystenta</a> – odpowiada od razu.</p></div><div id="formularz"><h2 style="font-size:1.6rem">Zadaj pytanie zespołowi</h2>' ) . kbm_sc( '[kbm_form type="contact"]' ) . kbm_html( '</div></div>' ),
+		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Dyskretna przestrzeń treningowa</p><h1>Kontakt i dojazd: ul. Nyska 61A, Wrocław</h1><p class="kbm-lead">Kameralne studio we Wrocławiu z dedykowaną opieką trenerską, otwarte codziennie od 6:00 do 23:00.</p>' ) . kbm_sc( '[kbm_contact]' ) . kbm_html( '<p style="margin-top:20px">Masz szybkie pytanie? <a href="#czat">Zapytaj asystenta</a> – odpowiada od razu.</p></div><div id="formularz"><h2 style="font-size:1.6rem">Zadaj pytanie zespołowi</h2>' ) . kbm_sc( '[kbm_form type="contact"]' ) . kbm_html( '</div></div>' ),
 		'is-sand'
 	);
 	$c .= kbm_section(
@@ -250,7 +250,7 @@ function kbm_pages_content() {
 	);
 	$c .= kbm_section(
 		kbm_head( 'Wejście', 'Jak wejść do studia' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Otwierasz drzwi kodem QR z aplikacji klubowej, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe: <a href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">odbierz je online</a> (karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł).</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Masz karnet</h3><p>Przychodzisz, kiedy Ci pasuje, codziennie od 6:00 do 23:00. Recepcji nie ma, więc nie czekasz w kolejce.</p></div><div class="kbm-step kbm-reveal"><h3>Nie masz karnetu</h3><p>Kup <a href="/karnety/">karnet albo wejście jednorazowe</a> online. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe: <a href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">odbierz je online</a> (karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł).</p></div><div class="kbm-step kbm-reveal"><h3>Drzwi się nie otwierają</h3><p>Zajrzyj do <a href="/instrukcja/">instrukcji wejścia</a>: zamówisz tam jednorazowy kod albo zadzwonisz do nas.</p></div></div>' ),
 		'is-sand'
 	);
 	$c .= kbm_section( kbm_sc( '[kbm_app]' ) );
@@ -260,7 +260,6 @@ function kbm_pages_content() {
 	$in  = kbm_section(
 		kbm_html( '<div class="kbm-entry">'
 			. '<header class="kbm-entry__head"><p class="kbm-eyebrow">ul. Nyska 61A · 6:00–23:00</p><h1>Instrukcja wejścia</h1></header>'
-			. '<div class="kbm-entry__pass"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm2 2h2v2h-2zm-6 2h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/></svg><div><h2>Masz aktywny karnet?</h2><p>Wejdź do studia kodem QR z aplikacji klubowej.</p></div></div>'
 			. '<h2 class="kbm-entry__title">Drzwi są zamknięte?</h2><p class="kbm-entry__sub">Masz dwie możliwości:</p>'
 			. '<ol class="kbm-entry__opts">'
 			. '<li class="kbm-entry__opt is-gold"><span class="kbm-entry__num" aria-hidden="true">1</span><h3>Zamów jednorazową wejściówkę</h3><p>Kup wejściówkę na stronie, a otrzymasz jednorazowy kod dostępu do studia.</p><a class="kbm-btn kbm-btn--gold kbm-entry__cta" href="#wejsciowka"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5zm6 0v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2z"/></svg>Zamów wejściówkę</a></li>'

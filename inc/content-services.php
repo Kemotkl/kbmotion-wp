@@ -45,13 +45,13 @@ function kbm_service_pages() {
 		'{{img:g_dumbbells}}',
 		'Siłownia Wrocław Krzyki · ul. Nyska 61A',
 		'Siłownia na Krzykach <em>bez tłumów i bez recepcji</em>',
-		'Szukasz siłowni na Tarnogaju, Hubach albo na Gaju, na której nie czekasz na wolny sprzęt? KB Motion to kameralna siłownia czynna codziennie od 6:00 do 23:00. Wchodzisz kodem z aplikacji, bez recepcji i bez karty klubowej.',
+		'Szukasz siłowni na Tarnogaju, Hubach albo na Gaju, na której nie czekasz na wolny sprzęt? KB Motion to kameralna siłownia czynna codziennie od 6:00 do 23:00. Bez recepcji i bez kolejek.',
 		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="#karnety-silownia">Zobacz karnety</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Darmowe pierwsze wejście</a></div>',
 		'<span>Codziennie 6:00–23:00</span><span>Karnet od 369 zł / mies.</span><span>Wejście jednorazowe 49 zł</span>'
 	);
 	$s .= kbm_section(
 		kbm_head( 'Bez kolejki do recepcji', 'Jak działa wejście bez recepcji' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Kupujesz karnet online</h3><p>Płacisz kartą albo BLIK-iem. Potwierdzenie przychodzi na e-mail.</p></div><div class="kbm-step kbm-reveal"><h3>Aktywujemy aplikację</h3><p>Zwykle tego samego dnia dostajesz dostęp w aplikacji klubowej.</p></div><div class="kbm-step kbm-reveal"><h3>Wchodzisz kodem</h3><p>Przy drzwiach pokazujesz kod QR z telefonu i jesteś w środku. Gdyby coś nie zadziałało, pomoże <a href="/instrukcja/">instrukcja wejścia</a>.</p></div></div>'
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Kupujesz karnet online</h3><p>Płacisz kartą albo BLIK-iem. Potwierdzenie przychodzi na e-mail.</p></div><div class="kbm-step kbm-reveal"><h3>Aktywujemy karnet</h3><p>Zwykle tego samego dnia Twój karnet jest aktywny.</p></div><div class="kbm-step kbm-reveal"><h3>Trenujesz</h3><p>Przychodzisz na Nyską 61A, kiedy Ci pasuje, codziennie od 6:00 do 23:00. Gdyby coś nie zadziałało, pomoże <a href="/instrukcja/">instrukcja wejścia</a>.</p></div></div>'
 			. '<p class="kbm-lead" style="margin-top:28px">Studio jest otwarte codziennie od 6:00 do 23:00, także w weekendy: rano zdążysz przed pracą, a wieczorem po wszystkich obowiązkach.</p>' ),
 		'is-sand'
 	);
@@ -77,7 +77,7 @@ function kbm_service_pages() {
 	$s .= kbm_section( kbm_head( 'FAQ', 'Pytania o siłownię' ) . kbm_sc( '[kbm_faq set="silownia"]' ), 'is-sand' );
 	$s .= kbm_section( kbm_head( 'Zobacz też', 'Inne sposoby na trening w KB Motion' ) . kbm_html( kbm_service_links( 'silownia-wroclaw' ) ) );
 	$s .= kbm_section( kbm_sc( '[kbm_app]' ) );
-	$p['silownia-wroclaw'] = array( 'Siłownia Wrocław Krzyki', $s, 'page-landing', 'Siłownia na Tarnogaju bez tłumu i bez recepcji: wchodzisz kodem z aplikacji codziennie 6–23. Strefa siłowa, sala fitness. Karnet od 369 zł.', 'Siłownia Wrocław Krzyki, Nyska 61A – czynna 6–23 | KB Motion' );
+	$p['silownia-wroclaw'] = array( 'Siłownia Wrocław Krzyki', $s, 'page-landing', 'Siłownia na Tarnogaju bez tłumu i bez recepcji: otwarte codziennie 6–23. Strefa siłowa, sala fitness. Karnet od 369 zł.', 'Siłownia Wrocław Krzyki, Nyska 61A – czynna 6–23 | KB Motion' );
 
 	/* ---------------- ZAJĘCIA GRUPOWE ---------------- */
 	$z  = kbm_section( kbm_sc( '[kbm_free_entry h1="1"]' ) );
@@ -152,7 +152,7 @@ function kbm_service_pages() {
 	);
 	$k .= kbm_section(
 		kbm_head( 'Dlaczego KB Motion', 'Dlaczego kobiety wybierają nasze studio' )
-		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><h3>Bez tłumu</h3><p>250 m² zamiast hali na setki osób. Nikt nie stoi Ci nad głową przy sprzęcie.</p></div><div class="kbm-feature kbm-reveal"><h3>Bez recepcji</h3><p>Wchodzisz kodem z aplikacji, kiedy Ci pasuje, codziennie od 6:00 do 23:00.</p></div><div class="kbm-feature kbm-reveal"><h3>Trenerka lub trener</h3><p>Sama wybierasz, z kim trenujesz. W zespole są trenerki i trenerzy z różnym doświadczeniem.</p></div><div class="kbm-feature kbm-reveal"><h3>Twoje tempo</h3><p>Plan zaczyna się od tego, gdzie jesteś dziś, a nie od tego, co robi osoba obok.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><h3>Bez tłumu</h3><p>250 m² zamiast hali na setki osób. Nikt nie stoi Ci nad głową przy sprzęcie.</p></div><div class="kbm-feature kbm-reveal"><h3>Bez recepcji</h3><p>Przychodzisz, kiedy Ci pasuje, codziennie od 6:00 do 23:00.</p></div><div class="kbm-feature kbm-reveal"><h3>Trenerka lub trener</h3><p>Sama wybierasz, z kim trenujesz. W zespole są trenerki i trenerzy z różnym doświadczeniem.</p></div><div class="kbm-feature kbm-reveal"><h3>Twoje tempo</h3><p>Plan zaczyna się od tego, gdzie jesteś dziś, a nie od tego, co robi osoba obok.</p></div></div>' ),
 		'is-sand'
 	);
 	$k .= kbm_section(

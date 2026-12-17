@@ -64,7 +64,7 @@ function kbm_ag_gym_info() {
 		'phones'         => $phones,
 		'website'        => home_url( '/' ),
 		'instagram'      => kbm_opt( 'instagram' ),
-		'entry'          => 'Nie ma recepcji. Do studia wchodzi się kodem QR z aplikacji klubowej eFitness (wybierz klub KB Motion). Instrukcja wejścia: ' . kbm_url( 'instrukcja' ),
+		'entry'          => 'Nie ma recepcji. Instrukcja wejścia: ' . kbm_url( 'instrukcja' ),
 		'app'            => array( 'ios' => $app['ios'], 'android' => $app['android'] ),
 		'first_visit'    => array(
 			'free_entry'          => 'Pierwsze jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbiera się je online w eFitness (karnet „Siłownia” albo „Zajęcia grupowe” za 0 zł).',
@@ -297,7 +297,7 @@ function kbm_mcp_tools() {
 		array(
 			'name'        => 'get_gym_info',
 			'title'       => 'KB Motion: informacje o studiu',
-			'description' => 'Get KB Motion gym facts: address in Wrocław, opening hours, phone numbers, e-mail, how entry works (QR code in the eFitness app, no reception), the free first visit and free consultation, and links to key pages. Content is in Polish.',
+			'description' => 'Get KB Motion gym facts: address in Wrocław, opening hours, phone numbers, e-mail, how entry works (no reception), the free first visit and free consultation, and links to key pages. Content is in Polish.',
 			'inputSchema' => array( 'type' => 'object', 'properties' => new stdClass(), 'additionalProperties' => false ),
 			'annotations' => $ro,
 		),
@@ -514,7 +514,7 @@ function kbm_ag_skill_md() {
 		. "## Rules\n\n"
 		. "- Quote prices exactly as the tools return them; never estimate or invent prices, hours or services. If something is unknown (e.g. parking, a trainer's free slots), say so and give the contact details.\n"
 		. "- Opening hours are 06:00–23:00 every day. Never claim round-the-clock access.\n"
-		. "- There is no reception: members enter with a QR code from the eFitness club app (choose the club KB Motion). Entry instructions: " . kbm_url( 'instrukcja' ) . "\n"
+		. "- There is no reception. Entry instructions: " . kbm_url( 'instrukcja' ) . "\n"
 		. "- The first single visit (gym or group class) is free and is claimed online in eFitness: " . kbm_free_entry_url() . ". An in-studio consultation with a trainer is free; consultation plus a first training session costs 99 PLN: " . kbm_url( 'trening-probny' ) . "\n"
 		. "- Personal training requires an active membership (cheapest: \"Siłownia z trenerem\").\n"
 		. "- Purchases, bookings and contact forms are done by the user on the website. Give links: memberships " . kbm_url( 'karnety' ) . ", personal training " . kbm_url( 'treningi-personalne' ) . ", trainers " . kbm_url( 'trenerzy' ) . ", schedule " . kbm_url( 'grafik-zajec' ) . ", contact " . kbm_url( 'kontakt' ) . "\n"
@@ -664,7 +664,7 @@ function kbm_ag_ai_catalog() {
 
 function kbm_ag_llms_txt() {
 	$md  = "# KB Motion\n\n";
-	$md .= '> Siłownia i kameralne studio treningu personalnego we Wrocławiu, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Otwarte ' . kbm_opt( 'hours' ) . ". 250 m², strefa siłowa i sala fitness, treningi personalne, mini grupy 3–4 osoby, zajęcia grupowe, bufet. Wejście kodem QR z aplikacji eFitness (bez recepcji). Pierwsze wejście jest darmowe, konsultacja stacjonarna z trenerem jest bezpłatna.\n\n";
+	$md .= '> Siłownia i kameralne studio treningu personalnego we Wrocławiu, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Otwarte ' . kbm_opt( 'hours' ) . ". 250 m², strefa siłowa i sala fitness, treningi personalne, mini grupy 3–4 osoby, zajęcia grupowe, bufet. Bez recepcji. Pierwsze wejście jest darmowe, konsultacja stacjonarna z trenerem jest bezpłatna.\n\n";
 	$md .= "Każdą stronę można pobrać jako Markdown nagłówkiem `Accept: text/markdown`. Aktualne ceny i dane: serwer MCP " . home_url( '/mcp' ) . ' (tylko odczyt, bez logowania) i wyszukiwarka ' . home_url( '/.well-known/search?q={query}' ) . ".\n\n";
 	$md .= "## Oferta\n\n";
 	foreach ( kbm_ag_pages() as $slug => $p ) {

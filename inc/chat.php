@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 function kbm_knowledge() {
 	$k   = array();
-	$k[] = 'STUDIO: KB Motion – siłownia i studio treningu personalnego, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Powierzchnia 250 m², strefa siłowa i sala fitness. Godziny: ' . kbm_opt( 'hours' ) . '. E-mail: ' . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? '. Telefon: ' . kbm_opt( 'phone' ) : '' ) . '. Recepcji nie ma: z karnetem wchodzi się kodem QR z aplikacji klubowej. Gdy drzwi się nie otwierają albo ktoś nie ma karnetu, instrukcja wejścia (jednorazowy kod, telefon do obsługi) jest na ' . kbm_url( 'instrukcja' ) . '.';
+	$k[] = 'STUDIO: KB Motion – siłownia i studio treningu personalnego, ' . kbm_opt( 'street' ) . ', ' . kbm_opt( 'postcode' ) . ' ' . kbm_opt( 'city' ) . '. Powierzchnia 250 m², strefa siłowa i sala fitness. Godziny: ' . kbm_opt( 'hours' ) . '. E-mail: ' . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? '. Telefon: ' . kbm_opt( 'phone' ) : '' ) . '. Recepcji nie ma. Nie mów, że wchodzi się przez aplikację ani kodem QR. Gdy drzwi się nie otwierają albo ktoś nie ma karnetu, instrukcja wejścia (jednorazowy kod, telefon do obsługi) jest na ' . kbm_url( 'instrukcja' ) . '.';
 	if ( kbm_phones() ) {
 		$tel = array();
 		foreach ( kbm_phones() as $ph ) {
@@ -19,7 +19,7 @@ function kbm_knowledge() {
 	}
 	$k[] = 'MINI GRUPY: treningi w mini grupach 3–4 osobowych prowadzi trener klubowy, 75 zł za trening od osoby (trening personalny 1:1 kosztuje 150–200 zł). Można przyjść ze znajomymi, a kto nie ma grupy, temu klub zbierze grupę, w której poczuje się komfortowo. Zapis: formularz ' . kbm_mini_signup_url() . ' albo telefon do klubu.';
 	$al  = kbm_app_links();
-	$k[] = 'APLIKACJA KLUBOWA: bez aplikacji nie da się wejść do klubu (drzwi otwiera kod QR z aplikacji, nie ma recepcji), więc zawsze przypominaj o instalacji przed pierwszą wizytą. Klub korzysta z aplikacji eFitness (iPhone: ' . $al['ios'] . ', Android: ' . $al['android'] . '). Po instalacji trzeba wybrać z listy klub KB Motion i zalogować się danymi (e-mail i hasło), które klient ustawia przy zakupie karnetu w systemie eFitness. W aplikacji jest kod QR do wejścia, zapisy na zajęcia i karnet.';
+	$k[] = 'APLIKACJA KLUBOWA: w aplikacji zapisuje się na zajęcia grupowe i sprawdza karnet. Klub korzysta z aplikacji eFitness (iPhone: ' . $al['ios'] . ', Android: ' . $al['android'] . '). Po instalacji trzeba wybrać z listy klub KB Motion i zalogować się danymi (e-mail i hasło), które klient ustawia przy zakupie karnetu w systemie eFitness. W aplikacji są zapisy na zajęcia i karnet.';
 	$k[] = 'ZAKUP: karnety, treningi i bufet kupuje się online na stronie (płatność kartą, BLIK, szybkim przelewem). Po zakupie karnetu obsługa aktywuje go w systemie klubowym i wysyła zaproszenie do aplikacji.';
 
 	if ( function_exists( 'wc_get_products' ) ) {
