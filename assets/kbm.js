@@ -323,3 +323,18 @@ document.addEventListener('DOMContentLoaded', function () {
 	document.querySelectorAll('.kbm-class__badge').forEach(function (b) { b.remove(); });
 	document.querySelectorAll('.kbm-class.is-now,.kbm-class.is-soon').forEach(function (c) { c.classList.remove('is-now', 'is-soon'); });
 })();
+
+/* Wejściówka card: gym / group class choice updates price and description (Tomasz 17.12.2026). */
+(function () {
+	document.querySelectorAll('[data-kbm-entry]').forEach(function (card) {
+		var price = card.querySelector('[data-kbm-price]'), desc = card.querySelector('[data-kbm-desc]');
+		card.addEventListener('change', function (e) {
+			var r = e.target;
+			if (!r || r.type !== 'radio' || !r.checked) { return; }
+			var small = price.querySelector('small');
+			price.innerHTML = r.getAttribute('data-price');
+			if (small) { price.appendChild(small); }
+			desc.textContent = r.getAttribute('data-desc');
+		});
+	});
+})();

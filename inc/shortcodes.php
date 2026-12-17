@@ -593,28 +593,57 @@ add_shortcode( 'kbm_quick_buy', function () {
 	$checkout = wc_get_checkout_url();
 	$cards    = array();
 	$single   = wc_get_product( kbm_find_post( 'wejscie-jednorazowe', 'product' ) );
+	$entry    = '';
 	if ( $single && $single->is_type( 'variable' ) && $single->is_purchasable() ) {
+		/* One "Wejściówka" card with a gym / group class choice (Tomasz 17.12.2026). */
 		$copy = array(
-			'Siłownia'        => array( 'Wejście na siłownię', 'Jeden trening w strefie siłowej i na sali fitness, codziennie 6:00–23:00.', 'Kup wejście na siłownię' ),
-			'Zajęcia grupowe' => array( 'Wejście na zajęcia grupowe', 'Jedne zajęcia w mini grupie. Miejsce rezerwujesz w aplikacji klubowej.', 'Kup wejście na zajęcia' ),
+			'Siłownia'        => array( 'Siłownia', 'Jeden trening w strefie siłowej i na sali fitness, codziennie 6:00–23:00.' ),
+			'Zajęcia grupowe' => array( 'Zajęcia grupowe', 'Jedne zajęcia w mini grupie. Miejsce rezerwujesz w aplikacji klubowej.' ),
 		);
+		$opts = array();
 		foreach ( $single->get_available_variations( 'objects' ) as $v ) {
 			$attrs = $v->get_variation_attributes();
 			$val   = (string) reset( $attrs );
-			if ( ! isset( $copy[ $val ] ) || ! $v->is_purchasable() ) {
-				continue;
+			if ( isset( $copy[ $val ] ) && $v->is_purchasable() ) {
+				$opts[ $val ] = array( $v, $attrs );
 			}
-			$cards[] = array( $copy[ $val ][0], wc_get_price_to_display( $v ), 'za wejście', $copy[ $val ][1], $copy[ $val ][2], add_query_arg( array_merge( array( 'add-to-cart' => $single->get_id(), 'variation_id' => $v->get_id() ), array_map( 'rawurlencode', $attrs ) ), $checkout ), '' );
+		}
+		$opts = array_filter( array_merge( array_fill_keys( array_keys( $copy ), null ), $opts ) );
+		if ( $opts ) {
+			$first = true;
+			$radios = '';
+			$price0 = '';
+			$desc0  = '';
+			foreach ( $opts as $val => $o ) {
+				$price = wp_kses_post( wc_price( wc_get_price_to_display( $o[0] ), array( 'decimals' => 0 ) ) );
+				if ( $first ) {
+					$price0 = $price;
+					$desc0  = $copy[ $val ][1];
+				}
+				$radios .= '<label class="kbm-quick__opt"><input type="radio" name="' . esc_attr( (string) key( $o[1] ) ) . '" value="' . esc_attr( $val ) . '"' . ( $first ? ' checked' : '' )
+					. ' data-price="' . esc_attr( $price ) . '" data-desc="' . esc_attr( $copy[ $val ][1] ) . '">'
+					. '<span>' . esc_html( $copy[ $val ][0] ) . ' <b>' . $price . '</b></span></label>';
+				$first = false;
+			}
+			$entry = '<article class="kbm-quick__card kbm-quick__card--entry" role="listitem" data-kbm-entry>'
+				. '<h3 class="kbm-quick__name">Wejściówka</h3>'
+				. '<form class="kbm-quick__form" method="get" action="' . esc_url( $checkout ) . '">'
+				. '<input type="hidden" name="add-to-cart" value="' . esc_attr( $single->get_id() ) . '">'
+				. '<fieldset class="kbm-quick__opts"><legend>Wybierz, na co wchodzisz</legend>' . $radios . '</fieldset>'
+				. '<p class="kbm-quick__price" data-kbm-price>' . $price0 . '<small> za wejście</small></p>'
+				. '<p class="kbm-quick__desc" data-kbm-desc>' . esc_html( $desc0 ) . '</p>'
+				. '<button type="submit" class="kbm-btn kbm-btn--gold kbm-quick__cta">Kup wejściówkę</button>'
+				. '</form></article>';
 		}
 	}
 	$kid = wc_get_product( kbm_find_post( 'trening-rodzic-z-dzieckiem', 'product' ) );
 	if ( $kid && $kid->is_purchasable() ) {
 		$cards[] = array( 'Trening rodzic + dziecko', wc_get_price_to_display( $kid ), 'za wspólny trening', 'Trening personalny dla rodzica i dziecka w wieku 7–15 lat. Trenera dobiera klub.', 'Kup trening z dzieckiem', add_query_arg( 'add-to-cart', $kid->get_id(), $checkout ), 'Rodzic i dziecko na jednej wejściówce' );
 	}
-	if ( ! $cards ) {
+	if ( ! $cards && ! $entry ) {
 		return '';
 	}
-	$h = '<div class="kbm-quick" role="list">';
+	$h = '<div class="kbm-quick" role="list">' . $entry;
 	foreach ( $cards as $c ) {
 		$h .= '<article class="kbm-quick__card" role="listitem">'
 			. ( $c[6] ? '<span class="kbm-quick__tag">' . esc_html( $c[6] ) . '</span>' : '' )
