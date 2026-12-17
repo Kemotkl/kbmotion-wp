@@ -328,14 +328,16 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
 	document.querySelectorAll('[data-kbm-entry]').forEach(function (card) {
 		var price = card.querySelector('[data-kbm-price]'), desc = card.querySelector('[data-kbm-desc]'), buy = card.querySelector('[data-kbm-buy]');
-		card.addEventListener('change', function (e) {
-			var r = e.target;
+		function sync(r) {
 			if (!r || r.type !== 'radio' || !r.checked) { return; }
 			var small = price.querySelector('small');
 			price.innerHTML = r.getAttribute('data-price');
 			if (small) { price.appendChild(small); }
 			desc.textContent = r.getAttribute('data-desc');
 			buy.setAttribute('href', r.getAttribute('data-href'));
-		});
+		}
+		card.addEventListener('change', function (e) { sync(e.target); });
+		window.addEventListener('pageshow', function () { sync(card.querySelector('input[type=radio]:checked')); });
+		sync(card.querySelector('input[type=radio]:checked'));
 	});
 })();
