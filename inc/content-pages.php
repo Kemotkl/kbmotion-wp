@@ -57,6 +57,7 @@ function kbm_pages_content() {
 		'<span>Darmowe pierwsze wejście</span><span>Treningi personalne od 150 zł</span><span>Otwarte codziennie 6–23</span>'
 	);
 	$home .= kbm_html( '<div class="kbm-strip alignfull" aria-hidden="true"><div class="kbm-strip__track"><span>Trening personalny</span><span>Redukcja tkanki tłuszczowej</span><span>Przygotowanie motoryczne</span><span>Siła i sylwetka</span><span>Zdrowy kręgosłup</span><span>Zajęcia grupowe</span><span>Trening personalny</span><span>Redukcja tkanki tłuszczowej</span><span>Przygotowanie motoryczne</span><span>Siła i sylwetka</span><span>Zdrowy kręgosłup</span><span>Zajęcia grupowe</span></div></div>' );
+	$home .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście albo trening z dzieckiem', 'Nie potrzebujesz karnetu. Wybierasz, płacisz online i przychodzisz na Nyską 61A.' ) . kbm_sc( '[kbm_quick_buy]' ), 'is-sand' );
 	$home .= kbm_section(
 		kbm_sc( '[kbm_free_entry]' ),
 		'is-sand'
@@ -122,6 +123,7 @@ function kbm_pages_content() {
 		. kbm_sc( '[kbm_pricing cat="karnety"]' ),
 		'is-sand'
 	);
+	$k .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście albo trening z dzieckiem' ) . kbm_sc( '[kbm_quick_buy]' ) );
 	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
 	$k .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$k .= kbm_section(

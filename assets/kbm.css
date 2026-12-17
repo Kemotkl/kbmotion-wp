@@ -443,3 +443,15 @@ a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-al
 .kbm-class.is-soon .kbm-class__time{color:#a58a55}
 .kbm-class.is-soon .kbm-class__name{color:#d6d0c6}
 .kbm-class.is-soon .kbm-class__meta{color:#8f897f}
+
+/* Quick buy without a membership (1.0.125) */
+.kbm-quick{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.kbm-quick__card{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px 22px;border-radius:var(--kbm-radius);background:#fff;border:1px solid #e7e1d6;color:var(--kbm-text);box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
+.kbm-quick__tag{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.35em .8em;border-radius:999px;background:var(--kbm-ink);color:var(--kbm-gold-2)}
+.kbm-quick__name{margin:0;font-size:1.25rem;line-height:1.15}
+.kbm-quick__price{margin:0;font-size:2rem;font-weight:800;line-height:1.1}
+.kbm-quick__price small{font-size:.85rem;font-weight:600;color:#7b756b}
+.kbm-quick__desc{margin:0 0 6px;color:#5d584f;line-height:1.5;flex:1}
+.kbm-quick__cta{justify-content:center;text-align:center;width:100%;box-sizing:border-box;white-space:normal}
+.kbm-quick__note{margin:14px 0 0;font-size:.9rem;color:#7b756b}
+.is-dark .kbm-quick__note{color:#bdb7ad}

@@ -80,8 +80,8 @@ function kbm_is_efitness_product( $pid ) {
 	if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
 		$pid = (int) wp_get_post_parent_id( $pid );
 	}
-	if ( $pid && kbm_single_entry_bypass() && $pid === (int) kbm_find_post( 'wejscie-jednorazowe', 'product' ) ) {
-		return false; // hidden direct link: single entry bought on the site (Tomasz 14.12.2026).
+	if ( $pid && 'wejscie-jednorazowe' === get_post_field( 'post_name', $pid ) ) {
+		return false; // single entry is bought on the site again, publicly (Tomasz 17.12.2026); memberships stay in eFitness.
 	}
 	return $pid && has_term( 'karnety', 'product_cat', $pid );
 }

@@ -17,7 +17,7 @@ function kbm_faq_data() {
 		'treningi' => array(
 			array( 'Jak zacząć współpracę z trenerem?', 'Masz dwie możliwości. Konsultacja stacjonarna z trenerem w studiu jest bezpłatna. Konsultacja razem z pierwszym treningiem wdrożeniowym (ok. 70 minut) kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł: poznamy Twoje cele, sprawdzimy technikę i ułożymy plan.' ),
 			array( 'Ile kosztuje trening personalny?', 'Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł. Kolejne treningi zależą od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Ula, Gustaw) lub 150 zł (Agata Szewczuk, Aleksander, Paweł). Pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Trening personalny dla dwóch osób kosztuje 250 zł, a pakiet 10 treningów dla dwóch osób 2500 zł. Wspólny trening rodzica z dzieckiem (7–15 lat) kosztuje 200 zł.' ),
-			array( 'Czy mogę trenować razem z dzieckiem?', 'Tak. Trening rodzic + dziecko jest dla dzieci w wieku od 7 do 15 lat i kosztuje 200 zł za wspólny trening. Wchodzicie razem na jednym karnecie rodzica, a na pierwszy trening możecie przyjść bez karnetu. Trenera dobiera klub, dopasowując go do wieku dziecka i Waszego celu.' ),
+			array( 'Czy mogę trenować razem z dzieckiem?', 'Tak. Trening rodzic + dziecko jest dla dzieci w wieku od 7 do 15 lat i kosztuje 200 zł za wspólny trening. Wchodzicie razem na jednej wejściówce, a na pierwszy trening możecie przyjść bez karnetu. Trenera dobiera klub, dopasowując go do wieku dziecka i Waszego celu.' ),
 			array( 'Czy do treningów personalnych potrzebuję karnetu?', 'Tak, do treningów i pakietów potrzebny jest aktywny karnet na wejście do studia. Najkorzystniejszy jest karnet Siłownia z trenerem (219 zł/mies.) albo Siłownia 4 wejścia w miesiącu (149 zł). Przy treningu rodzic + dziecko wystarczy jeden karnet rodzica, a pierwszy trening odbywa się bez karnetu.' ),
 			array( 'Czy mogę wybrać konkretnego trenera?', 'Tak. Przy pojedynczym treningu wybierasz trenera przy zakupie albo w formularzu rezerwacji, gdzie przy każdym nazwisku widać cenę. W pakiecie 10 treningów trenera dobiera klub.' ),
 			array( 'Jak odwołać trening?', 'Trening można odwołać lub przełożyć najpóźniej 24 godziny przed jego rozpoczęciem. Później trening może zostać uznany za zrealizowany.' ),
@@ -583,3 +583,46 @@ add_shortcode( 'kbm_mini', function () {
 		. $tel . '</div></div>';
 } );
 
+
+
+/* Quick buy without a membership (Tomasz 17.12.2026): single entry to the gym or a group class and the parent + child training, one tap to checkout. */
+add_shortcode( 'kbm_quick_buy', function () {
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return '';
+	}
+	$checkout = wc_get_checkout_url();
+	$cards    = array();
+	$single   = wc_get_product( kbm_find_post( 'wejscie-jednorazowe', 'product' ) );
+	if ( $single && $single->is_type( 'variable' ) && $single->is_purchasable() ) {
+		$copy = array(
+			'Siłownia'        => array( 'Wejście na siłownię', 'Jeden trening w strefie siłowej i na sali fitness, codziennie 6:00–23:00.', 'Kup wejście na siłownię' ),
+			'Zajęcia grupowe' => array( 'Wejście na zajęcia grupowe', 'Jedne zajęcia w mini grupie. Miejsce rezerwujesz w aplikacji klubowej.', 'Kup wejście na zajęcia' ),
+		);
+		foreach ( $single->get_available_variations( 'objects' ) as $v ) {
+			$attrs = $v->get_variation_attributes();
+			$val   = (string) reset( $attrs );
+			if ( ! isset( $copy[ $val ] ) || ! $v->is_purchasable() ) {
+				continue;
+			}
+			$cards[] = array( $copy[ $val ][0], wc_get_price_to_display( $v ), 'za wejście', $copy[ $val ][1], $copy[ $val ][2], add_query_arg( array_merge( array( 'add-to-cart' => $single->get_id(), 'variation_id' => $v->get_id() ), array_map( 'rawurlencode', $attrs ) ), $checkout ), '' );
+		}
+	}
+	$kid = wc_get_product( kbm_find_post( 'trening-rodzic-z-dzieckiem', 'product' ) );
+	if ( $kid && $kid->is_purchasable() ) {
+		$cards[] = array( 'Trening rodzic + dziecko', wc_get_price_to_display( $kid ), 'za wspólny trening', 'Trening personalny dla rodzica i dziecka w wieku 7–15 lat. Trenera dobiera klub.', 'Kup trening z dzieckiem', add_query_arg( 'add-to-cart', $kid->get_id(), $checkout ), 'Rodzic i dziecko na jednej wejściówce' );
+	}
+	if ( ! $cards ) {
+		return '';
+	}
+	$h = '<div class="kbm-quick" role="list">';
+	foreach ( $cards as $c ) {
+		$h .= '<article class="kbm-quick__card" role="listitem">'
+			. ( $c[6] ? '<span class="kbm-quick__tag">' . esc_html( $c[6] ) . '</span>' : '' )
+			. '<h3 class="kbm-quick__name">' . esc_html( $c[0] ) . '</h3>'
+			. '<p class="kbm-quick__price">' . wp_kses_post( wc_price( $c[1], array( 'decimals' => 0 ) ) ) . '<small> ' . esc_html( $c[2] ) . '</small></p>'
+			. '<p class="kbm-quick__desc">' . esc_html( $c[3] ) . '</p>'
+			. '<a class="kbm-btn kbm-btn--gold kbm-quick__cta" href="' . esc_url( $c[5] ) . '" rel="nofollow">' . esc_html( $c[4] ) . '</a>'
+			. '</article>';
+	}
+	return $h . '</div><p class="kbm-quick__note">Płacisz online kartą lub BLIK-iem. Bez karnetu i bez zobowiązań.</p>';
+} );
