@@ -184,9 +184,7 @@ add_shortcode( 'kbm_trainers', function ( $atts ) {
 			echo '</ul>';
 		}
 		$price = (int) get_post_meta( $id, '_kbm_price', true );
-		if ( 200 === $price ) { // 200 zł trainers show the 10-session package instead of a single session (Tomasz 17.12.2026).
-			echo '<p class="kbm-trainer__price">' . esc_html( KBM_PKG10_PRICE ) . ' zł / pakiet 10 treningów</p>';
-		} elseif ( $price ) {
+		if ( $price ) {
 			echo '<p class="kbm-trainer__price">' . esc_html( $price ) . ' zł / trening</p>';
 		}
 		$ex = get_the_excerpt();
