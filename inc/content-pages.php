@@ -57,10 +57,14 @@ function kbm_pages_content() {
 		'<span>Darmowe pierwsze wejście</span><span>Treningi personalne od 150 zł</span><span>Otwarte codziennie 6–23</span>'
 	);
 	$home .= kbm_html( '<div class="kbm-strip alignfull" aria-hidden="true"><div class="kbm-strip__track"><span>Trening personalny</span><span>Redukcja tkanki tłuszczowej</span><span>Przygotowanie motoryczne</span><span>Siła i sylwetka</span><span>Zdrowy kręgosłup</span><span>Zajęcia grupowe</span><span>Trening personalny</span><span>Redukcja tkanki tłuszczowej</span><span>Przygotowanie motoryczne</span><span>Siła i sylwetka</span><span>Zdrowy kręgosłup</span><span>Zajęcia grupowe</span></div></div>' );
-	$home .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście albo trening z dzieckiem', 'Nie potrzebujesz karnetu. Wybierasz, płacisz online i przychodzisz na Nyską 61A.' ) . kbm_sc( '[kbm_quick_buy]' ), 'is-sand' );
+	/* Order under the hero (Tomasz 17.12.2026): free entry first, then a button + the personal training section; single entries further down. */
 	$home .= kbm_section(
-		kbm_sc( '[kbm_free_entry]' ),
+		kbm_sc( '[kbm_free_entry]' )
+		. kbm_html( '<div class="kbm-pt-jump"><a class="kbm-btn kbm-btn--dark" href="/treningi-personalne/">Trening personalny</a></div>' ),
 		'is-sand'
+	);
+	$home .= kbm_section(
+		kbm_html( '<div class="kbm-split is-reverse"><div class="kbm-reveal"><p class="kbm-eyebrow">Treningi personalne</p><h2>Efekty bez zgadywania</h2><p class="kbm-lead">Redukcja tkanki tłuszczowej, siła, mobilność albo powrót do formy. Zaczynamy od konsultacji i treningu wdrożeniowego, a potem trener prowadzi Cię krok po kroku.</p><ul class="kbm-checklist"><li>Analiza celu, techniki i możliwości</li><li>Plan treningowy dopasowany do Twojego tygodnia</li><li>Bezpieczeństwo także przy kontuzjach</li><li>Pakiet 10 treningów z trenerem klubowym: 1500 zł</li></ul><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zacznij od 99 zł</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja stacjonarna 0 zł</a></div></div><div class="kbm-reveal"><img src="{{img:studio3}}" alt="Trening personalny w KB Motion Wrocław" loading="lazy" width="900" height="1125"></div></div>' )
 	);
 	$home .= kbm_section(
 		kbm_head( 'Oferta', 'Co u nas znajdziesz', 'Siłownia czynna codziennie od 6:00 do 23:00, trening personalny, zajęcia w małych grupach i trening dla biegaczy. Wszystko w jednym kameralnym studiu przy Nyskiej 61A.' )
@@ -87,9 +91,7 @@ function kbm_pages_content() {
 		. kbm_html( '<p style="text-align:center;margin-top:28px"><a class="kbm-link-arrow" href="/karnety/">Pełny cennik i wejścia jednorazowe</a></p>' ),
 		'is-sand'
 	);
-	$home .= kbm_section(
-		kbm_html( '<div class="kbm-split is-reverse"><div class="kbm-reveal"><p class="kbm-eyebrow">Treningi personalne</p><h2>Efekty bez zgadywania</h2><p class="kbm-lead">Redukcja tkanki tłuszczowej, siła, mobilność albo powrót do formy. Zaczynamy od konsultacji i treningu wdrożeniowego, a potem trener prowadzi Cię krok po kroku.</p><ul class="kbm-checklist"><li>Analiza celu, techniki i możliwości</li><li>Plan treningowy dopasowany do Twojego tygodnia</li><li>Bezpieczeństwo także przy kontuzjach</li><li>Pakiet 10 treningów z trenerem klubowym: 1500 zł</li></ul><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zacznij od 99 zł</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja stacjonarna 0 zł</a></div></div><div class="kbm-reveal"><img src="{{img:studio3}}" alt="Trening personalny w KB Motion Wrocław" loading="lazy" width="900" height="1125"></div></div>' )
-	);
+	$home .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście albo trening z dzieckiem', 'Nie potrzebujesz karnetu. Wybierasz, płacisz online i przychodzisz na Nyską 61A.' ) . kbm_sc( '[kbm_quick_buy]' ), '' );
 	$home .= kbm_section(
 		kbm_head( 'Jak zacząć', 'Trzy kroki do pierwszego treningu', '', true )
 		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Wybierz</h3><p>Karnet na siłownię, zajęcia grupowe albo trening z trenerem. Nie wiesz, co wybrać? Zapytaj asystenta w czacie.</p></div><div class="kbm-step kbm-reveal"><h3>Zapłać online</h3><p>BLIK, karta lub szybki przelew. Zajmuje to mniej niż minutę.</p></div><div class="kbm-step kbm-reveal"><h3>Trenuj</h3><p>Aktywujemy karnet i wysyłamy zaproszenie do aplikacji. Wchodzisz na kod QR.</p></div></div>' ),
