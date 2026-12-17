@@ -341,3 +341,16 @@ document.addEventListener('DOMContentLoaded', function () {
 		sync(card.querySelector('input[type=radio]:checked'));
 	});
 })();
+
+/* Main menu drawer (<details>): works without JS; this only adds closing on link tap, Escape and outside tap, and stops the page scrolling behind it. */
+(function () {
+	var d = document.querySelector('.kbm-mnav__drop');
+	if (!d) { return; }
+	var root = document.documentElement;
+	function sync() { if (d.open) { root.classList.add('kbm-menu-open'); } else { root.classList.remove('kbm-menu-open'); } }
+	d.addEventListener('toggle', sync);
+	d.addEventListener('click', function (e) { var a = e.target.closest ? e.target.closest('a') : null; if (a) { d.open = false; sync(); } });
+	document.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.keyCode === 27) && d.open) { d.open = false; sync(); var s = d.querySelector('summary'); if (s) { s.focus(); } } });
+	window.addEventListener('pageshow', function () { d.open = false; sync(); });
+	window.addEventListener('resize', function () { if (window.innerWidth > 1024 && d.open) { d.open = false; sync(); } });
+})();
