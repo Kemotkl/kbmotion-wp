@@ -479,3 +479,4 @@ a.kbm-price__cta{box-sizing:border-box;max-width:100%;white-space:normal;text-al
 .kbm-quick__card{padding:22px 16px}
 .kbm-quick__opt>span{font-size:.84rem;padding:6px 4px}
 }
+.kbm-split img.kbm-img-square{aspect-ratio:1/1;object-fit:contain;background:#0d0d0d}
