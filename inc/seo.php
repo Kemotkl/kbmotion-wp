@@ -391,6 +391,7 @@ function kbm_seo_offer_catalog() {
 		array( 'Trening personalny dla dwóch osób', 250 ),
 		array( 'Pakiet 10 treningów personalnych', 1500 ),
 		array( 'Pakiet 10 treningów personalnych z wybranym trenerem', KBM_PKG10_PRICE ),
+		array( 'Pakiet 10 treningów rodzic + dziecko', 1950 ),
 	);
 	$offers = array();
 	foreach ( $items as $it ) {
