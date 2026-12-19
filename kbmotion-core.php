@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       KB Motion Core
  * Description:       Funkcje strony KB Motion: trenerzy, grafik, opinie, formularze z RODO i antyspamem, AI asystent, SEO (schema ExerciseGym), baner cookies z Consent Mode, integracja WooCommerce (karnety, treningi, bufet) oraz instalator treści.
- * Version:           1.0.148
+ * Version:           1.0.149
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            KB Motion
@@ -17,8 +17,8 @@ if ( defined( 'KBM_VERSION' ) ) {
 	return;
 }
 
-define( 'KBM_VERSION', '1.0.148' );
-define( 'KBM_PKG10_PRICE', 1900 ); // 10 personal training sessions with a chosen 200 zł trainer.
+define( 'KBM_VERSION', '1.0.149' );
+define( 'KBM_PKG10_PRICE', 2000 ); // 10 personal training sessions with a chosen 200 zł trainer.
 define( 'KBM_FILE', __FILE__ );
 define( 'KBM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KBM_URL', plugin_dir_url( __FILE__ ) );

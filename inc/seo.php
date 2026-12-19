@@ -147,7 +147,7 @@ function kbm_gym_schema() {
 		'description'               => 'Kameralne studio treningu personalnego we Wrocławiu: treningi personalne, przygotowanie motoryczne, redukcja tkanki tłuszczowej, siłownia i zajęcia grupowe.',
 		'url'                       => home_url( '/' ),
 		'email'                     => kbm_opt( 'email' ),
-		'priceRange'                => '45–1950 PLN',
+		'priceRange'                => '45–2500 PLN',
 		'currenciesAccepted'        => 'PLN',
 		'paymentAccepted'           => 'Karta, BLIK, przelew',
 		'address'                   => array(
@@ -391,7 +391,7 @@ function kbm_seo_offer_catalog() {
 		array( 'Trening personalny dla dwóch osób', 250 ),
 		array( 'Pakiet 10 treningów personalnych', 1500 ),
 		array( 'Pakiet 10 treningów z wybranym trenerem', KBM_PKG10_PRICE ),
-		array( 'Pakiet 10 treningów rodzic + dziecko', 1950 ),
+		array( 'Pakiet 10 treningów rodzic + dziecko', 2000 ),
 	);
 	$offers = array();
 	foreach ( $items as $it ) {

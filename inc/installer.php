@@ -237,7 +237,7 @@ function kbm_install_woo() {
 	}
 
 	$n = 0;
-	foreach ( array( 'pakiet-10-treningow-z-wybranym-trenerem' ) as $old ) { // retired products (trainer-choice package replaced by one 1900 zł package, Tomasz 17.12.2026)
+	foreach ( array( 'pakiet-10-treningow-z-wybranym-trenerem' ) as $old ) { // retired products (trainer-choice package replaced by one package, Tomasz 17.12.2026)
 		$oid = kbm_find_post( $old, 'product' );
 		if ( $oid && 'draft' !== get_post_status( $oid ) ) {
 			wp_update_post( array( 'ID' => $oid, 'post_status' => 'draft' ) );
