@@ -97,13 +97,17 @@ add_shortcode( 'kbm_pricing', function ( $atts ) {
 			if ( count( $vars ) > 3 ) { // many variants (trainers): one compact dropdown instead of a long list (Tomasz 19.12.2026).
 				$opts = '';
 				$head = '';
+				$base = null; // price is shown above the list, so options only add it when it differs (club trainer 150 zł).
 				foreach ( $vars as $v ) {
 					$attrs = $v->get_variation_attributes();
 					$label = implode( ' · ', array_map( 'wc_clean', array_values( $attrs ) ) );
 					$vunit = $v->get_meta( '_kbm_unit' );
 					$price = wp_kses_post( wc_price( wc_get_price_to_display( $v ), array( 'decimals' => 0 ) ) ) . ( $vunit ? '<small> ' . esc_html( $vunit ) . '</small>' : '' );
 					$plain = wp_strip_all_tags( wc_price( wc_get_price_to_display( $v ), array( 'decimals' => 0 ) ) );
-					$opts .= '<option value="' . (int) $v->get_id() . '" data-attrs="' . esc_attr( wp_json_encode( $attrs ) ) . '" data-price="' . esc_attr( $price ) . '"' . ( $first ? ' selected' : '' ) . '>' . esc_html( $label . ' – ' . html_entity_decode( $plain, ENT_QUOTES, 'UTF-8' ) ) . '</option>';
+					$opts .= '<option value="' . (int) $v->get_id() . '" data-attrs="' . esc_attr( wp_json_encode( $attrs ) ) . '" data-price="' . esc_attr( $price ) . '"' . ( $first ? ' selected' : '' ) . '>' . esc_html( $label . ( isset( $base ) && $base !== $plain ? ' – ' . html_entity_decode( $plain, ENT_QUOTES, 'UTF-8' ) : '' ) ) . '</option>';
+					if ( null === $base ) {
+						$base = $plain;
+					}
 					if ( $first ) {
 						$head = '<p class="kbm-price__amount" data-kbm-var-price>' . $price . '</p>';
 						foreach ( $attrs as $k => $val ) {
