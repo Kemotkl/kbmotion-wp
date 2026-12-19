@@ -91,7 +91,7 @@ function kbm_pages_content() {
 		. kbm_html( '<p style="text-align:center;margin-top:28px"><a class="kbm-link-arrow" href="/karnety/">Pełny cennik i wejścia jednorazowe</a></p>' ),
 		'is-sand'
 	);
-	$home .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście albo trening z dzieckiem', 'Nie potrzebujesz karnetu. Wybierasz, płacisz online i przychodzisz na Nyską 61A.' ) . kbm_sc( '[kbm_quick_buy]' ), '' );
+	$home .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście', 'Nie potrzebujesz karnetu. Wybierasz, płacisz online i przychodzisz na Nyską 61A.' ) . kbm_sc( '[kbm_quick_buy]' ), '' );
 	$home .= kbm_section(
 		kbm_head( 'Jak zacząć', 'Trzy kroki do pierwszego treningu', '', true )
 		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Wybierz</h3><p>Karnet na siłownię, zajęcia grupowe albo trening z trenerem. Nie wiesz, co wybrać? Zapytaj asystenta w czacie.</p></div><div class="kbm-step kbm-reveal"><h3>Zapłać online</h3><p>BLIK, karta lub szybki przelew. Zajmuje to mniej niż minutę.</p></div><div class="kbm-step kbm-reveal"><h3>Trenuj</h3><p>Aktywujemy karnet, zwykle tego samego dnia, i przychodzisz na Nyską 61A.</p></div></div>' ),
@@ -125,7 +125,7 @@ function kbm_pages_content() {
 		. kbm_sc( '[kbm_pricing cat="karnety"]' ),
 		'is-sand'
 	);
-	$k .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście albo trening z dzieckiem' ) . kbm_sc( '[kbm_quick_buy]' ) );
+	$k .= kbm_section( kbm_html( '<div id="bez-karnetu"></div>' ) . kbm_head( 'Bez karnetu', 'Kup pojedyncze wejście' ) . kbm_sc( '[kbm_quick_buy]' ) );
 	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
 	$k .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$k .= kbm_section(

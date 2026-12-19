@@ -677,10 +677,7 @@ add_shortcode( 'kbm_quick_buy', function () {
 				. '</div></article>';
 		}
 	}
-	$kid = wc_get_product( kbm_find_post( 'trening-rodzic-z-dzieckiem', 'product' ) );
-	if ( $kid && $kid->is_purchasable() ) {
-		$cards[] = array( 'Trening rodzic + dziecko', wc_get_price_to_display( $kid ), 'za wspólny trening', 'Trening personalny dla rodzica i dziecka w wieku 7–15 lat. Trenera dobiera klub.', 'Kup trening z dzieckiem', add_query_arg( 'add-to-cart', $kid->get_id(), $checkout ), 'Rodzic i dziecko na jednej wejściówce' );
-	}
+	/* Parent + child training is sold only under Treningi personalne (Tomasz 19.12.2026). */
 	if ( ! $cards && ! $entry ) {
 		return '';
 	}
