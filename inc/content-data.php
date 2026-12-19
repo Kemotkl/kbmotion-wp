@@ -79,7 +79,7 @@ function kbm_products_data() {
 	};
 	return array(
 		/* ----- Karnety ----- */
-		array( 'slug' => 'silownia', 'name' => 'Siłownia', 'cat' => 'karnety', 'type' => 'variable', 'order' => 2, 'sold_ind' => 1, 'attr' => 'Okres',
+		array( 'slug' => 'silownia', 'name' => 'Siłownia - miesiąc', 'cat' => 'karnety', 'type' => 'variable', 'order' => 2, 'sold_ind' => 1, 'attr' => 'Okres',
 			'vars' => array( array( 'Bez zobowiązań', 399, '/ mies.' ), array( 'Umowa 6 miesięcy', 379, '/ mies.' ), array( 'Umowa 12 miesięcy', 369, '/ mies.' ) ),
 			'short' => $ul( array( 'Siłownia i sala fitness codziennie 6:00–23:00', 'Bez zajęć grupowych' ) ),
 			'desc' => '<p>Karnet uprawniający do korzystania z siłowni wraz z salą fitness, bez zajęć grupowych. Wariant bez zobowiązań możesz zakończyć w dowolnym momencie. Warianty z umową na 6 lub 12 miesięcy mają niższą cenę miesięczną: online płacisz za pierwszy miesiąc, a kolejne opłaty rozliczamy co miesiąc zgodnie z umową.</p>' ),
@@ -90,7 +90,7 @@ function kbm_products_data() {
 			'vars' => array( array( '4 wejścia w miesiącu', 149, '' ), array( '8 wejść w miesiącu', 279, '' ) ),
 			'short' => $ul( array( 'Zapisy na zajęcia w aplikacji', 'Małe grupy i uważny instruktor', 'Ważny 1 miesiąc' ) ),
 			'desc' => '<p>Karnet miesięczny na zajęcia grupowe: cztery lub osiem wejść w miesiącu. Miejsca rezerwujesz w aplikacji klubowej.</p>' ),
-		array( 'slug' => 'silownia-4-wejscia', 'name' => 'Siłownia 4 wejścia w miesiącu', 'cat' => 'karnety', 'type' => 'simple', 'price' => 149, 'unit' => '/ mies.', 'order' => 4, 'sold_ind' => 1,
+		array( 'slug' => 'silownia-4-wejscia', 'name' => 'Siłownia - 4 wejścia w miesiącu - z trenerem', 'cat' => 'karnety', 'type' => 'simple', 'price' => 149, 'unit' => '/ mies.', 'order' => 4, 'sold_ind' => 1,
 			'short' => $ul( array( '4 wejścia na siłownię w miesiącu', 'Tylko na treningi personalne z trenerem', 'Najtańszy dostęp do pakietu treningów' ) ),
 			'desc' => '<p>Karnet umożliwiający wejście i korzystanie z siłowni cztery razy w miesiącu, przeznaczony wyłącznie na treningi personalne z trenerem.</p>' ),
 		array( 'slug' => 'wejscie-jednorazowe', 'name' => 'Wejście jednorazowe', 'cat' => 'karnety', 'type' => 'variable', 'order' => 5, 'attr' => 'Rodzaj',
@@ -102,10 +102,10 @@ function kbm_products_data() {
 			'desc' => '<p>Karnet umożliwiający prowadzenie treningów personalnych na terenie studia KB Motion przez trenerów zewnętrznych.</p>' ),
 
 		/* ----- Treningi personalne ----- */
-		array( 'slug' => 'trening-wdrozeniowy-konsultacja', 'name' => 'Trening wdrożeniowy + konsultacja', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 99, 'unit' => '', 'order' => 1, 'featured' => 1, 'cta' => 'Zacznij od tego',
+		array( 'slug' => 'trening-wdrozeniowy-konsultacja', 'name' => 'Konsultacja + trening wdrożeniowy', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 99, 'unit' => '', 'order' => 1, 'featured' => 1, 'cta' => 'Zacznij od tego',
 			'short' => $ul( array( 'Ok. 70 minut z wybranym trenerem', 'Konsultacja celu i zdrowia', 'Ocena techniki', 'Z Kartą Nasz Wrocław: 49 zł' ) ),
 			'desc' => '<p>Najlepszy sposób, aby zacząć. Trening wdrożeniowy wraz z konsultacją z dowolnie wybranym trenerem (około 70 minut). Poznamy Twój cel, sprawdzimy technikę i zaproponujemy plan.</p>' ),
-		array( 'slug' => 'trening-personalny', 'name' => 'Trening personalny', 'cat' => 'treningi-personalne', 'type' => 'variable', 'order' => 2, 'attr' => 'Trener',
+		array( 'slug' => 'trening-personalny', 'name' => 'Trening personalny 1:1', 'cat' => 'treningi-personalne', 'type' => 'variable', 'order' => 2, 'attr' => 'Trener',
 			'vars' => 'TRAINERS',
 			'short' => $ul( array( 'Ty wybierasz trenera', 'Cena zależy od trenera: 150 lub 200 zł', 'Bez zobowiązań' ) ),
 			'desc' => '<p>Trening personalny z wybranym trenerem KB Motion. Cena zależy od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Ula, Gustaw) lub 150 zł (Agata Szewczuk, Aleksander, Paweł). Termin potwierdzamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
@@ -116,13 +116,13 @@ function kbm_products_data() {
 		array( 'slug' => 'trening-rodzic-z-dzieckiem', 'name' => 'Trening rodzic + dziecko', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 200, 'unit' => '/ trening', 'order' => 4, 'cta' => 'Kup trening rodzic + dziecko',
 			'short' => $ul( array( 'Wspólny trening rodzica i dziecka w wieku 7–15 lat', 'Rodzic i dziecko wchodzą na jednej wejściówce', 'Pierwszy trening bez karnetu', 'Trenera dobiera klub' ) ),
 			'desc' => '<p>Trening personalny dla rodzica i dziecka w wieku od 7 do 15 lat. Cena za jeden wspólny trening wynosi 200 zł. Trenera dobiera klub, dopasowując go do wieku dziecka, Waszego celu i dostępnych terminów.</p><p>Do studia wchodzicie razem na jednej wejściówce, a na pierwszy trening możecie przyjść bez karnetu. Termin potwierdzamy telefonicznie w ciągu jednego dnia roboczego.</p>' ),
-		array( 'slug' => 'pakiet-10-treningow-personalnych-1900', 'name' => 'Pakiet 10 treningów personalnych z wybranym trenerem', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => KBM_PKG10_PRICE, 'unit' => '', 'order' => 5,
+		array( 'slug' => 'pakiet-10-treningow-personalnych-1900', 'name' => 'Pakiet 10 treningów z wybranym trenerem', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => KBM_PKG10_PRICE, 'unit' => '', 'order' => 5,
 			'short' => $ul( array( '10 treningów personalnych 1:1', 'Z trenerem z cennika 200 zł: Piotr, Tomasz, Ula, Kasia, Patryk lub Gustaw', 'Zamiast 200 zł za jeden trening płacisz 1900 zł za 10', 'Wymagany aktywny karnet' ) ),
 			'desc' => '<p>Pakiet 10 treningów personalnych z trenerem z cennika 200 zł za trening: Piotr, Tomasz, Ula, Kasia, Patryk lub Gustaw. Zamiast 200 zł za jeden trening płacisz 1900 zł za cały pakiet 10 treningów. Trenera i pierwszy termin ustalamy telefonicznie w ciągu jednego dnia roboczego. Przy pakiecie wymagany jest aktywny karnet (np. Siłownia z trenerem).</p>' ),
 		array( 'slug' => 'pakiet-10-treningow-personalnych', 'name' => 'Pakiet 10 treningów personalnych', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 1500, 'unit' => '', 'order' => 6,
 			'short' => $ul( array( '10 treningów z trenerem klubowym', 'Trenera dobiera klub', 'Wymagany aktywny karnet' ) ),
 			'desc' => '<p>Pakiet 10 treningów personalnych z trenerem klubowym. Trenera dobiera klub, dopasowując go do Twojego celu i dostępnych terminów. Jeśli chcesz trenować z konkretną osobą, wybierz pojedynczy trening personalny z wybranym trenerem. Przy pakiecie wymagany jest aktywny karnet (np. Siłownia z trenerem).</p>' ),
-		array( 'slug' => 'pakiet-10-treningow-personalnych-dla-dwoch-osob', 'name' => 'Pakiet 10 treningów personalnych dla dwóch osób', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 2500, 'unit' => '', 'order' => 7,
+		array( 'slug' => 'pakiet-10-treningow-personalnych-dla-dwoch-osob', 'name' => 'Pakiet 10 treningów dla dwóch osób', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 2500, 'unit' => '', 'order' => 7,
 			'short' => $ul( array( '10 wspólnych treningów dla 2 osób', 'Z trenerem klubowym, trenera dobiera klub', 'Każda osoba potrzebuje aktywnego karnetu' ) ),
 			'desc' => '<p>Pakiet 10 treningów personalnych dla dwóch osób z trenerem klubowym. Warunki są takie same jak w pakiecie dla jednej osoby: trenera dobiera klub, dopasowując go do Waszego celu i dostępnych terminów. Każda z osób potrzebuje aktywnego karnetu (np. Siłownia z trenerem). Jeśli chcecie trenować z konkretną osobą, wybierzcie pojedynczy trening personalny dla dwóch osób z wybranym trenerem.</p>' ),
 		array( 'slug' => 'pakiet-10-treningow-rodzic-z-dzieckiem', 'name' => 'Pakiet 10 treningów rodzic + dziecko', 'cat' => 'treningi-personalne', 'type' => 'simple', 'price' => 1950, 'unit' => '', 'order' => 8, 'cta' => 'Kup pakiet rodzic + dziecko',
