@@ -280,6 +280,7 @@ function kbm_start_offer( $html ) {
 		'Przed sesją wyślemy SMS z instrukcją wejścia na kod QR.' => 'Przed spotkaniem wyślemy SMS z instrukcją, jak wejść do studia.',
 		'Przed sesją wyślemy SMS' => 'Przed spotkaniem wyślemy SMS',
 		'<li><strong>Kod QR</strong><span>wejście z aplikacji, bez recepcji</span></li>' => '<li><strong>Bez recepcji</strong><span>kameralnie, bez tłumów</span></li>',
+		'#9a7a3e' => '#85662a', // Audit 19.12.2026: gold text on sand/paper had 3.5:1, needs 4.5:1.
 		'<p class="kbs-eyebrow">Zapis na Sesję startową</p>' => '<p class="kbs-eyebrow">Zapis na konsultację</p>',
 		'<h3>Zarezerwuj Sesję startową</h3>' => '<h3>Umów konsultację</h3>',
 		'<div class="kbs-field kbs-field--full"><label for="kbs-goal">' => $choice . '<div class="kbs-field kbs-field--full"><label for="kbs-goal">',

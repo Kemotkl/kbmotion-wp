@@ -17,7 +17,7 @@ if ( defined( 'KBM_VERSION' ) ) {
 	return;
 }
 
-define( 'KBM_VERSION', '1.0.139' );
+define( 'KBM_VERSION', '1.0.140' );
 define( 'KBM_PKG10_PRICE', 1900 ); // 10 personal training sessions with a chosen 200 zł trainer.
 define( 'KBM_FILE', __FILE__ );
 define( 'KBM_DIR', plugin_dir_path( __FILE__ ) );
