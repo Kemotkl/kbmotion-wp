@@ -119,6 +119,8 @@ document.addEventListener('DOMContentLoaded', function () {
 	var loaded = {};
 	function applyConsent(c) {
 		if (!c) return;
+		// Google tag (Ads + GTM) is loaded only after consent (mu-plugin kbm-google-tag defines the loader).
+		if ((c.analytics || c.marketing) && typeof window.kbmLoadGoogle === 'function') window.kbmLoadGoogle();
 		if (window.gtag) {
 			gtag('consent', 'update', {
 				analytics_storage: c.analytics ? 'granted' : 'denied',

@@ -150,7 +150,7 @@ function kbm_handle_form( array $in ) {
 		'message' => sanitize_textarea_field( $in['message'] ?? '' ),
 		'page'    => esc_url_raw( $in['kbm_page'] ?? '' ),
 	);
-	if ( mb_strlen( $d['name'] ) < 2 ) {
+	if ( mb_strlen( $d['name'] ) < 2 || mb_strlen( $d['name'] ) > 80 ) {
 		return array( false, 'Podaj imię i nazwisko.' );
 	}
 	if ( ! is_email( $d['email'] ) ) {
@@ -199,8 +199,9 @@ function kbm_handle_form( array $in ) {
 	$headers = array( 'Reply-To: ' . $d['name'] . ' <' . $d['email'] . '>' );
 	$sent    = wp_mail( $to, '[KB Motion] ' . $title . ' – ' . $d['name'], $body, $headers );
 
-	// Confirmation for the client.
-	$confirm = "Cześć " . strtok( $d['name'], ' ' ) . ",\n\ndziękujemy za wiadomość do KB Motion. Odezwiemy się najszybciej, jak to możliwe (zwykle w ciągu jednego dnia roboczego).\n\nTwoje zgłoszenie:\n" . $body . "\n\nKB Motion\n" . kbm_opt( 'street' ) . ', ' . kbm_opt( 'city' ) . "\n" . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? ' · ' . kbm_opt( 'phone' ) : '' ) . "\n" . home_url( '/' );
+	// Confirmation for the client: fixed text only. Nothing typed into the form is repeated here,
+	// so the form cannot be used to send arbitrary content to someone else's address.
+	$confirm = "Dzień dobry,\n\ndziękujemy za wiadomość do KB Motion. Odezwiemy się najszybciej, jak to możliwe (zwykle w ciągu jednego dnia roboczego).\n\nJeśli to nie Ty wysłałeś(-aś) to zgłoszenie, zignoruj tę wiadomość.\n\nKB Motion\n" . kbm_opt( 'street' ) . ', ' . kbm_opt( 'city' ) . "\n" . kbm_opt( 'email' ) . ( kbm_opt( 'phone' ) ? ' · ' . kbm_opt( 'phone' ) : '' ) . "\n" . home_url( '/' );
 	wp_mail( $d['email'], 'Dziękujemy za kontakt z KB Motion', $confirm, array( 'Reply-To: KB Motion <' . kbm_opt( 'email' ) . '>' ) );
 
 	do_action( 'kbm_form_submitted', $type, $d );

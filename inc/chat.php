@@ -258,6 +258,18 @@ add_action( 'rest_api_init', function () {
 			}
 			set_transient( $key, $cnt + 1, HOUR_IN_SECONDS );
 
+			// Global cap per day for paid AI answers (all visitors together), so a flood cannot run up the API bill.
+			// Above the cap the chat keeps answering from the FAQ (offline mode), which costs nothing.
+			$day   = wp_date( 'Y-m-d' );
+			$usage = (array) get_option( 'kbm_chat_day', array() );
+			if ( ( $usage['d'] ?? '' ) !== $day ) {
+				$usage = array( 'd' => $day, 'n' => 0 );
+			}
+			$cap          = (int) apply_filters( 'kbm_chat_daily_cap', (int) ( kbm_opt( 'chat_daily_cap' ) ?: 300 ) );
+			$over_cap     = $usage['n'] >= $cap;
+			$usage['n']   = (int) $usage['n'] + 1;
+			update_option( 'kbm_chat_day', $usage, false );
+
 			$raw  = (array) $r->get_param( 'messages' );
 			$msgs = array();
 			foreach ( array_slice( $raw, -10 ) as $m ) {
@@ -279,8 +291,13 @@ add_action( 'rest_api_init', function () {
 			if ( ! $msgs || 'user' !== end( $msgs )['role'] ) {
 				return new WP_REST_Response( array( 'error' => 'empty' ), 400 );
 			}
-			list( $reply, $mode ) = kbm_chat_reply( $msgs );
 			$last = end( $msgs );
+			if ( $over_cap ) {
+				$reply = kbm_chat_offline( $last['content'] );
+				$mode  = 'offline';
+			} else {
+				list( $reply, $mode ) = kbm_chat_reply( $msgs );
+			}
 			return new WP_REST_Response( array(
 				'reply'   => $reply,
 				'mode'    => $mode,

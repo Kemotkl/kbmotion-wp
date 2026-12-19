@@ -518,3 +518,28 @@ html.kbm-menu-open,html.kbm-menu-open body{overflow:hidden}
 }
 @media (min-width:1025px){.kbm-mnav__drop{display:none!important}}
 html.kbm-menu-open .kbm-chat-fab,html.kbm-menu-open .kbm-chat,html.kbm-menu-open .kbm-mbar,html.kbm-menu-open .kbm-consent{visibility:hidden}
+
+/* 1.0.139 – audit fixes: WCAG AA contrast of gold/grey text on light backgrounds */
+html body .kbm-eyebrow,html body .kbm-feature__num,html body .kbm-contact__k,html body .kbm-schedule__when{color:#85662a!important}
+html body :is(.is-dark,.is-coal,.kbm-hero,.kbm-page-hero,.kbm-footer,.kbm-consent,.kbm-chat,.kbm-schedule__day.is-class,.has-ink-background-color,.has-coal-background-color,.has-graphite-background-color,.has-black-background-color,.wp-block-cover,.kbm-trainer) :is(.kbm-eyebrow,.kbm-feature__num,.kbm-contact__k,.kbm-schedule__when){color:var(--kbm-gold)!important}
+html body :is(.is-dark,.is-coal) :is(.kbm-consult__card,.kbm-ticket__body,.kbm-schedule__about-item) :is(.kbm-eyebrow,.kbm-schedule__when){color:#85662a!important}
+.kbm-consult__card p.kbm-consult__price,.is-dark .kbm-consult__card p,.is-coal .kbm-consult__card p{color:var(--kbm-text)}
+.kbm-quick__note,.kbm-quick__price small,.kbm-schedule__holidays-title,.kbm-schedule__none{color:#6b6458}
+.is-dark .kbm-quick__note{color:#bdb7ad}
+.kbm-schedule__day:not(.is-class) h3{color:#6b6458}
+/* 320 px: schedule info cards must not overflow */
+@media (max-width:760px){.kbm-schedule__foot{grid-template-columns:minmax(0,1fr)}}
+.kbm-schedule__about{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+@media (max-width:400px){.kbm-schedule__about{grid-template-columns:minmax(0,1fr)}}
+/* Cookie banner on phones: compact bar so the hero buttons stay visible */
+@media (max-width:600px){
+ .kbm-consent{inset:auto 8px 8px 8px}
+ .kbm-consent__box{padding:14px 14px 12px;border-radius:16px;font-size:.82rem;line-height:1.45}
+ .kbm-consent__title{font-size:.95rem;margin-bottom:4px}
+ .kbm-consent__box p{margin:0 0 10px}
+ .kbm-consent__btns{grid-template-columns:1fr 1fr 1fr!important;gap:6px}
+ .kbm-consent__btns [data-consent-action="accept"]{grid-column:auto!important;order:0!important}
+ .kbm-consent__btns .kbm-btn{min-height:40px;padding:.55em .4em;font-size:.78rem;flex:none}
+}
+del .woocommerce-Price-amount,del .woocommerce-Price-amount bdi{color:#6b6458}
+.kbm-price__was,del:has(.woocommerce-Price-amount){opacity:1!important;color:#6b6458}

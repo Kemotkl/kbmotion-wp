@@ -20,7 +20,7 @@ add_action( 'wp_footer', function () {
 	<div class="kbm-consent" id="kbm-consent" role="dialog" aria-modal="false" aria-labelledby="kbm-consent-title" hidden>
 		<div class="kbm-consent__box">
 			<p class="kbm-consent__title" id="kbm-consent-title">Szanujemy Twoją prywatność</p>
-			<p>Używamy niezbędnych plików cookies, aby strona i sklep działały. Za Twoją zgodą użyjemy też cookies analitycznych (Google Analytics) i marketingowych (Meta Pixel), żeby ulepszać stronę i docierać z ofertą do osób, które mogą jej szukać. <a href="<?php echo esc_url( kbm_url( 'polityka-cookies' ) ); ?>">Polityka cookies</a></p>
+			<p>Używamy niezbędnych plików cookies, aby strona i sklep działały. Za Twoją zgodą użyjemy też cookies analitycznych i marketingowych (Google, Meta), żeby ulepszać stronę i mierzyć reklamy. <a href="<?php echo esc_url( kbm_url( 'polityka-cookies' ) ); ?>">Polityka cookies</a></p>
 			<div class="kbm-consent__prefs" hidden>
 				<label class="kbm-check"><input type="checkbox" checked disabled> <span><strong>Niezbędne</strong> – koszyk, logowanie, bezpieczeństwo.</span></label>
 				<label class="kbm-check"><input type="checkbox" data-consent="analytics"> <span><strong>Analityczne</strong> – anonimowe statystyki odwiedzin.</span></label>
