@@ -235,6 +235,7 @@ function kbm_start_team( $html ) {
 	}
 	$note = "\n      <p class=\"kbs-team__more\">To nie cały zespół. W KB Motion pracuje więcej trenerów i trenerek, a po rozmowie dobierzemy osobę do Twojego celu i godzin. <a href=\"" . esc_url( home_url( '/trenerzy/' ) ) . "\">Zobacz wszystkich trenerów →</a></p>";
 	$html = str_replace( $m[0], $m[1] . $cards . "\n      </div>" . $note . substr( $m[2], strpos( $m[2], '</div>' ) + 6 ), $html );
+	$html = kbm_start_team_links( $html );
 	$css_at = '@media (prefers-reduced-motion:reduce){.kbs *{transition:none!important;animation:none!important}}';
 	$css = '
 /* Team: six coaches */
@@ -242,10 +243,35 @@ function kbm_start_team( $html ) {
 .kbs .kbs-coach img{object-position:50% 0}
 .kbs-team__more{margin-top:22px;color:var(--text-2);font-size:.98rem;max-width:44em}
 .kbs-team__more a{color:#7a5f2c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.kbs-coach__link{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.kbs-coach:has(.kbs-coach__link){transition:transform .2s,box-shadow .2s,border-color .2s}
+.kbs-coach:has(.kbs-coach__link:hover){transform:translateY(-3px);border-color:#c8a15a;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+.kbs-coach__link:focus-visible{outline:3px solid #85662a;outline-offset:-3px;border-radius:var(--r)}
+.kbs-coach__more{margin-top:6px;color:#7a5f2c;font-weight:700;font-size:.88rem}
 @media (max-width:860px){.kbs .kbs-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media (max-width:480px){.kbs .kbs-team{grid-template-columns:repeat(2,minmax(0,1fr))}.kbs-coach__body{padding:12px 12px 14px}.kbs-coach h3{font-size:1.05rem}.kbs-coach p{font-size:.8rem}}
 ';
 	return str_replace( $css_at, $css_at . $css, $html );
+}
+
+
+/* Tomasz 19.12.2026: every coach card on /start opens that trainer's profile (/trener/<slug>/). Hidden (draft) trainers stay unlinked. */
+function kbm_start_team_links( $html ) {
+	$urls = array();
+	foreach ( get_posts( array( 'post_type' => 'kbm_trainer', 'post_status' => 'publish', 'numberposts' => 50, 'no_found_rows' => true ) ) as $t ) {
+		$urls[ $t->post_title ] = get_permalink( $t );
+	}
+	if ( ! $urls ) {
+		return $html;
+	}
+	return preg_replace_callback( '#(<article class="kbs-coach">)(.*?<h3>([^<]+)</h3>.*?</div>)(\s*</article>)#s', function ( $m ) use ( $urls ) {
+		$name = html_entity_decode( trim( $m[3] ), ENT_QUOTES, 'UTF-8' );
+		if ( empty( $urls[ $name ] ) ) {
+			return $m[0];
+		}
+		$body = preg_replace( '#</div>$#', '<span class="kbs-coach__more" aria-hidden="true">Zobacz profil →</span></div>', $m[2] );
+		return $m[1] . '<a class="kbs-coach__link" href="' . esc_url( $urls[ $name ] ) . '" data-cta="coach">' . $body . '</a>' . $m[4];
+	}, $html );
 }
 
 
