@@ -245,7 +245,31 @@ function kbm_start_team( $html ) {
 @media (max-width:860px){.kbs .kbs-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media (max-width:480px){.kbs .kbs-team{grid-template-columns:repeat(2,minmax(0,1fr))}.kbs-coach__body{padding:12px 12px 14px}.kbs-coach h3{font-size:1.05rem}.kbs-coach p{font-size:.8rem}}
 ';
-	return str_replace( $css_at, $css_at . $css, $html );
+	$css .= '.kbs-coach__link{display:block;height:100%;color:inherit;text-decoration:none}
+.kbs-coach__link:hover h3,.kbs-coach__link:focus-visible h3{text-decoration:underline;text-underline-offset:3px}
+.kbs-coach__link:focus-visible{outline:2px solid #C6A467;outline-offset:3px}
+.kbs-coach__more{display:inline-block;margin-top:6px;color:#7a5f2c;font-weight:700;font-size:.9rem}
+';
+	return str_replace( $css_at, $css_at . $css, kbm_start_link_coaches( $html ) );
+}
+
+/* Tomasz 19.12.2026: every coach card on /start opens the trainer profile (/trener/<slug>/). */
+function kbm_start_link_coaches( $html ) {
+	$urls = array();
+	foreach ( get_posts( array( 'post_type' => 'kbm_trainer', 'post_status' => 'publish', 'numberposts' => 50, 'orderby' => 'ID', 'order' => 'DESC' ) ) as $p ) {
+		$urls[ $p->post_title ] = get_permalink( $p );
+	}
+	return preg_replace_callback( '#<article class="kbs-coach">(.*?)</article>#s', function ( $m ) use ( $urls ) {
+		if ( ! preg_match( '#<h3>([^<]+)</h3>#', $m[1], $h ) ) {
+			return $m[0];
+		}
+		$name = html_entity_decode( trim( $h[1] ), ENT_QUOTES, 'UTF-8' );
+		if ( empty( $urls[ $name ] ) ) {
+			return $m[0];
+		}
+		$inner = preg_replace( '#(</p>)(\s*</div>\s*)$#', '$1<span class="kbs-coach__more" aria-hidden="true">Zobacz profil →</span>$2', rtrim( $m[1] ) );
+		return '<article class="kbs-coach"><a class="kbs-coach__link" href="' . esc_url( $urls[ $name ] ) . '" aria-label="' . esc_attr( 'Profil trenera: ' . $name ) . '">' . $inner . "\n        </a></article>";
+	}, $html );
 }
 
 
