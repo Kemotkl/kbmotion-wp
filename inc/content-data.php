@@ -236,7 +236,7 @@ function kbm_posts_data() {
  * Rows: day (1 = Monday), start, end, name, trainer. One description per class name (kbm_class_descriptions).
  * Changing this list: bump KBM_CLASSES_REV so the installer replaces the kbm_class posts.
  */
-define( 'KBM_CLASSES_REV', '2027-01' );
+define( 'KBM_CLASSES_REV', '2027-01b' ); // 19.12.2026: names as in kbmotionapp.pl (Tomasz).
 define( 'KBM_CLASSES_FROM', '2027-01-04' );
 
 function kbm_classes_data() {
@@ -245,7 +245,7 @@ function kbm_classes_data() {
 	$g  = 'Agata Kublicka';
 	$ua = 'Ula Mydłowska / Aleksander Przychodzeń';
 	return array(
-		array( 1, '18:00', '18:55', 'Kondycja: bieg i siła', $g ),
+		array( 1, '18:00', '18:55', 'Kondycja: wytrzymałość i siła', $g ),
 		array( 1, '19:15', '20:10', 'Stretching i mobilność', $g ),
 		array( 1, '19:15', '20:10', 'Motoryka sportowa', $a ),
 		array( 1, '20:15', '21:10', 'Mobilność sportowca', $a ),
@@ -260,7 +260,7 @@ function kbm_classes_data() {
 		array( 3, '19:15', '20:10', 'Core i mobilność', $a ),
 		array( 4, '07:00', '07:55', 'Kondycja: siła', $a ),
 		array( 4, '08:00', '08:55', 'Motoryka: gry zespołowe', $a ),
-		array( 4, '18:00', '18:55', 'Kondycja: bieg i siła', $g ),
+		array( 4, '18:00', '18:55', 'Kondycja: wytrzymałość i siła', $g ),
 		array( 4, '19:15', '20:10', 'Stretching i mobilność', $g ),
 		array( 5, '07:00', '07:55', 'Kondycja: wytrzymałość', $a ),
 		array( 5, '08:15', '09:10', 'Reset i mobilność', $a ),
@@ -269,7 +269,7 @@ function kbm_classes_data() {
 
 function kbm_class_descriptions() {
 	return array(
-		'Kondycja: bieg i siła'    => 'Krótkie odcinki biegu przeplatane prostymi ćwiczeniami siłowymi. Nie musisz mieć formy na start: trener pokazuje każde ćwiczenie i dobiera tempo tak, żeby trening dawał satysfakcję, a nie wyczerpywał.',
+		'Kondycja: wytrzymałość i siła' => 'Krótkie odcinki pracy na wytrzymałość przeplatane prostymi ćwiczeniami siłowymi. Nie musisz mieć formy na start: trener pokazuje każde ćwiczenie i dobiera tempo tak, żeby trening dawał satysfakcję, a nie wyczerpywał.',
 		'Stretching i mobilność'   => 'Spokojne rozciąganie i ćwiczenia na zakres ruchu bioder, kręgosłupa i barków. Nie potrzebujesz żadnej elastyczności na start, bo każde ćwiczenie ma łatwiejszą wersję.',
 		'Motoryka sportowa'        => 'Szybkość, zwinność, koordynacja i zmiany kierunku dla grających w tenisa, padla, golfa i sporty zespołowe. Ćwiczenia, które przekładają się wprost na kort i boisko.',
 		'Mobilność sportowca'      => 'Mobilność bioder, odcinka piersiowego i barków plus stabilny core, czyli to, czego potrzebuje każda rotacja w uderzeniu. Dla graczy i dla każdego, kto chce ruszać się swobodniej.',

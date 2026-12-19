@@ -267,7 +267,7 @@ function kbm_get_schedule() {
 
 /* Classes that already run before the new timetable starts (Tomasz 16.12.2026): day|start|name. */
 function kbm_classes_running_now() {
-	return array( '1|18:00|Kondycja: bieg i siła', '4|18:00|Kondycja: bieg i siła' );
+	return array( '1|18:00|Kondycja: wytrzymałość i siła', '4|18:00|Kondycja: wytrzymałość i siła' );
 }
 
 /* Validity date, mini-group note and the weekday public holidays without classes (Tomasz 15.12.2026). */
