@@ -31,7 +31,7 @@ function kbm_head( $eyebrow, $title, $lead = '', $center = false, $tag = 'h2' ) 
 function kbm_consult_compare_html() {
 	return kbm_html( '<div class="kbm-consult" role="group" aria-label="Jak zacząć: konsultacja stacjonarna lub konsultacja z treningiem">'
 		. '<div class="kbm-consult__card"><p class="kbm-eyebrow">W studiu, ul. Nyska 61A</p><h3>Konsultacja stacjonarna</h3><p class="kbm-consult__price">0 zł</p><p>Spotkanie z trenerem w studiu: rozmowa o Twoim celu, zdrowiu i dotychczasowych treningach, a przy okazji poznasz salę i sprzęt. Doradzimy, od czego zacząć i jaki karnet lub pakiet wybrać.</p><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/#zapis">Zapisz się bezpłatnie</a></div>'
-		. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Od razu z treningiem</p><h3>Konsultacja + trening</h3><p class="kbm-consult__price">99 zł</p><p><small>Z Kartą Nasz Wrocław: 49 zł</small></p><p>Ok. 70 minut z wybranym trenerem na miejscu: konsultacja, pierwszy trening wdrożeniowy i ocena techniki.</p><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#pakiety">Kup za 99 zł</a></div>'
+		. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Od razu z treningiem</p><h3>Konsultacja + trening</h3><p class="kbm-consult__price">99 zł</p><p>Ok. 70 minut z wybranym trenerem na miejscu: konsultacja, pierwszy trening wdrożeniowy i ocena techniki.</p><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#pakiety">Kup za 99 zł</a></div>'
 		. '</div>' );
 }
 
@@ -284,6 +284,15 @@ function kbm_pages_content() {
 	);
 	$tp .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$p['trening-probny'] = array( 'Bezpłatna konsultacja stacjonarna', $tp, 'page-landing', 'Bezpłatna konsultacja stacjonarna z trenerem KB Motion albo konsultacja z pierwszym treningiem w studiu na Krzykach za 99 zł.', 'Darmowa konsultacja z trenerem – Wrocław | KB Motion' );
+
+	/* ---------------- MINI GRUPY (Tomasz 19.12.2026: own sign-up form) ---------------- */
+	$mg  = kbm_section(
+		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Treningi w mini grupach · 75 zł / osoba</p><h1>Zapis do mini grupy</h1><p class="kbm-lead">Trenuj z trenerem w grupie 3–4 osób. Przyjdź ze znajomymi albo zapisz się sam(a), a my dobierzemy Ci grupę. Jakość treningu personalnego, za mniejsze pieniądze.</p><ul class="kbm-checklist"><li>Grupy 3–4 osobowe, trener ma czas dla każdego</li><li>75 zł za trening od osoby (trening 1:1 to 150–200 zł)</li><li>Prowadzi trener klubowy, trenera dobiera klub</li><li>Nie masz ekipy? Zbierzemy grupę za Ciebie</li><li>Oddzwonimy w ciągu jednego dnia roboczego</li></ul>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div id="zapis"><h2 style="font-size:1.6rem">Formularz zapisu</h2>' ) . kbm_sc( '[kbm_form type="mini"]' ) . kbm_html( '</div></div>' ),
+		'',
+		'wide'
+	);
+	$mg .= kbm_section( kbm_head( 'Pytania', 'Mini grupy: najczęstsze pytania' ) . kbm_sc( '[kbm_faq set="mini"]' ), 'is-sand', 'wide' );
+	$p['mini-grupy'] = array( 'Mini grupy', $mg, 'page-landing', 'Trening w mini grupie 3–4 osób z trenerem KB Motion za 75 zł od osoby. Zapisz się ze znajomymi albo dobierzemy Ci grupę. Nyska 61A, Wrocław.', 'Trening w mini grupie 75 zł – zapis | KB Motion Wrocław' );
 
 	/* ---------------- FAQ ---------------- */
 	$f  = kbm_section(

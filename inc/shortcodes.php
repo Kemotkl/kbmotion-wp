@@ -14,6 +14,15 @@ function kbm_faq_data() {
 			array( 'Jakie formy płatności akceptujecie?', 'Płacisz online kartą, BLIK-iem lub szybkim przelewem. Potwierdzenie i paragon dostajesz na e-mail.' ),
 			array( 'Czy mogę odstąpić od umowy?', 'Kupując online jako konsument, możesz odstąpić od umowy w ciągu 14 dni. Jeśli na Twoje wyraźne żądanie zaczniesz korzystać z usługi wcześniej, zwracamy kwotę proporcjonalną do niewykorzystanej części. Szczegóły znajdziesz w regulaminie sklepu.' ),
 		),
+		'mini'     => array(
+			array( 'Ile kosztuje trening w mini grupie?', '75 zł za trening od osoby. Dla porównania trening personalny 1:1 kosztuje 150–200 zł.' ),
+			array( 'Ile osób jest w mini grupie?', 'Od 3 do 4 osób. Dzięki temu trener ma czas dla każdego, poprawia technikę i dobiera ćwiczenia do poziomu każdej osoby.' ),
+			array( 'Nie mam z kim trenować. Mogę się zapisać?', 'Tak. Zaznacz w formularzu, że szukasz grupy. Dobierzemy osoby o podobnym celu, poziomie i pasujących godzinach, tak żebyś czuł(a) się komfortowo.' ),
+			array( 'Kto prowadzi treningi?', 'Trener klubowy KB Motion. Trenera dobiera klub, dopasowując go do celu grupy i dostępnych terminów.' ),
+			array( 'Czy mini grupa jest dla początkujących?', 'Tak. Trener pokazuje każde ćwiczenie i dobiera obciążenie do każdej osoby, więc w jednej grupie mogą trenować osoby na różnym poziomie.' ),
+			array( 'Czym mini grupa różni się od zajęć grupowych?', 'Zajęcia grupowe mają stały grafik i zapisy w aplikacji. Mini grupa to 3–4 osoby, które trenują razem w terminie ustalonym dla nich, z planem dopasowanym do wspólnego celu.' ),
+			array( 'Jak wygląda zapis?', 'Wypełnij formularz na tej stronie. Zadzwonimy w ciągu jednego dnia roboczego, ustalimy skład grupy, dni i godzinę pierwszego treningu.' ),
+		),
 		'treningi' => array(
 			array( 'Jak zacząć współpracę z trenerem?', 'Masz dwie możliwości. Konsultacja stacjonarna z trenerem w studiu jest bezpłatna. Konsultacja razem z pierwszym treningiem wdrożeniowym (ok. 70 minut) kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł: poznamy Twoje cele, sprawdzimy technikę i ułożymy plan.' ),
 			array( 'Ile kosztuje trening personalny?', 'Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł. Trening z wybranym trenerem (Piotr, Tomasz, Patryk, Kasia, Ula, Gustaw) kosztuje 200 zł. Trening za 150 zł i pakiet 10 treningów za 1500 zł są z trenerem klubowym: wtedy trenera dobiera klub. Trening personalny dla dwóch osób kosztuje 250 zł, a pakiet 10 treningów dla dwóch osób 2500 zł. Wspólny trening rodzica z dzieckiem (7–15 lat) kosztuje 200 zł.' ),
@@ -85,6 +94,32 @@ add_shortcode( 'kbm_pricing', function ( $atts ) {
 		if ( $p->is_type( 'variable' ) ) {
 			$vars  = $p->get_available_variations( 'objects' );
 			$first = true;
+			if ( count( $vars ) > 3 ) { // many variants (trainers): one compact dropdown instead of a long list (Tomasz 19.12.2026).
+				$opts = '';
+				$head = '';
+				foreach ( $vars as $v ) {
+					$attrs = $v->get_variation_attributes();
+					$label = implode( ' · ', array_map( 'wc_clean', array_values( $attrs ) ) );
+					$vunit = $v->get_meta( '_kbm_unit' );
+					$price = wp_kses_post( wc_price( wc_get_price_to_display( $v ), array( 'decimals' => 0 ) ) ) . ( $vunit ? '<small> ' . esc_html( $vunit ) . '</small>' : '' );
+					$plain = wp_strip_all_tags( wc_price( wc_get_price_to_display( $v ), array( 'decimals' => 0 ) ) );
+					$opts .= '<option value="' . (int) $v->get_id() . '" data-attrs="' . esc_attr( wp_json_encode( $attrs ) ) . '" data-price="' . esc_attr( $price ) . '"' . ( $first ? ' selected' : '' ) . '>' . esc_html( $label . ' – ' . html_entity_decode( $plain, ENT_QUOTES, 'UTF-8' ) ) . '</option>';
+					if ( $first ) {
+						$head = '<p class="kbm-price__amount" data-kbm-var-price>' . $price . '</p>';
+						foreach ( $attrs as $k => $val ) {
+							$head .= '<input type="hidden" class="kbm-attr" name="' . esc_attr( $k ) . '" value="' . esc_attr( $val ) . '">';
+						}
+					}
+					$first = false;
+				}
+				$key = sanitize_title( (string) array_key_first( $p->get_variation_attributes() ) );
+				echo $head . '<label class="kbm-price__pick"><span>' . ( false !== strpos( $key, 'trener' ) ? 'Wybierz trenera' : 'Wybierz wariant' ) . '</span><select name="variation_id" class="kbm-price__select">' . $opts . '</select></label>';
+				if ( ! $ext ) {
+					echo '<input type="hidden" name="add-to-cart" value="' . (int) $p->get_id() . '">';
+				}
+				$vars = array(); // handled above.
+			}
+			if ( $vars ) :
 			echo '<fieldset class="kbm-price__vars"><legend class="screen-reader-text">Wybierz wariant</legend>';
 			foreach ( $vars as $v ) {
 				$attrs = $v->get_variation_attributes();
@@ -111,6 +146,7 @@ add_shortcode( 'kbm_pricing', function ( $atts ) {
 			if ( ! $ext ) {
 				echo '<input type="hidden" name="add-to-cart" value="' . (int) $p->get_id() . '">';
 			}
+			endif;
 		} else {
 			$was = $sale_to ? '<del class="kbm-price__was">' . wp_kses_post( wc_price( wc_get_price_to_display( $p, array( 'price' => $p->get_regular_price() ) ), array( 'decimals' => 0 ) ) ) . '</del> ' : '';
 			echo '<p class="kbm-price__amount">' . $was . wp_kses_post( wc_price( wc_get_price_to_display( $p ), array( 'decimals' => 0 ) ) ) . ( $unit ? '<small> ' . esc_html( $unit ) . '</small>' : '' ) . '</p>';
@@ -553,7 +589,7 @@ add_filter( 'render_block', function ( $html, $block ) {
 
 /* Mini-group training offer (3–4 people, 75 zł per person per session). [kbm_mini] */
 function kbm_mini_signup_url() {
-	return add_query_arg( 'temat', 'mini-grupa', kbm_url( 'kontakt' ) ) . '#formularz';
+	return kbm_url( 'mini-grupy' ) . '#zapis'; // own sign-up form (Tomasz 19.12.2026).
 }
 add_shortcode( 'kbm_mini', function () {
 	$ph  = kbm_phones();

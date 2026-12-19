@@ -18,7 +18,10 @@ document.addEventListener('DOMContentLoaded', function () {
 			if (e.target.name !== 'variation_id') return;
 			form.querySelectorAll('.kbm-attr').forEach(function (i) { i.remove(); });
 			var attrs = {};
-			try { attrs = JSON.parse(e.target.getAttribute('data-attrs') || '{}'); } catch (err) {}
+			var src = e.target.tagName === 'SELECT' ? e.target.options[e.target.selectedIndex] : e.target;
+			try { attrs = JSON.parse(src.getAttribute('data-attrs') || '{}'); } catch (err) {}
+			var pr = form.querySelector('[data-kbm-var-price]');
+			if (pr && src.getAttribute('data-price')) pr.innerHTML = src.getAttribute('data-price');
 			Object.keys(attrs).forEach(function (k) {
 				var i = document.createElement('input');
 				i.type = 'hidden'; i.className = 'kbm-attr'; i.name = k; i.value = attrs[k];
@@ -73,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 		function send() {
 			var data = {};
-			new FormData(form).forEach(function (v, k) { data[k] = v; });
+			new FormData(form).forEach(function (v, k) { if (k.slice(-2) === '[]') { k = k.slice(0, -2); data[k] = data[k] ? data[k] + ', ' + v : v; } else { data[k] = v; } });
 			fetch(C.rest + 'form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
 				.then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
 				.then(function (res) {

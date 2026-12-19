@@ -12,6 +12,7 @@ function kbm_form_types() {
 		'contact' => array( 'title' => 'Wiadomość z formularza kontaktowego', 'button' => 'Wyślij wiadomość' ),
 		'trial'   => array( 'title' => 'Zapis na bezpłatną konsultację stacjonarną', 'button' => 'Zapisz mnie na konsultację stacjonarną' ),
 		'trainer' => array( 'title' => 'Rezerwacja trenera personalnego', 'button' => 'Zarezerwuj trening' ),
+		'mini'    => array( 'title' => 'Zapis do mini grupy', 'button' => 'Zapisz mnie do mini grupy' ),
 	);
 }
 
@@ -50,6 +51,7 @@ add_shortcode( 'kbm_form', function ( $atts ) {
 	$wm = array(
 		'contact' => array( 'send_contact_message', 'Fill in the KB Motion contact form (question to the gym or a chosen trainer). The visitor reviews it, accepts the privacy consent and submits it.' ),
 		'trainer' => array( 'request_personal_training', 'Fill in the KB Motion personal training booking request: contact details, preferred trainer, package and time of day. The visitor reviews it, accepts the privacy consent and submits it; the club calls back to confirm.' ),
+		'mini'    => array( 'join_mini_group', 'Fill in the KB Motion mini group sign-up (3–4 people, 75 zł per person per training): contact details, own group or club-matched group, goal, level, days and time. The visitor reviews it, accepts the privacy consent and submits it; the club calls back.' ),
 		'trial'   => array( 'book_free_consultation', 'Fill in the request for a free in-studio consultation with a KB Motion trainer: contact details, goal and preferred time. The visitor reviews it, accepts the privacy consent and submits it.' ),
 	);
 	$wm = $wm[ $type ] ?? array( 'kbm_form_' . $type, 'KB Motion form.' );
@@ -82,7 +84,27 @@ add_shortcode( 'kbm_form', function ( $atts ) {
 				echo $f( 'goal', 'Twój główny cel', '<select id="' . $id( 'goal' ) . '" name="goal" toolparamdescription="Main training goal"><option>Redukcja tkanki tłuszczowej</option><option>Budowa siły i sylwetki</option><option>Zdrowy kręgosłup i mobilność</option><option>Powrót do formy po przerwie</option><option>Przygotowanie motoryczne</option><option>Inny</option></select>' );
 				echo $f( 'when', 'Preferowana pora', '<select id="' . $id( 'when' ) . '" name="when" toolparamdescription="Preferred time of day for training"><option>Rano (6–10)</option><option>W ciągu dnia (10–16)</option><option>Po pracy (16–20)</option><option>Wieczorem (20–23)</option><option>Elastycznie</option></select>' );
 			}
-			$msg_label = 'contact' === $type ? 'Wiadomość <span aria-hidden="true">*</span>' : 'Dodatkowe informacje (kontuzje, oczekiwania)';
+			if ( 'mini' === $type ) {
+				$sel = function ( $n, $opts, $desc ) use ( $id ) {
+					$o = '';
+					foreach ( $opts as $x ) {
+						$o .= '<option>' . esc_html( $x ) . '</option>';
+					}
+					return '<select id="' . $id( $n ) . '" name="' . esc_attr( $n ) . '" toolparamdescription="' . esc_attr( $desc ) . '">' . $o . '</select>';
+				};
+				echo $f( 'group', 'Z kim chcesz trenować?', $sel( 'group', array( 'Mam swoją ekipę (2–4 osoby)', 'Mam jedną osobę, dobierzcie resztę', 'Jestem sam(a), dobierzcie mi grupę' ), 'Own group or a group matched by the club' ) );
+				echo $f( 'people', 'Ile osób zapisujesz razem z sobą?', $sel( 'people', array( '1 (tylko ja)', '2', '3', '4' ), 'Number of people signed up including the visitor' ) );
+				echo $f( 'goal', 'Wasz główny cel', $sel( 'goal', array( 'Ogólna sprawność i kondycja', 'Redukcja tkanki tłuszczowej', 'Siła i sylwetka', 'Zdrowy kręgosłup i mobilność', 'Powrót do formy po przerwie', 'Inny' ), 'Main training goal' ) );
+				echo $f( 'level', 'Doświadczenie z treningiem', $sel( 'level', array( 'Dopiero zaczynam', 'Trenowałem(-am) kiedyś', 'Trenuję regularnie' ), 'Training experience' ) );
+				echo $f( 'freq', 'Jak często chcesz trenować?', $sel( 'freq', array( '1 raz w tygodniu', '2 razy w tygodniu', '3 razy w tygodniu', 'Jeszcze nie wiem' ), 'Trainings per week' ) );
+				echo $f( 'when', 'Preferowana pora', $sel( 'when', array( 'Rano (6–10)', 'W ciągu dnia (10–16)', 'Po pracy (16–20)', 'Wieczorem (20–23)', 'Elastycznie' ), 'Preferred time of day' ) );
+				$days = '';
+				foreach ( array( 'Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd' ) as $dn ) {
+					$days .= '<label class="kbm-day"><input type="checkbox" name="days[]" value="' . esc_attr( $dn ) . '"><span>' . esc_html( $dn ) . '</span></label>';
+				}
+				echo '<fieldset class="kbm-field kbm-field--days"><legend>Pasujące dni</legend><div class="kbm-days">' . $days . '</div></fieldset>';
+			}
+			$msg_label = 'contact' === $type ? 'Wiadomość <span aria-hidden="true">*</span>' : ( 'mini' === $type ? 'Imiona osób z ekipy, kontuzje, pytania (opcjonalnie)' : 'Dodatkowe informacje (kontuzje, oczekiwania)' );
 			$msg_pre   = ( 'contact' === $type && isset( $_GET['temat'] ) && 'mini-grupa' === $_GET['temat'] ) ? "Chcę zapisać się na treningi w mini grupie (3–4 osoby, 75 zł za trening).\nMam już ekipę / szukam grupy (niepotrzebne skreśl).\nPasujące dni i godziny: " : '';
 			echo $f( 'message', $msg_label, '<textarea id="' . $id( 'message' ) . '" name="message" toolparamdescription="Message, questions, injuries or expectations" rows="5" maxlength="3000"' . ( 'contact' === $type ? ' required' : '' ) . '>' . esc_textarea( $msg_pre ) . '</textarea>' );
 			?>
@@ -147,6 +169,11 @@ function kbm_handle_form( array $in ) {
 		'package' => sanitize_text_field( $in['package'] ?? '' ),
 		'goal'    => sanitize_text_field( $in['goal'] ?? '' ),
 		'when'    => sanitize_text_field( $in['when'] ?? '' ),
+		'group'   => sanitize_text_field( $in['group'] ?? '' ),
+		'people'  => sanitize_text_field( $in['people'] ?? '' ),
+		'level'   => sanitize_text_field( $in['level'] ?? '' ),
+		'freq'    => sanitize_text_field( $in['freq'] ?? '' ),
+		'days'    => sanitize_text_field( is_array( $in['days'] ?? null ) ? implode( ', ', $in['days'] ) : ( $in['days'] ?? '' ) ),
 		'message' => sanitize_textarea_field( $in['message'] ?? '' ),
 		'page'    => esc_url_raw( $in['kbm_page'] ?? '' ),
 	);
@@ -172,7 +199,7 @@ function kbm_handle_form( array $in ) {
 
 	set_transient( $key, $cnt + 1, 10 * MINUTE_IN_SECONDS );
 
-	$labels = array( 'name' => 'Imię i nazwisko', 'email' => 'E-mail', 'phone' => 'Telefon', 'trainer' => 'Trener', 'package' => 'Oferta', 'goal' => 'Cel', 'when' => 'Pora', 'message' => 'Wiadomość', 'page' => 'Strona' );
+	$labels = array( 'name' => 'Imię i nazwisko', 'email' => 'E-mail', 'phone' => 'Telefon', 'trainer' => 'Trener', 'package' => 'Oferta', 'group' => 'Grupa', 'people' => 'Liczba osób', 'goal' => 'Cel', 'level' => 'Doświadczenie', 'freq' => 'Ile razy w tygodniu', 'days' => 'Dni', 'when' => 'Pora', 'message' => 'Wiadomość', 'page' => 'Strona' );
 	$lines  = array();
 	foreach ( $labels as $k => $l ) {
 		if ( '' !== $d[ $k ] ) {
@@ -209,7 +236,7 @@ function kbm_handle_form( array $in ) {
 	if ( ! $sent ) {
 		return array( true, 'Zgłoszenie zapisaliśmy, ale wysyłka e-maila się opóźnia. Skontaktujemy się z Tobą.' );
 	}
-	return array( true, 'trial' === $type || 'trainer' === $type ? 'Dziękujemy! Zadzwonimy lub napiszemy, aby potwierdzić termin.' : 'Dziękujemy! Wiadomość dotarła. Odezwiemy się najszybciej, jak to możliwe.' );
+	return array( true, 'mini' === $type ? 'Dziękujemy! Zadzwonimy w ciągu jednego dnia roboczego, żeby ustalić skład grupy i termin.' : ( 'trial' === $type || 'trainer' === $type ? 'Dziękujemy! Zadzwonimy lub napiszemy, aby potwierdzić termin.' : 'Dziękujemy! Wiadomość dotarła. Odezwiemy się najszybciej, jak to możliwe.' ) );
 }
 
 /* REST endpoint used by JS. */
