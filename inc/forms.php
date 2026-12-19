@@ -70,7 +70,7 @@ add_shortcode( 'kbm_form', function ( $atts ) {
 				$opts = '<option value="">' . ( 'trainer' === $type ? 'Dobierzcie trenera za mnie' : 'Dowolny / nie wiem' ) . '</option>';
 				foreach ( kbm_trainer_names() as $n ) {
 					$pr    = 'trainer' === $type ? kbm_trainer_price( $n ) : 0;
-					$opts .= '<option value="' . esc_attr( $n ) . '"' . selected( $pre_t, $n, false ) . '>' . esc_html( $n . ( $pr ? ' – ' . $pr . ' zł / trening' : '' ) ) . '</option>';
+					$opts .= '<option value="' . esc_attr( $n ) . '"' . selected( $pre_t, $n, false ) . '>' . esc_html( $n . ( $pr ? ' – ' . $pr . ' zł / trening' . ( $pr < 200 ? ' (trener klubowy, dobiera klub)' : '' ) : '' ) ) . '</option>';
 				}
 				echo $f( 'trainer', 'contact' === $type ? 'Z którym trenerem chcesz się skontaktować?' : 'Preferowany trener', '<select id="' . $id( 'trainer' ) . '" name="trainer" toolparamdescription="Preferred trainer (empty = let the club choose)">' . $opts . '</select>' );
 			}

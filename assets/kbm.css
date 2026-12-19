@@ -543,3 +543,6 @@ html body :is(.is-dark,.is-coal) :is(.kbm-consult__card,.kbm-ticket__body,.kbm-s
 }
 del .woocommerce-Price-amount,del .woocommerce-Price-amount bdi{color:#6b6458}
 .kbm-price__was,del:has(.woocommerce-Price-amount){opacity:1!important;color:#6b6458}
+
+/* 1.0.143: club-trainer note under 150 zł price on trainer cards */
+.kbm-trainer__note{display:block;font-weight:500;font-size:.8rem;color:#bdb7ad;margin-top:.15em}

@@ -129,7 +129,7 @@ function kbm_pages_content() {
 	$k .= kbm_section( kbm_sc( '[kbm_free_entry]' ), 'is-sand' );
 	$k .= kbm_section( kbm_sc( '[kbm_app]' ) );
 	$k .= kbm_section(
-		kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Trenujesz z trenerem?</p><h2>Treningi personalne od 150 zł</h2><p>Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Cena kolejnych treningów zależy od trenera (150 lub 200 zł), a pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Do treningów potrzebny jest karnet, najlepiej Siłownia z trenerem.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz treningi personalne</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja stacjonarna 0 zł</a></div></div>' )
+		kbm_html( '<div class="kbm-inline-cta" style="margin:0"><p class="kbm-eyebrow">Trenujesz z trenerem?</p><h2>Treningi personalne od 150 zł</h2><p>Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł. Trening z wybranym trenerem kosztuje 200 zł. Trening za 150 zł i pakiet 10 treningów za 1500 zł są z trenerem klubowym, którego dobiera klub. Do treningów potrzebny jest karnet, najlepiej Siłownia z trenerem.</p><div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/">Zobacz treningi personalne</a><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/">Konsultacja stacjonarna 0 zł</a></div></div>' )
 	);
 	$k .= kbm_section( kbm_sc( '[kbm_mini]' ), 'is-sand' );
 	$k .= kbm_section(
@@ -150,7 +150,7 @@ function kbm_pages_content() {
 		'Trener personalny we Wrocławiu, <em>który zna Cię z imienia</em>',
 		'Redukcja tkanki tłuszczowej, budowa siły, przygotowanie motoryczne i zdrowy kręgosłup. Indywidualny plan, pełna uwaga trenera i kameralne warunki.',
 		'<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="#pakiety">Zobacz ceny</a><a class="kbm-btn kbm-btn--ghost" href="#rezerwacja">Zarezerwuj trenera</a></div>',
-		'<span>Pierwszy trening + konsultacja 99 zł</span><span>Treningi od 150 zł</span><span>Pakiet 10 treningów z wybranym trenerem 1900 zł</span><span>Pakiet 10 treningów 1500 zł</span><span>Trening dla dwóch osób 250 zł</span><span>Rodzic + dziecko 200 zł</span>'
+		'<span>Pierwszy trening + konsultacja 99 zł</span><span>Trening z wybranym trenerem 200 zł</span><span>Trener klubowy 150 zł (dobiera klub)</span><span>Pakiet 10 treningów z wybranym trenerem 1900 zł</span><span>Pakiet 10 treningów 1500 zł (trenera dobiera klub)</span><span>Trening dla dwóch osób 250 zł</span><span>Rodzic + dziecko 200 zł</span>'
 	);
 	$t .= kbm_section(
 		kbm_head( 'Dla kogo', 'Z czym przychodzą do nas klienci' )
@@ -176,7 +176,7 @@ function kbm_pages_content() {
 	);
 	$t .= kbm_section( kbm_head( 'FAQ', 'Pytania o treningi personalne' ) . kbm_sc( '[kbm_faq set="treningi"]' ) );
 	$t .= kbm_section( kbm_sc( '[kbm_app]' ) );
-	$p['treningi-personalne'] = array( 'Treningi personalne', $t, 'page-landing', 'Trening personalny przy Nyskiej 61A: wybierasz trenera, cena 150 lub 200 zł. Start: konsultacja w studiu 0 zł, z treningiem 99 zł. Pakiety.', 'Trener personalny Wrocław Krzyki – od 150 zł | KB Motion' );
+	$p['treningi-personalne'] = array( 'Treningi personalne', $t, 'page-landing', 'Trening personalny przy Nyskiej 61A: z wybranym trenerem 200 zł, z trenerem klubowym 150 zł. Start: konsultacja w studiu 0 zł, z treningiem 99 zł. Pakiety.', 'Trener personalny Wrocław Krzyki – od 150 zł | KB Motion' );
 
 	/* ---------------- TRENERZY ---------------- */
 	$tr  = kbm_section(

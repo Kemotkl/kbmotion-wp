@@ -16,7 +16,7 @@ function kbm_faq_data() {
 		),
 		'treningi' => array(
 			array( 'Jak zacząć współpracę z trenerem?', 'Masz dwie możliwości. Konsultacja stacjonarna z trenerem w studiu jest bezpłatna. Konsultacja razem z pierwszym treningiem wdrożeniowym (ok. 70 minut) kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł: poznamy Twoje cele, sprawdzimy technikę i ułożymy plan.' ),
-			array( 'Ile kosztuje trening personalny?', 'Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł. Kolejne treningi zależą od trenera: 200 zł (Piotr, Tomasz, Patryk, Kasia, Ula, Gustaw) lub 150 zł (Agata Szewczuk, Aleksander, Paweł). Pakiet 10 treningów z trenerem klubowym kosztuje 1500 zł. Trening personalny dla dwóch osób kosztuje 250 zł, a pakiet 10 treningów dla dwóch osób 2500 zł. Wspólny trening rodzica z dzieckiem (7–15 lat) kosztuje 200 zł.' ),
+			array( 'Ile kosztuje trening personalny?', 'Konsultacja stacjonarna w studiu jest bezpłatna. Konsultacja z pierwszym treningiem w studiu kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł. Trening z wybranym trenerem (Piotr, Tomasz, Patryk, Kasia, Ula, Gustaw) kosztuje 200 zł. Trening za 150 zł i pakiet 10 treningów za 1500 zł są z trenerem klubowym: wtedy trenera dobiera klub. Trening personalny dla dwóch osób kosztuje 250 zł, a pakiet 10 treningów dla dwóch osób 2500 zł. Wspólny trening rodzica z dzieckiem (7–15 lat) kosztuje 200 zł.' ),
 			array( 'Czy mogę trenować razem z dzieckiem?', 'Tak. Trening rodzic + dziecko jest dla dzieci w wieku od 7 do 15 lat i kosztuje 200 zł za wspólny trening. Wchodzicie razem na jednej wejściówce, a na pierwszy trening możecie przyjść bez karnetu. Trenera dobiera klub, dopasowując go do wieku dziecka i Waszego celu.' ),
 			array( 'Czy do treningów personalnych potrzebuję karnetu?', 'Tak, do treningów i pakietów potrzebny jest aktywny karnet na wejście do studia. Najkorzystniejszy jest karnet Siłownia z trenerem (219 zł/mies.) albo „Siłownia - 4 wejścia w miesiącu - z trenerem” (149 zł). Przy treningu rodzic + dziecko wystarczy jeden karnet rodzica, a pierwszy trening odbywa się bez karnetu.' ),
 			array( 'Czy mogę wybrać konkretnego trenera?', 'Tak. Przy pojedynczym treningu wybierasz trenera przy zakupie albo w formularzu rezerwacji, gdzie przy każdym nazwisku widać cenę. W pakiecie 10 treningów trenera dobiera klub.' ),
@@ -185,7 +185,7 @@ add_shortcode( 'kbm_trainers', function ( $atts ) {
 		}
 		$price = (int) get_post_meta( $id, '_kbm_price', true );
 		if ( $price ) {
-			echo '<p class="kbm-trainer__price">' . esc_html( $price ) . ' zł / trening</p>';
+			echo '<p class="kbm-trainer__price">' . esc_html( $price ) . ' zł / trening' . ( $price < 200 ? '<small class="kbm-trainer__note">trener klubowy, przy tej cenie trenera dobiera klub</small>' : '' ) . '</p>';
 		}
 		$ex = get_the_excerpt();
 		if ( $ex && $ex !== $role ) {

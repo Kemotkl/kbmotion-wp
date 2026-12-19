@@ -26,7 +26,7 @@ function kbm_start_landing_filter( $html ) {
 	$html = strtr( $html, array(
 		'<p>Współwłaściciel · ' => '<p>Trener personalny · ', // Tomasz 3.12.2026: no owner info on the site.
 		'<li><b>99 zł</b>płatne na miejscu</li>' => '<li><b>99 zł</b>za całą sesję: rozmowę i pierwszy trening</li>',
-		'pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'pomiary na koniec. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>',
+		'miesiąc karnetu Siłownia z trenerem, plan na dni bez trenera i pomiary na koniec. Od 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>' => 'miesiąc karnetu Siłownia z trenerem. Cena: 1390 zł. Decyzja należy do Ciebie, bez presji na miejscu.</p>', // Tomasz 19.12.2026: no plan/pomiary in Start 30 dni.
 		'<a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od sesji</a>' => '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="kbs-btn kbs-btn--gold" href="' . esc_url( $buy ) . '" data-cta="start30">Kup Start 30 dni</a><a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="after">Zacznij od konsultacji</a></div>',
 	) );
 	// Tomasz 13.12.2026: every booking button jumps straight to the form, not the top of the section.
