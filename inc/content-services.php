@@ -88,7 +88,7 @@ function kbm_service_pages() {
 	);
 	$z .= kbm_section(
 		kbm_head( 'Zapisy', 'Jak się zapisać' )
-		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Wybierz karnet</h3><p>Karnet na 4 albo 8 wejść w miesiącu albo wejście jednorazowe na jedne zajęcia.</p></div><div class="kbm-step kbm-reveal"><h3>Dostań dostęp</h3><p>Po zakupie aktywujemy konto i wysyłamy zaproszenie do aplikacji klubowej.</p></div><div class="kbm-step kbm-reveal"><h3>Zarezerwuj miejsce</h3><p>Wybierasz zajęcia w kalendarzu aplikacji i przychodzisz na Nyską 61A.</p></div></div>' ),
+		. kbm_html( '<div class="kbm-steps"><div class="kbm-step kbm-reveal"><h3>Wybierz karnet</h3><p>Karnet na 4 albo 8 wejść w miesiącu albo wejście jednorazowe na jedne zajęcia.</p></div><div class="kbm-step kbm-reveal"><h3>Załóż konto</h3><p>Karnet kupujesz w aplikacji klubowej KB Motion na kbmotionapp.pl.</p></div><div class="kbm-step kbm-reveal"><h3>Zarezerwuj miejsce</h3><p>Wybierasz zajęcia w kalendarzu aplikacji i przychodzisz na Nyską 61A.</p></div></div>' ),
 		'is-dark'
 	);
 	$z .= kbm_section( kbm_sc( '[kbm_app]' ) );
@@ -186,13 +186,13 @@ function kbm_service_faq() {
 			array( 'Ile kosztuje karnet na siłownię?', 'Od 369 zł miesięcznie przy umowie na 12 miesięcy, 379 zł przy umowie na 6 miesięcy i 399 zł bez zobowiązań. Wejście jednorazowe kosztuje 49 zł.' ),
 			array( 'Czy jest tłoczno?', 'Nie. To kameralne studio o powierzchni 250 m², więc sprzęt jest zwykle wolny, a na sali panuje spokój.' ),
 			array( 'Czy przyjmujecie karty sportowe?', 'Na razie nie. Gdy to się zmieni, poinformujemy o tym na stronie i na Instagramie @kbmotionwroclaw.' ),
-			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze, jednorazowe wejście jest darmowe: odbierzesz je online w systemie klubowym eFitness, wybierając karnet „Siłownia” w cenie 0 zł. Każde kolejne wejście jednorazowe na siłownię kosztuje 49 zł.' ),
+			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze, jednorazowe wejście jest darmowe: odbierzesz je online w aplikacji klubowej KB Motion (kbmotionapp.pl), wybierając „Siłownia – jednorazowe darmowe wejście”. Każde kolejne wejście jednorazowe na siłownię kosztuje 49 zł.' ),
 		),
 		'zajecia'  => array(
 			array( 'Czy dam radę jako osoba początkująca?', 'Tak. Grupy są małe, a prowadząca pokazuje łatwiejsze wersje ćwiczeń i pilnuje techniki każdej osoby.' ),
 			array( 'Co zabrać na zajęcia?', 'Wygodny strój, czyste buty sportowe na zmianę, ręcznik i wodę. Wodę i ręcznik kupisz też w bufecie.' ),
-			array( 'Czy mogę przyjść raz na próbę?', 'Tak. Pierwsze wejście na zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym eFitness (karnet „Zajęcia grupowe” w cenie 0 zł) i zapiszesz się na wybrane zajęcia. Każde kolejne wejście jednorazowe kosztuje 45 zł.' ),
-			array( 'Jak zapisać się na zajęcia?', 'Kupujesz karnet albo wejście jednorazowe, dostajesz zaproszenie do aplikacji klubowej i tam rezerwujesz miejsce.' ),
+			array( 'Czy mogę przyjść raz na próbę?', 'Tak. Pierwsze wejście na zajęcia grupowe jest darmowe: odbierzesz je online w aplikacji klubowej KB Motion (kbmotionapp.pl) i zapiszesz się na wybrane zajęcia. Każde kolejne wejście jednorazowe kosztuje 45 zł.' ),
+			array( 'Jak zapisać się na zajęcia?', 'Zakładasz konto w aplikacji klubowej KB Motion (kbmotionapp.pl), kupujesz tam karnet albo wejście jednorazowe i rezerwujesz miejsce w grafiku.' ),
 		),
 		'bieganie' => array(
 			array( 'Czy muszę przychodzić do studia?', 'Trening siłowy odbywa się w studiu przy Nyskiej 61A, zwykle 1–2 razy w tygodniu. Biegasz po swojemu, a trener dopasowuje obciążenia do Twojego kalendarza.' ),
@@ -203,7 +203,7 @@ function kbm_service_faq() {
 		'kobiety'  => array(
 			array( 'Nigdy nie ćwiczyłam na siłowni. Od czego zacząć?', 'Od bezpłatnej konsultacji stacjonarnej albo konsultacji z pierwszym treningiem w studiu za 99 zł. Trener pokaże podstawowe ćwiczenia i powie, jak trenować dalej.' ),
 			array( 'Czy mogę trenować z trenerką?', 'Tak. Trenera wybierasz sama, przy zakupie treningu albo w formularzu rezerwacji.' ),
-			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym eFitness: karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł.' ),
+			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbierzesz je online w aplikacji klubowej KB Motion (kbmotionapp.pl).' ),
 			array( 'Czy mogę trenować w ciąży albo po porodzie?', 'Zawsze najpierw skonsultuj to z lekarzem. Po jego zgodzie trener dopasuje ćwiczenia i obciążenia do Twojego samopoczucia.' ),
 		),
 	);

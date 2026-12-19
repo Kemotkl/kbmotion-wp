@@ -429,7 +429,7 @@ function kbm_start_call( $html ) {
 }
 
 
-/* One-time free entry (gym or group class), claimed in eFitness: own band just before the sign-up section. */
+/* One-time free entry (gym or group class), claimed in the club app kbmotionapp.pl: own band just before the sign-up section. */
 function kbm_start_free_entry( $html ) {
 	$anchor = '<section class="kbs-sec" id="zapis">';
 	if ( false === strpos( $html, $anchor ) || false !== strpos( $html, 'kbs-free' ) ) {
@@ -453,7 +453,7 @@ function kbm_start_free_entry( $html ) {
 	$band = $css . '<section class="kbs-free" id="darmowe-wejscie" aria-labelledby="kbs-free-h"><div class="kbs-wrap"><div class="kbs-free__card">'
 		. '<div class="kbs-free__badge" aria-hidden="true"><span>0 zł<small>wejście</small></span></div>'
 		. '<div class="kbs-free__txt"><p class="kbs-eyebrow">Wolisz najpierw sam sprawdzić?</p><h2 id="kbs-free-h">Darmowe wejście na siłownię i zajęcia grupowe</h2>'
-		. '<p>Jednorazowe wejście za darmo: potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie i zobacz studio na żywo, zanim cokolwiek kupisz. Odbierzesz je online w systemie klubowym eFitness: karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł.</p></div>'
+		. '<p>Jednorazowe wejście za darmo: potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie i zobacz studio na żywo, zanim cokolwiek kupisz. Odbierzesz je online w aplikacji klubowej KB Motion (kbmotionapp.pl).</p></div>'
 		. '<div class="kbs-free__btns"><a class="kbs-btn kbs-btn--gold" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener" data-cta="free-entry">Odbierz darmowe wejście</a><a class="kbs-btn kbs-btn--ghost" href="#zapis" data-cta="free-entry-consult">Albo umów konsultację</a></div>'
 		. '</div></div></section>' . "\n\n  ";
 	return str_replace( $anchor, $band . $anchor, $html );

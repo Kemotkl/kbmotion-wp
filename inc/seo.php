@@ -287,8 +287,8 @@ add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
 	if ( 'page' === $post_type && function_exists( 'wc_get_page_id' ) ) {
 		$args['post__not_in'] = array_filter( array( wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ), wc_get_page_id( 'shop' ) ) );
 	}
-	if ( 'product' === $post_type ) { // memberships are sold in eFitness: their product URLs point off-site (QA 12.12.2026).
-		$args['tax_query'] = array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => array( 'karnety' ), 'operator' => 'NOT IN' ) );
+	if ( 'product' === $post_type ) { // sold in the club app kbmotionapp.pl: their product URLs point off-site (19.12.2026).
+		$args['tax_query'] = array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => array( 'karnety', 'dla-trenerow', 'treningi-personalne' ), 'operator' => 'NOT IN' ) );
 	}
 	if ( 'page' === $post_type && function_exists( 'kbms_page_id' ) && kbms_page_id() ) {
 		$args['post__not_in']   = (array) ( $args['post__not_in'] ?? array() );

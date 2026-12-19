@@ -9,7 +9,7 @@ function kbm_faq_data() {
 		'karnety'  => array(
 			array( 'Jaki karnet wybrać na start?', 'Jeśli chcesz trenować samodzielnie, wybierz karnet Siłownia: 399 zł miesięcznie bez zobowiązań albo taniej w umowie na 6 miesięcy (379 zł/mies.) lub 12 miesięcy (369 zł/mies.). Jeśli trenujesz z trenerem personalnym, wystarczy karnet Siłownia z trenerem za 219 zł miesięcznie, na czas nieokreślony i bez okresu wypowiedzenia.' ),
 			array( 'Jak wygląda wejście do studia po zakupie?', 'Po opłaceniu zamówienia aktywujemy Twój karnet w systemie klubowym (zwykle tego samego dnia) i potwierdzamy to e-mailem. Trenujesz w godzinach 06:00–23:00.' ),
-			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze wejście na siłownię albo zajęcia grupowe jest darmowe: odbierzesz je online w systemie klubowym eFitness, wybierając karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł. Każde kolejne wejście jednorazowe kosztuje 49 zł na siłownię i 45 zł na zajęcia grupowe.' ),
+			array( 'Czy mogę przyjść tylko raz?', 'Tak. Pierwsze wejście na siłownię albo zajęcia grupowe jest darmowe: odbierzesz je online w aplikacji klubowej KB Motion (kbmotionapp.pl): „Siłownia” albo „Zajęcia grupowe” – jednorazowe darmowe wejście. Każde kolejne wejście jednorazowe kosztuje 49 zł na siłownię i 45 zł na zajęcia grupowe.' ),
 			array( 'Czy karnet można przekazać innej osobie?', 'Nie. Karnety są imienne i przypisane do Twojego konta w aplikacji.' ),
 			array( 'Jakie formy płatności akceptujecie?', 'Płacisz online kartą, BLIK-iem lub szybkim przelewem. Potwierdzenie i paragon dostajesz na e-mail.' ),
 			array( 'Czy mogę odstąpić od umowy?', 'Kupując online jako konsument, możesz odstąpić od umowy w ciągu 14 dni. Jeśli na Twoje wyraźne żądanie zaczniesz korzystać z usługi wcześniej, zwracamy kwotę proporcjonalną do niewykorzystanej części. Szczegóły znajdziesz w regulaminie sklepu.' ),
@@ -33,7 +33,7 @@ function kbm_faq_data() {
 			array( 'Mam kontuzję. Czy mogę trenować?', 'W większości przypadków tak, a trening z trenerem jest wtedy najbezpieczniejszy. Przed pierwszym treningiem wypełnisz krótką ankietę zdrowotną PAR-Q, a trener dopasuje ćwiczenia do Twoich możliwości.' ),
 		),
 		'ogolne'   => array(
-			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe. Odbierzesz je online w systemie klubowym eFitness (przycisk „Odbierz darmowe wejście” na stronie, potem karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł), a potem przychodzisz potrenować i sprawdzić studio, zanim kupisz karnet.' ),
+			array( 'Czy mogę najpierw zobaczyć studio?', 'Tak. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe. Odbierzesz je online w aplikacji klubowej KB Motion (kbmotionapp.pl) (przycisk „Odbierz darmowe wejście” na stronie), a potem przychodzisz potrenować i sprawdzić studio, zanim kupisz karnet.' ),
 			array( 'Gdzie jest studio i w jakich godzinach działa?', 'KB Motion mieści się przy ul. Nyskiej 61A we Wrocławiu. Studio jest otwarte codziennie od 06:00 do 23:00.' ),
 			array( 'Czym KB Motion różni się od zwykłej siłowni?', 'To kameralne studio treningu personalnego o powierzchni 250 m². Zamiast tłumu masz spokojną przestrzeń, strefę siłową i salę fitness oraz trenerów, którzy znają Cię z imienia.' ),
 			array( 'Jak zapisać się na zajęcia grupowe?', 'Na zajęcia zapisujesz się w aplikacji klubowej. Wybierasz karnet na 4 lub 8 wejść w miesiącu albo wejście jednorazowe.' ),
@@ -89,7 +89,7 @@ add_shortcode( 'kbm_pricing', function ( $atts ) {
 			echo '<span class="kbm-price__badge">Najczęściej wybierany</span>';
 		}
 		echo '<h3 class="kbm-price__name">' . esc_html( $p->get_name() ) . '</h3>';
-		$ext = function_exists( 'kbm_is_efitness_product' ) && kbm_is_efitness_product( $p->get_id() ); // memberships are bought in eFitness (Tomasz 11.12.2026).
+		$ext = function_exists( 'kbm_is_app_product' ) && kbm_is_app_product( $p->get_id() ); // bought in the club app kbmotionapp.pl (Tomasz 19.12.2026).
 		echo $ext ? '<div class="kbm-price__form">' : '<form class="kbm-price__form" method="get" action="' . esc_url( $checkout ) . '">';
 		if ( $p->is_type( 'variable' ) ) {
 			$vars  = $p->get_available_variations( 'objects' );
@@ -166,7 +166,7 @@ add_shortcode( 'kbm_pricing', function ( $atts ) {
 			echo '<div class="kbm-price__desc">' . wp_kses_post( wpautop( $desc ) ) . '</div>';
 		}
 		if ( $ext ) {
-			echo '<a class="kbm-btn kbm-btn--' . ( $featured ? 'gold' : 'dark' ) . ' kbm-price__cta" href="' . esc_url( kbm_efitness_buy_url() ) . '">' . esc_html( $p->get_meta( '_kbm_cta' ) ?: 'Kup teraz' ) . '</a>';
+			echo '<a class="kbm-btn kbm-btn--' . ( $featured ? 'gold' : 'dark' ) . ' kbm-price__cta" href="' . esc_url( kbm_product_buy_url( $p->get_id() ) ) . '" data-kbm-app-buy>' . esc_html( $p->get_meta( '_kbm_cta' ) ?: 'Kup teraz' ) . '</a>';
 			echo '</div></article>';
 		} else {
 			echo '<button type="submit" class="kbm-btn kbm-btn--' . ( $featured ? 'gold' : 'dark' ) . ' kbm-price__cta">' . esc_html( $p->get_meta( '_kbm_cta' ) ?: 'Kup teraz' ) . '</button>';
@@ -347,7 +347,7 @@ function kbm_schedule_info() {
 
 add_shortcode( 'kbm_schedule', function () {
 	$items = kbm_get_schedule();
-	$app   = trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kalendarz-zajec';
+	$app   = kbm_schedule_url();
 	if ( ! $items ) {
 		return '<div class="kbm-schedule-empty"><p>Aktualny grafik zajęć grupowych z wolnymi miejscami sprawdzisz i zarezerwujesz w aplikacji klubowej.</p><p><a class="kbm-btn kbm-btn--gold" href="' . esc_url( $app ) . '" target="_blank" rel="noopener">Zobacz grafik i zapisz się</a></p></div>';
 	}
@@ -436,38 +436,33 @@ add_shortcode( 'kbm_contact', function () {
 		}
 		$html .= '</span></li>';
 	}
-	$al    = kbm_app_links();
-	$html .= '<li><span class="kbm-contact__k">Aplikacja klubowa</span><span class="kbm-contact__app"><a href="' . esc_url( $al['ios'] ) . '" target="_blank" rel="noopener">App Store</a><i aria-hidden="true">·</i><a href="' . esc_url( $al['android'] ) . '" target="_blank" rel="noopener">Google Play</a></span><span class="kbm-contact__note">eFitness, z listy wybierz klub KB Motion</span></li>';
+	$html .= '<li><span class="kbm-contact__k">Aplikacja klubowa</span><span class="kbm-contact__app"><a href="' . esc_url( kbm_app_url() ) . '" target="_blank" rel="noopener">kbmotionapp.pl</a></span><span class="kbm-contact__note">karnety, treningi i zapisy na zajęcia</span></li>';
 	$html .= '<li><span class="kbm-contact__k">E-mail</span><a href="mailto:' . esc_attr( kbm_opt( 'email' ) ) . '">' . esc_html( kbm_opt( 'email' ) ) . '</a></li>';
 	$html .= '<li><span class="kbm-contact__k">Godziny</span><span>' . esc_html( kbm_opt( 'hours' ) ) . '</span></li>';
 	$html .= '</ul>';
 	return $html;
 } );
 
-/* Club app (eFitness): two store buttons + "pick KB Motion from the list". [kbm_app] or [kbm_app variant="compact"] */
+/* Club app kbmotionapp.pl (Tomasz 19.12.2026, replaces the eFitness store buttons): [kbm_app] or [kbm_app variant="compact"] */
 function kbm_app_buttons_html() {
-	$l     = kbm_app_links();
-	$apple = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>';
-	$play  = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.2 2.6c-.2.2-.3.6-.3 1v16.8c0 .4.1.8.3 1l9.4-9.4zm10.6 10.6 2.9 2.9-11.2 6.4c-.4.2-.8.2-1.1.1zm4.3-3.9 2.5 1.4c.8.5.8 1.2 0 1.7l-2.5 1.4-3.1-3.1 3.1-3.1zM5.4 1.5c.3-.1.7 0 1.1.2l11.2 6.4-2.9 2.9z"/></svg>';
 	return '<div class="kbm-app__btns">'
-		. '<a class="kbm-store" href="' . esc_url( $l['ios'] ) . '" target="_blank" rel="noopener">' . $apple . '<span><small>Pobierz z</small>App Store</span></a>'
-		. '<a class="kbm-store" href="' . esc_url( $l['android'] ) . '" target="_blank" rel="noopener">' . $play . '<span><small>Pobierz z</small>Google Play</span></a>'
+		. '<a class="kbm-btn kbm-btn--gold" href="' . esc_url( kbm_app_url( 'rejestracja' ) ) . '" target="_blank" rel="noopener">Załóż konto</a>'
+		. '<a class="kbm-btn kbm-btn--ghost" href="' . esc_url( kbm_app_url( 'logowanie' ) ) . '" target="_blank" rel="noopener">Zaloguj się</a>'
 		. '</div>';
 }
 
 add_shortcode( 'kbm_app', function ( $atts ) {
 	$atts = shortcode_atts( array( 'variant' => 'band' ), $atts );
-	$note = '<p class="kbm-app__note"><strong>Ważne:</strong> po zainstalowaniu aplikacji eFitness wybierz z listy klub <strong>KB Motion</strong>.</p>';
 	if ( 'compact' === $atts['variant'] ) {
-		return '<div class="kbm-app kbm-app--compact"><p class="kbm-app__lead"><strong>Zapisy na zajęcia w aplikacji.</strong> W aplikacji eFitness zapisujesz się na zajęcia i sprawdzasz swój karnet.</p>' . kbm_app_buttons_html() . $note . '</div>';
+		return '<div class="kbm-app kbm-app--compact"><p class="kbm-app__lead"><strong>Aplikacja klubowa KB Motion.</strong> Na kbmotionapp.pl kupujesz karnety i treningi, zapisujesz się na zajęcia i sprawdzasz swój karnet.</p>' . kbm_app_buttons_html() . '</div>';
 	}
 	return '<div class="kbm-app kbm-reveal"><div class="kbm-app__txt"><p class="kbm-eyebrow">Aplikacja klubowa</p><h2>Zapisy na zajęcia w aplikacji</h2>'
-		. '<p>W aplikacji klubowej eFitness zapisujesz się na zajęcia grupowe i sprawdzasz swój karnet.</p>'
-		. '<ol class="kbm-app__steps"><li><b>1</b><span>Pobierz aplikację eFitness</span></li><li><b>2</b><span>Z listy klubów wybierz <strong>KB Motion</strong></span></li><li><b>3</b><span>Zaloguj się danymi (e-mail i hasło), które ustawiasz przy zakupie karnetu</span></li></ol></div>'
-		. '<div class="kbm-app__side">' . kbm_app_buttons_html() . '<p class="kbm-app__hint">iPhone: App Store · Android: Google Play</p></div></div>';
+		. '<p>W aplikacji klubowej KB Motion na kbmotionapp.pl kupujesz karnety i treningi, zapisujesz się na zajęcia grupowe i sprawdzasz swój karnet.</p>'
+		. '<ol class="kbm-app__steps"><li><b>1</b><span>Wejdź na <strong>kbmotionapp.pl</strong></span></li><li><b>2</b><span>Załóż konto albo zaloguj się</span></li><li><b>3</b><span>Wybierz karnet lub trening i zapisz się na zajęcia w grafiku</span></li></ol></div>'
+		. '<div class="kbm-app__side">' . kbm_app_buttons_html() . '<p class="kbm-app__hint">Działa w przeglądarce na telefonie i komputerze</p></div></div>';
 } );
 
-/* One-time free entry to the gym or a group class, claimed in eFitness. [kbm_free_entry] – light "ticket" card, distinct from the dark CTA boxes. */
+/* One-time free entry to the gym or a group class, claimed in the club app kbmotionapp.pl. [kbm_free_entry] – light "ticket" card, distinct from the dark CTA boxes. */
 add_shortcode( 'kbm_free_entry', function ( $atts ) {
 	$atts = shortcode_atts( array( 'h1' => '' ), $atts );
 	$tag  = $atts['h1'] ? 'h1' : 'h2';
@@ -475,7 +470,7 @@ add_shortcode( 'kbm_free_entry', function ( $atts ) {
 	return '<div class="kbm-ticket kbm-reveal">'
 		. '<div class="kbm-ticket__stub" aria-hidden="true"><span class="kbm-ticket__price">0<small>zł</small></span><span class="kbm-ticket__lbl">wejście<br>na start</span></div>'
 		. '<div class="kbm-ticket__body"><p class="kbm-eyebrow">Na dobry początek</p><' . $tag . '>Darmowe wejście na siłownię i zajęcia grupowe</' . $tag . '>'
-		. '<p>Jedno wejście za darmo, żeby sprawdzić studio, zanim kupisz karnet. Potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie. Wejście odbierasz online w systemie klubowym eFitness: karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł.</p>'
+		. '<p>Jedno wejście za darmo, żeby sprawdzić studio, zanim kupisz karnet. Potrenuj w strefie siłowej albo przyjdź na zajęcia w małej grupie. Wejście odbierasz online w aplikacji klubowej KB Motion (kbmotionapp.pl): wybierz siłownię albo zajęcia grupowe.</p>'
 		. '<ul class="kbm-ticket__perks"><li>' . $chk . 'Siłownia codziennie 6:00–23:00</li><li>' . $chk . 'Zajęcia w małych grupach</li><li>' . $chk . 'Bez zobowiązań</li></ul>'
 		. '<div class="kbm-ticket__cta"><a class="kbm-btn kbm-btn--dark" href="' . esc_url( kbm_free_entry_url() ) . '" target="_blank" rel="noopener">Odbierz darmowe wejście</a><a class="kbm-link-arrow" href="' . esc_url( kbm_url( 'karnety' ) ) . '">Zobacz karnety</a></div>'
 		. '</div></div>';
@@ -656,7 +651,7 @@ add_shortcode( 'kbm_quick_buy', function () {
 			$desc0  = '';
 			foreach ( $opts as $val => $o ) {
 				$price = wp_kses_post( wc_price( wc_get_price_to_display( $o[0] ), array( 'decimals' => 0 ) ) );
-				$href  = add_query_arg( array_merge( array( 'add-to-cart' => $single->get_id(), 'variation_id' => $o[0]->get_id() ), array_map( 'rawurlencode', $o[1] ) ), $checkout );
+				$href  = kbm_product_buy_url( $single->get_id() ); // bought in the club app (Tomasz 19.12.2026).
 				if ( $first ) {
 					$price0 = $price;
 					$desc0  = $copy[ $val ][1];

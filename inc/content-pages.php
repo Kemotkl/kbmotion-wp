@@ -6,7 +6,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function kbm_cta_html( $buy = 'Kup karnet', $book = 'Umów trening' ) {
-	return '<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="/karnety/">' . $buy . '</a><a class="kbm-btn kbm-btn--ghost" href="/treningi-personalne/#rezerwacja">' . $book . '</a></div>';
+	return '<div class="kbm-btn-row"><a class="kbm-btn kbm-btn--gold" href="' . esc_url( kbm_app_url( 'app/karnety' ) ) . '">' . $buy . '</a><a class="kbm-btn kbm-btn--ghost" href="/treningi-personalne/#rezerwacja">' . $book . '</a></div>';
 }
 
 function kbm_section( $inner, $class = '', $align = 'wide' ) {
@@ -31,7 +31,7 @@ function kbm_head( $eyebrow, $title, $lead = '', $center = false, $tag = 'h2' ) 
 function kbm_consult_compare_html() {
 	return kbm_html( '<div class="kbm-consult" role="group" aria-label="Jak zacząć: konsultacja stacjonarna lub konsultacja z treningiem">'
 		. '<div class="kbm-consult__card"><p class="kbm-eyebrow">W studiu, ul. Nyska 61A</p><h3>Konsultacja stacjonarna</h3><p class="kbm-consult__price">0 zł</p><p>Spotkanie z trenerem w studiu: rozmowa o Twoim celu, zdrowiu i dotychczasowych treningach, a przy okazji poznasz salę i sprzęt. Doradzimy, od czego zacząć i jaki karnet lub pakiet wybrać.</p><a class="kbm-btn kbm-btn--ghost" href="/trening-probny/#zapis">Zapisz się bezpłatnie</a></div>'
-		. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Od razu z treningiem</p><h3>Konsultacja + trening</h3><p class="kbm-consult__price">99 zł</p><p>Ok. 70 minut z wybranym trenerem na miejscu: konsultacja, pierwszy trening wdrożeniowy i ocena techniki.</p><a class="kbm-btn kbm-btn--gold" href="/treningi-personalne/#pakiety">Kup za 99 zł</a></div>'
+		. '<div class="kbm-consult__card is-gold"><p class="kbm-eyebrow">Od razu z treningiem</p><h3>Konsultacja + trening</h3><p class="kbm-consult__price">99 zł</p><p>Ok. 70 minut z wybranym trenerem na miejscu: konsultacja, pierwszy trening wdrożeniowy i ocena techniki.</p><a class="kbm-btn kbm-btn--gold" href="' . esc_url( kbm_app_url( 'app/treningi' ) ) . '">Kup za 99 zł</a></div>'
 		. '</div>' );
 }
 
@@ -75,7 +75,7 @@ function kbm_pages_content() {
 		. kbm_html( '<div class="kbm-features">'
 			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">01</span><h3>Profesjonalna kadra</h3><p>Trenerzy personalni, którzy uczą świadomego ruchu, pilnują techniki i układają plan pod Ciebie.</p></div>'
 			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">02</span><h3>Strefa siłowa i sala fitness</h3><p>Sprzęt najwyższej klasy w kameralnej przestrzeni. Zawsze znajdziesz wolne stanowisko.</p></div>'
-			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">03</span><h3>Zapisy w aplikacji</h3><p>Zapisy na zajęcia i karnet w telefonie, w aplikacji klubowej eFitness. Trenujesz, kiedy chcesz, od 6:00 do 23:00.</p></div>'
+			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">03</span><h3>Zapisy w aplikacji</h3><p>Zapisy na zajęcia i karnet w telefonie, w aplikacji klubowej KB Motion. Trenujesz, kiedy chcesz, od 6:00 do 23:00.</p></div>'
 			. '<div class="kbm-feature kbm-reveal"><span class="kbm-feature__num">04</span><h3>Prywatność i spokój</h3><p>Elegancja zamiast zgiełku. Skupiasz się na treningu, nie na tłumie dookoła.</p></div>'
 			. '</div>' )
 	);
@@ -86,7 +86,7 @@ function kbm_pages_content() {
 	// Fix the second CTA to point at trainers.
 	$home = str_replace( '<a class="kbm-btn kbm-btn--ghost" href="/treningi-personalne/#rezerwacja">Poznaj trenerów</a>', '<a class="kbm-btn kbm-btn--ghost" href="/trenerzy/">Poznaj trenerów</a>', $home );
 	$home .= kbm_section(
-		kbm_head( 'Cennik', 'Wybierz karnet<br>w 30 sekund', 'Bez ukrytych opłat. Kupujesz online, płacisz BLIK-iem lub kartą, a my aktywujemy dostęp w aplikacji.', true )
+		kbm_head( 'Cennik', 'Wybierz karnet<br>w 30 sekund', 'Bez ukrytych opłat. Kupujesz online w aplikacji klubowej KB Motion, płacisz BLIK-iem lub kartą.', true )
 		. kbm_sc( '[kbm_pricing cat="karnety" limit="3"]' )
 		. kbm_html( '<p style="text-align:center;margin-top:28px"><a class="kbm-link-arrow" href="/karnety/">Pełny cennik i wejścia jednorazowe</a></p>' ),
 		'is-sand'
@@ -168,7 +168,7 @@ function kbm_pages_content() {
 		'is-dark'
 	);
 	$t .= kbm_section(
-		kbm_html( '<div class="kbm-split"><div><div id="rezerwacja"></div><p class="kbm-eyebrow">Rezerwacja trenera</p><h2>Zarezerwuj trening</h2><p class="kbm-lead">Wybierz trenera i porę, a my oddzwonimy z konkretnym terminem. Zwykle odpowiadamy w ciągu kilku godzin.</p><p>Wolisz od razu zapłacić? <a href="#pakiety">Kup trening online</a>.</p>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div>' ) . kbm_sc( '[kbm_form type="trainer"]' ) . kbm_html( '</div></div>' )
+		kbm_html( '<div class="kbm-split"><div><div id="rezerwacja"></div><p class="kbm-eyebrow">Rezerwacja trenera</p><h2>Zarezerwuj trening</h2><p class="kbm-lead">Wybierz trenera i porę, a my oddzwonimy z konkretnym terminem. Zwykle odpowiadamy w ciągu kilku godzin.</p><p>Wolisz od razu zapłacić? <a href="' . esc_url( kbm_app_url( 'app/treningi' ) ) . '">Kup trening online</a>.</p>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div>' ) . kbm_sc( '[kbm_form type="trainer"]' ) . kbm_html( '</div></div>' )
 	);
 	$t .= kbm_section(
 		kbm_head( 'Zespół', 'Nasi trenerzy' ) . kbm_sc( '[kbm_trainers]' ),
@@ -262,7 +262,7 @@ function kbm_pages_content() {
 			. '<header class="kbm-entry__head"><p class="kbm-eyebrow">ul. Nyska 61A · 6:00–23:00</p><h1>Instrukcja wejścia</h1></header>'
 			. '<h2 class="kbm-entry__title">Drzwi są zamknięte?</h2><p class="kbm-entry__sub">Masz dwie możliwości:</p>'
 			. '<ol class="kbm-entry__opts">'
-			. '<li class="kbm-entry__opt is-gold"><span class="kbm-entry__num" aria-hidden="true">1</span><h3>Zamów jednorazową wejściówkę</h3><p>Kup wejściówkę na stronie, a otrzymasz jednorazowy kod dostępu do studia.</p><a class="kbm-btn kbm-btn--gold kbm-entry__cta" href="#wejsciowka"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5zm6 0v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2z"/></svg>Zamów wejściówkę</a></li>'
+			. '<li class="kbm-entry__opt is-gold"><span class="kbm-entry__num" aria-hidden="true">1</span><h3>Zamów jednorazową wejściówkę</h3><p>Kup wejściówkę online w aplikacji klubowej KB Motion, a otrzymasz jednorazowy kod dostępu do studia.</p><a class="kbm-btn kbm-btn--gold kbm-entry__cta" href="#wejsciowka"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5zm6 0v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2z"/></svg>Zamów wejściówkę</a></li>'
 			. '<li class="kbm-entry__opt"><span class="kbm-entry__num" aria-hidden="true">2</span><h3>Zadzwoń do nas</h3><p>Zadzwoń pod jeden z numerów, a pomożemy Ci wejść.</p><div class="kbm-entry__phones">'
 			. '<a class="kbm-entry__tel" href="tel:+48606398142"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><b>Piotr</b><span>+48 606 398 142</span></span></a>'
 			. '<a class="kbm-entry__tel" href="tel:+48517322649"><svg class="kbm-entry__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><b>Tomasz</b><span>+48 517 322 649</span></span></a>'

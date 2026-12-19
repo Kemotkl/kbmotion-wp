@@ -22,6 +22,7 @@ function kbm_defaults() {
 		'form_to'          => 'kontakt@kbmotion.pl',
 		'staff_email'      => 'kontakt@kbmotion.pl',
 		'efitness_url'     => 'https://kbmotion-wroclaw.cms.efitness.com.pl',
+		'app_url'          => 'https://kbmotionapp.pl',
 		'instagram'        => 'https://www.instagram.com/kbmotionwroclaw/',
 		'facebook'         => '',
 		'gbp_url'          => '',
@@ -64,31 +65,43 @@ function kbm_phones() {
 	return $out;
 }
 
-/** eFitness page where a visitor claims the one-time free entry (gym or group class). */
+/** Club app kbmotionapp.pl: every purchase on the site goes there (Tomasz 19.12.2026), nothing links to eFitness any more. */
+function kbm_app_url( $path = '' ) {
+	$base = untrailingslashit( (string) ( kbm_opt( 'app_url' ) ?: 'https://kbmotionapp.pl' ) );
+	return $base . '/' . ltrim( (string) $path, '/' );
+}
+
+/** Where a visitor claims the one-time free entry (gym or group class): passes in the club app. */
 function kbm_free_entry_url() {
-	return trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kup-karnet';
+	return kbm_app_url( 'app/karnety' );
 }
 
-/** eFitness shop where every membership and single entry is bought (Tomasz 11.12.2026). */
-function kbm_efitness_buy_url() {
-	return trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kup-karnet';
+/** Group class schedule with booking, in the club app. */
+function kbm_schedule_url() {
+	return kbm_app_url( 'app/grafik' );
 }
 
-/** Products sold in eFitness, not in WooCommerce: everything in the "karnety" category (memberships and single entry). */
-function kbm_is_efitness_product( $pid ) {
+/** Products sold in the club app, not in WooCommerce: memberships, single entry, trainer pass and all personal training. Only the snack bar (bufet) stays in Woo. */
+function kbm_is_app_product( $pid ) {
 	$pid = (int) $pid;
 	if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
 		$pid = (int) wp_get_post_parent_id( $pid );
 	}
-	if ( $pid && 'wejscie-jednorazowe' === get_post_field( 'post_name', $pid ) ) {
-		return false; // single entry is bought on the site again, publicly (Tomasz 17.12.2026); memberships stay in eFitness.
+	return $pid && has_term( array( 'karnety', 'dla-trenerow', 'treningi-personalne' ), 'product_cat', $pid );
+}
+
+/** App page for a product: personal training (packages, Start 30 dni, consultation) → /app/treningi, everything else → /app/karnety. */
+function kbm_product_buy_url( $pid = 0 ) {
+	$pid = (int) $pid;
+	if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
+		$pid = (int) wp_get_post_parent_id( $pid );
 	}
-	return $pid && has_term( 'karnety', 'product_cat', $pid );
+	return kbm_app_url( $pid && has_term( 'treningi-personalne', 'product_cat', $pid ) ? 'app/treningi' : 'app/karnety' );
 }
 
 /**
  * Hidden direct purchase of the single entry on the site (Tomasz 14.12.2026).
- * Everything public still points to eFitness. Only a visitor who opened
+ * Legacy (unused since 19.12.2026, all purchases go to kbmotionapp.pl). Only a visitor who opened
  * /produkt/wejscie-jednorazowe/?dostep=<key> can buy it through the normal Woo checkout.
  * The key is generated on the server and kept out of the public repository.
  */
@@ -163,7 +176,7 @@ add_action( 'admin_init', function () {
 					$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 				} elseif ( 'chat_extra' === $k ) {
 					$out[ $k ] = sanitize_textarea_field( $in[ $k ] ?? '' );
-				} elseif ( in_array( $k, array( 'efitness_url', 'instagram', 'facebook', 'gbp_url' ), true ) ) {
+				} elseif ( in_array( $k, array( 'efitness_url', 'app_url', 'instagram', 'facebook', 'gbp_url' ), true ) ) {
 					$out[ $k ] = esc_url_raw( $in[ $k ] ?? '' );
 				} elseif ( in_array( $k, array( 'form_to', 'staff_email', 'email' ), true ) ) {
 					$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
@@ -193,7 +206,7 @@ function kbm_settings_page() {
 		),
 		'Formularze i sklep' => array(
 			'form_to' => 'Formularze wysyłane na', 'staff_email' => 'Aktywacja karnetów (e-mail obsługi)',
-			'efitness_url' => 'Adres eFitness', 'turnstile_site' => 'Cloudflare Turnstile – site key (opcjonalnie)',
+			'app_url' => 'Aplikacja klubowa – zakupy (kbmotionapp.pl)', 'efitness_url' => 'Adres eFitness (nieużywany na stronie)', 'turnstile_site' => 'Cloudflare Turnstile – site key (opcjonalnie)',
 			'turnstile_secret' => 'Cloudflare Turnstile – secret (opcjonalnie)',
 		),
 		'Faktury (Fakturownia)' => array(

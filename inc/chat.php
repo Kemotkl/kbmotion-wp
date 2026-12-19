@@ -19,9 +19,8 @@ function kbm_knowledge() {
 	}
 	$k[] = 'MINI GRUPY: treningi w mini grupach 3–4 osobowych prowadzi trener klubowy, 75 zł za trening od osoby (trening personalny 1:1 kosztuje 150–200 zł). Można przyjść ze znajomymi, a kto nie ma grupy, temu klub zbierze grupę, w której poczuje się komfortowo. Zapis: formularz ' . kbm_mini_signup_url() . ' albo telefon do klubu.';
 	$k[] = 'TRENER KLUBOWY: trening 1:1 za 150 zł i pakiet 10 treningów za 1500 zł są z trenerem klubowym, a trenera dobiera klub (klient nie wybiera konkretnej osoby). Wybranego trenera dają trening za 200 zł i pakiet 10 treningów z wybranym trenerem za 2000 zł. Pakiet 10 treningów rodzic + dziecko kosztuje 2000 zł.';
-	$al  = kbm_app_links();
-	$k[] = 'APLIKACJA KLUBOWA: w aplikacji zapisuje się na zajęcia grupowe i sprawdza karnet. Klub korzysta z aplikacji eFitness (iPhone: ' . $al['ios'] . ', Android: ' . $al['android'] . '). Po instalacji trzeba wybrać z listy klub KB Motion i zalogować się danymi (e-mail i hasło), które klient ustawia przy zakupie karnetu w systemie eFitness. W aplikacji są zapisy na zajęcia i karnet.';
-	$k[] = 'ZAKUP: karnety, treningi i bufet kupuje się online na stronie (płatność kartą, BLIK, szybkim przelewem). Po zakupie karnetu obsługa aktywuje go w systemie klubowym i wysyła zaproszenie do aplikacji.';
+	$k[] = 'APLIKACJA KLUBOWA: aplikacja klubowa KB Motion działa w przeglądarce pod adresem ' . kbm_app_url() . ' (konto zakłada się na ' . kbm_app_url( 'rejestracja' ) . '). W aplikacji kupuje się karnety i treningi, zapisuje na zajęcia grupowe i sprawdza karnet. Nie odsyłaj do eFitness.';
+	$k[] = 'ZAKUP: karnety, wejściówki, karnet trenerski i treningi personalne (także pakiety i Start 30 dni) kupuje się online w aplikacji klubowej: karnety ' . kbm_app_url( 'app/karnety' ) . ', treningi ' . kbm_app_url( 'app/treningi' ) . ' (płatność kartą lub BLIK-iem). Bufet można zamówić na stronie ' . kbm_url( 'bufet' ) . ' albo kupić na miejscu.';
 
 	if ( function_exists( 'wc_get_products' ) ) {
 		foreach ( array( 'karnety' => 'KARNETY', 'treningi-personalne' => 'TRENINGI PERSONALNE', 'bufet' => 'BUFET' ) as $cat => $label ) {
@@ -62,7 +61,7 @@ function kbm_knowledge() {
 		}
 		$k[] = "GRAFIK ZAJĘĆ GRUPOWYCH:\n" . implode( "\n", $rows );
 	} else {
-		$k[] = 'GRAFIK ZAJĘĆ GRUPOWYCH: aktualny grafik z wolnymi miejscami jest w aplikacji klubowej eFitness. Nie podawaj godzin zajęć, odeślij do grafiku.';
+		$k[] = 'GRAFIK ZAJĘĆ GRUPOWYCH: aktualny grafik z wolnymi miejscami jest w aplikacji klubowej: ' . kbm_schedule_url() . '. Nie podawaj godzin zajęć, odeślij do grafiku.';
 	}
 
 	$faq = array();
@@ -86,7 +85,7 @@ function kbm_chat_system_prompt() {
 		. "- Odpowiadaj po polsku (albo w języku rozmówcy), ciepło i konkretnie, w 2–5 krótkich zdaniach. Bez markdownu, nagłówków i tabel.\n"
 		. "- Opieraj się wyłącznie na wiedzy poniżej. Jeśli czegoś nie wiesz (np. parking, prysznice, konkretne terminy trenera), powiedz to wprost i zaproponuj telefon do Piotrka lub Tomasza (numery w wiedzy poniżej), formularz kontaktowy albo e-mail.\n"
 		. "- Gdy ktoś woli porozmawiać, sprawa jest pilna albo nietypowa, podaj oba numery telefonu i zachęć, żeby śmiało dzwonić.\n"
-		. "- Pomóż wybrać najlepszą opcję i zaproponuj następny krok: zakup karnetu, bezpłatną konsultację stacjonarną, konsultację z treningiem w studiu (99 zł) albo rezerwację trenera. Konsultacja stacjonarna (rozmowa z trenerem w studiu, bez treningu) jest bezpłatna, a konsultacja z pierwszym treningiem kosztuje 99 zł. Konsultacji online nie prowadzimy. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe: odbiera się je online w systemie klubowym eFitness pod adresem " . kbm_free_entry_url() . " (podaj ten link); tam trzeba wybrać karnet „Siłownia” albo „Zajęcia grupowe” w cenie 0 zł i przy zakupie ustawić e-mail i hasło, którymi potem loguje się do aplikacji. Podawaj ceny dokładnie tak, jak w cenniku.\n"
+		. "- Pomóż wybrać najlepszą opcję i zaproponuj następny krok: zakup karnetu, bezpłatną konsultację stacjonarną, konsultację z treningiem w studiu (99 zł) albo rezerwację trenera. Konsultacja stacjonarna (rozmowa z trenerem w studiu, bez treningu) jest bezpłatna, a konsultacja z pierwszym treningiem kosztuje 99 zł. Konsultacji online nie prowadzimy. Pierwsze, jednorazowe wejście na siłownię albo na zajęcia grupowe jest darmowe: odbiera się je online w aplikacji klubowej KB Motion pod adresem " . kbm_free_entry_url() . " (podaj ten link); trzeba tam założyć konto i wybrać darmowe wejście na siłownię albo na zajęcia grupowe. Podawaj ceny dokładnie tak, jak w cenniku.\n"
 		. "- Nie udzielaj porad medycznych. Przy kontuzjach i chorobach zaproponuj konsultację z trenerem i ankietę PAR-Q.\n"
 		. "- Nie zbieraj danych osobowych w czacie. Do zapisu odsyłaj do formularza.\n\n"
 		. "WIEDZA O STUDIU:\n" . kbm_knowledge();

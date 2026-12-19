@@ -46,7 +46,6 @@ function kbm_ag_gym_info() {
 	foreach ( kbm_phones() as $p ) {
 		$phones[] = array( 'name' => 'Piotr' === $p['who'] ? 'Piotr Brzóstowicz (trener)' : 'Tomasz Kluzek (trener)', 'phone' => $p['num'] );
 	}
-	$app = kbm_app_links();
 	return array(
 		'name'           => 'KB Motion',
 		'type'           => 'Siłownia i studio treningu personalnego',
@@ -65,9 +64,9 @@ function kbm_ag_gym_info() {
 		'website'        => home_url( '/' ),
 		'instagram'      => kbm_opt( 'instagram' ),
 		'entry'          => 'Nie ma recepcji. Instrukcja wejścia: ' . kbm_url( 'instrukcja' ),
-		'app'            => array( 'ios' => $app['ios'], 'android' => $app['android'] ),
+		'app'            => array( 'url' => kbm_app_url(), 'memberships' => kbm_app_url( 'app/karnety' ), 'personal_training' => kbm_app_url( 'app/treningi' ), 'schedule' => kbm_schedule_url() ),
 		'first_visit'    => array(
-			'free_entry'          => 'Pierwsze jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbiera się je online w eFitness (karnet „Siłownia” albo „Zajęcia grupowe” za 0 zł).',
+			'free_entry'          => 'Pierwsze jednorazowe wejście na siłownię albo zajęcia grupowe jest darmowe. Odbiera się je online w aplikacji klubowej KB Motion (kbmotionapp.pl).',
 			'free_entry_url'      => kbm_free_entry_url(),
 			'free_consultation'   => 'Konsultacja stacjonarna z trenerem w studiu jest bezpłatna.',
 			'consultation_with_training' => 'Konsultacja z pierwszym treningiem wdrożeniowym w studiu kosztuje 99 zł.',
@@ -135,14 +134,16 @@ function kbm_ag_offers( $category = '' ) {
 						'unit'   => (string) $v->get_meta( '_kbm_unit' ),
 					);
 				}
-				$row['how_to_buy'] = 'Wybierz wariant na stronie produktu i dodaj do koszyka.';
+				$row['how_to_buy'] = function_exists( 'kbm_is_app_product' ) && kbm_is_app_product( $p->get_id() ) ? 'Kup w aplikacji klubowej: ' . kbm_product_buy_url( $p->get_id() ) : 'Wybierz wariant na stronie produktu i dodaj do koszyka.';
 			} else {
 				$row['price'] = (float) $p->get_price();
 				if ( $p->is_on_sale() && $p->get_regular_price() ) {
 					$row['regular_price'] = (float) $p->get_regular_price();
 				}
 				$row['unit'] = (string) $p->get_meta( '_kbm_unit' );
-				if ( $p->is_purchasable() && $p->is_in_stock() && function_exists( 'wc_get_cart_url' ) ) {
+				if ( function_exists( 'kbm_is_app_product' ) && kbm_is_app_product( $p->get_id() ) ) {
+					$row['buy_url'] = kbm_product_buy_url( $p->get_id() ); // bought in the club app kbmotionapp.pl (Tomasz 19.12.2026).
+				} elseif ( $p->is_purchasable() && $p->is_in_stock() && function_exists( 'wc_get_cart_url' ) ) {
 					$row['add_to_cart_url'] = add_query_arg( 'add-to-cart', $p->get_id(), wc_get_cart_url() );
 				}
 				if ( $p->managing_stock() ) {
@@ -173,9 +174,9 @@ function kbm_ag_trainers() {
 
 function kbm_ag_schedule() {
 	$items = kbm_get_schedule();
-	$app   = trailingslashit( kbm_opt( 'efitness_url' ) ) . 'kalendarz-zajec';
+	$app   = kbm_schedule_url();
 	if ( ! $items ) {
-		return array( 'classes' => array(), 'note' => 'Aktualny grafik zajęć grupowych z wolnymi miejscami jest w aplikacji klubowej eFitness. Nie podawaj godzin zajęć z pamięci.', 'booking_url' => $app );
+		return array( 'classes' => array(), 'note' => 'Aktualny grafik zajęć grupowych z wolnymi miejscami jest w aplikacji klubowej KB Motion. Nie podawaj godzin zajęć z pamięci.', 'booking_url' => $app );
 	}
 	$days = kbm_days();
 	$out  = array();
@@ -324,7 +325,7 @@ function kbm_mcp_tools() {
 		array(
 			'name'        => 'get_class_schedule',
 			'title'       => 'KB Motion: grafik zajęć',
-			'description' => 'Get the group class schedule and the booking link (bookings are made in the eFitness club app).',
+			'description' => 'Get the group class schedule and the booking link (bookings are made in the KB Motion club app at kbmotionapp.pl).',
 			'inputSchema' => array( 'type' => 'object', 'properties' => new stdClass(), 'additionalProperties' => false ),
 			'annotations' => $ro,
 		),
@@ -414,7 +415,7 @@ function kbm_ag_md_gym( $d ) {
 	}
 	$md .= '- E-mail: ' . $d['email'] . "\n";
 	$md .= '- Wejście: ' . $d['entry'] . "\n";
-	$md .= '- Aplikacja eFitness: iPhone ' . $d['app']['ios'] . ', Android ' . $d['app']['android'] . "\n";
+	$md .= '- Aplikacja klubowa (zakupy i zapisy): ' . $d['app']['url'] . ' – karnety ' . $d['app']['memberships'] . ', treningi ' . $d['app']['personal_training'] . ', grafik ' . $d['app']['schedule'] . "\n";
 	$md .= '- ' . $d['first_visit']['free_entry'] . ' ' . $d['first_visit']['free_entry_url'] . "\n";
 	$md .= '- ' . $d['first_visit']['free_consultation'] . ' ' . $d['first_visit']['consultation_with_training'] . ' ' . $d['first_visit']['consultation_url'] . "\n\n";
 	foreach ( $d['pages'] as $p ) {
@@ -515,9 +516,9 @@ function kbm_ag_skill_md() {
 		. "- Quote prices exactly as the tools return them; never estimate or invent prices, hours or services. If something is unknown (e.g. parking, a trainer's free slots), say so and give the contact details.\n"
 		. "- Opening hours are 06:00–23:00 every day. Never claim round-the-clock access.\n"
 		. "- There is no reception. Entry instructions: " . kbm_url( 'instrukcja' ) . "\n"
-		. "- The first single visit (gym or group class) is free and is claimed online in eFitness: " . kbm_free_entry_url() . ". An in-studio consultation with a trainer is free; consultation plus a first training session costs 99 PLN: " . kbm_url( 'trening-probny' ) . "\n"
+		. "- The first single visit (gym or group class) is free and is claimed online in the KB Motion club app: " . kbm_free_entry_url() . ". An in-studio consultation with a trainer is free; consultation plus a first training session costs 99 PLN: " . kbm_url( 'trening-probny' ) . "\n"
 		. "- Personal training requires an active membership (cheapest: \"Siłownia z trenerem\").\n"
-		. "- Purchases, bookings and contact forms are done by the user on the website. Give links: memberships " . kbm_url( 'karnety' ) . ", personal training " . kbm_url( 'treningi-personalne' ) . ", trainers " . kbm_url( 'trenerzy' ) . ", schedule " . kbm_url( 'grafik-zajec' ) . ", contact " . kbm_url( 'kontakt' ) . "\n"
+		. "- Memberships, single entries and personal training are bought by the user in the club app: memberships " . kbm_app_url( 'app/karnety' ) . ", personal training " . kbm_app_url( 'app/treningi' ) . ", class booking " . kbm_schedule_url() . ". Never send users to eFitness. Info pages: memberships " . kbm_url( 'karnety' ) . ", personal training " . kbm_url( 'treningi-personalne' ) . ", trainers " . kbm_url( 'trenerzy' ) . ", schedule " . kbm_url( 'grafik-zajec' ) . ", contact " . kbm_url( 'kontakt' ) . "\n"
 		. "- No medical advice. For injuries suggest a consultation with a trainer.\n\n"
 		. "## Contact\n\n"
 		. "E-mail " . kbm_opt( 'email' ) . ( $tel ? ', phone ' . implode( ', ', $tel ) : '' ) . ". Website " . $home . "\n";

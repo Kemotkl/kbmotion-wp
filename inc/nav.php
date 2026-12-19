@@ -36,7 +36,7 @@ function kbm_nav_html() {
 		. '<ul class="kbm-mnav__list">' . $links . '</ul>'
 		. '<details class="kbm-mnav__drop"><summary class="kbm-mnav__btn" aria-label="Menu"><span class="kbm-mnav__bars" aria-hidden="true"><i></i><i></i><i></i></span></summary>'
 		. '<div class="kbm-mnav__panel"><ul class="kbm-mnav__links">' . $links . '</ul>'
-		. '<div class="kbm-mnav__cta"><a class="kbm-btn kbm-btn--gold" href="' . esc_url( home_url( '/karnety/' ) ) . '">Kup karnet</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( home_url( '/treningi-personalne/#rezerwacja' ) ) . '">Umów trening</a></div>'
+		. '<div class="kbm-mnav__cta"><a class="kbm-btn kbm-btn--gold" href="' . esc_url( function_exists( 'kbm_app_url' ) ? kbm_app_url( 'app/karnety' ) : home_url( '/karnety/' ) ) . '">Kup karnet</a><a class="kbm-btn kbm-btn--ghost" href="' . esc_url( home_url( '/treningi-personalne/#rezerwacja' ) ) . '">Umów trening</a></div>'
 		. '<div class="kbm-mnav__phones"><span>Masz pytania? Zadzwoń:</span>' . $ph . '</div>'
 		. '</div></details></nav>';
 }

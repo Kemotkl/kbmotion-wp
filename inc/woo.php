@@ -379,34 +379,30 @@ add_filter( 'woocommerce_gateway_title', function ( $title, $id ) {
 	return $title;
 }, 20, 2 );
 
-/* Order received: the club app is required to enter, so show the store buttons right away. */
-add_action( 'woocommerce_thankyou', function () {
-	echo '<section class="kbm-thanks-app" style="margin:32px 0">' . do_shortcode( '[kbm_app variant="compact"]' ) . '</section>';
-}, 5 );
 
 
-/* Memberships and single entries are bought in eFitness (Tomasz 11.12.2026): product pages, add-to-cart links and product links go straight there. */
+/* Everything except the snack bar is bought in the club app kbmotionapp.pl (Tomasz 19.12.2026): product pages, add-to-cart links and product links go straight there. */
 add_action( 'wp_loaded', function () {
 	$pid = absint( $_REQUEST['add-to-cart'] ?? 0 );
-	if ( $pid && function_exists( 'kbm_is_efitness_product' ) && kbm_is_efitness_product( $pid ) ) {
-		wp_redirect( kbm_efitness_buy_url(), 302 );
+	if ( $pid && function_exists( 'kbm_is_app_product' ) && kbm_is_app_product( $pid ) ) {
+		wp_redirect( kbm_product_buy_url( $pid ), 302 );
 		exit;
 	}
 }, 1 );
 add_action( 'template_redirect', function () {
-	if ( function_exists( 'is_product' ) && is_product() && kbm_is_efitness_product( get_queried_object_id() ) ) {
-		wp_redirect( kbm_efitness_buy_url(), 302 );
+	if ( function_exists( 'is_product' ) && is_product() && kbm_is_app_product( get_queried_object_id() ) ) {
+		wp_redirect( kbm_product_buy_url( get_queried_object_id() ), 302 );
 		exit;
 	}
 }, 1 );
 add_filter( 'post_type_link', function ( $link, $post ) {
-	return ( 'product' === $post->post_type && ! is_admin() && kbm_is_efitness_product( $post->ID ) ) ? kbm_efitness_buy_url() : $link;
+	return ( 'product' === $post->post_type && ! is_admin() && kbm_is_app_product( $post->ID ) ) ? kbm_product_buy_url( $post->ID ) : $link;
 }, 20, 2 );
 add_filter( 'woocommerce_product_add_to_cart_url', function ( $url, $product ) {
-	return kbm_is_efitness_product( $product->get_id() ) ? kbm_efitness_buy_url() : $url;
+	return kbm_is_app_product( $product->get_id() ) ? kbm_product_buy_url( $product->get_id() ) : $url;
 }, 20, 2 );
 add_filter( 'woocommerce_add_to_cart_validation', function ( $ok, $pid ) {
-	return kbm_is_efitness_product( $pid ) ? false : $ok; // also blocks Store API / AJAX adds.
+	return kbm_is_app_product( $pid ) ? false : $ok; // also blocks Store API / AJAX adds.
 }, 20, 2 );
 
 /* Direct buy lands on checkout: drop the "added to cart" success notice there (QA 12.12.2026). */
