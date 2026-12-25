@@ -310,6 +310,39 @@ function kbm_classes_running_now() {
 	return array( '1|18:00|Kondycja: wytrzymałość i siła', '4|18:00|Kondycja: wytrzymałość i siła' );
 }
 
+/* Class type ids in the club app (kbmotionapp.pl, table class_types): the booking link opens the app schedule filtered to that class. */
+function kbm_class_book_url( $name ) {
+	$ids = array(
+		'Core i mobilność'             => 1,
+		'YOGALATES'                    => 2,
+		'Kondycja: baza tlenowa'       => 3,
+		'Kondycja: wytrzymałość i siła' => 4,
+		'Kondycja: siła'               => 5,
+		'Kondycja: wytrzymałość'       => 6,
+		'Mobilność sportowca'          => 7,
+		'Motoryka sportowa'            => 8,
+		'Motoryka: gry zespołowe'      => 9,
+		'Motoryka: rakiety i golf'     => 10,
+		'Pośladki i core'              => 11,
+		'Reset i mobilność'            => 12,
+		'Siła i sylwetka'              => 13,
+		'Siła i technika'              => 14,
+		'Stretching i mobilność'       => 15,
+	);
+	return isset( $ids[ $name ] ) ? add_query_arg( 'typ', $ids[ $name ], kbm_schedule_url() ) : kbm_schedule_url();
+}
+
+/** data-kbm-book = "day|start,day|start"; kbm.js adds the week of the nearest date to the link (client side, so cached pages stay correct). */
+function kbm_class_book_link( $name, $slots, $label ) {
+	$from = defined( 'KBM_CLASSES_FROM' ) ? KBM_CLASSES_FROM : '';
+	$data = array();
+	foreach ( $slots as $s ) {
+		$now    = in_array( $s['day'] . '|' . $s['start'] . '|' . $name, kbm_classes_running_now(), true );
+		$data[] = $s['day'] . '|' . $s['start'] . '|' . ( $now ? '' : $from );
+	}
+	return '<a class="kbm-class__book" href="' . esc_url( kbm_class_book_url( $name ) ) . '" data-kbm-book="' . esc_attr( implode( ',', $data ) ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( 'Zapisz się: ' . $label . ' (aplikacja klubowa, nowa karta)' ) . '">Zapisz się</a>';
+}
+
 /* Validity date, mini-group note and the weekday public holidays without classes (Tomasz 15.12.2026). */
 function kbm_schedule_info() {
 	$from   = defined( 'KBM_CLASSES_FROM' ) ? KBM_CLASSES_FROM : '';
@@ -369,7 +402,9 @@ add_shortcode( 'kbm_schedule', function () {
 	}
 	ob_start();
 	echo $info; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in kbm_schedule_info().
-	echo '<div class="kbm-schedule" role="list" style="--kbm-cols:' . esc_attr( implode( ' ', $cols ) ) . '">';
+	$year   = (int) gmdate( 'Y' );
+	$closed = function_exists( 'kbm_pl_holidays' ) ? array_keys( kbm_pl_holidays( $year ) + kbm_pl_holidays( $year + 1 ) ) : array();
+	echo '<div class="kbm-schedule" data-kbm-closed="' . esc_attr( implode( ',', $closed ) ) . '" role="list" style="--kbm-cols:' . esc_attr( implode( ' ', $cols ) ) . '">';
 	foreach ( $days as $n => $label ) {
 		$has = ! empty( $by[ $n ] );
 		echo '<section class="kbm-schedule__day ' . ( $has ? 'is-class' : 'is-rest' ) . '" data-day="' . (int) $n . '" role="listitem"><h3><span class="kbm-schedule__long">' . esc_html( $label ) . '</span><span class="kbm-schedule__short" aria-hidden="true">' . esc_html( mb_substr( $label, 0, 3 ) ) . '</span><span class="kbm-schedule__today" hidden>Dziś</span></h3>';
@@ -388,8 +423,7 @@ add_shortcode( 'kbm_schedule', function () {
 				if ( $it['trainer'] || $it['level'] ) {
 					echo '<span class="kbm-class__meta">' . esc_html( trim( $it['trainer'] . ( $it['trainer'] && $it['level'] ? ' · ' : '' ) . $it['level'] ) ) . '</span>';
 				}
-				$when = ( $days[ $it['day'] ] ?? '' ) . ' ' . $it['start'];
-				echo '<a class="kbm-class__book" href="' . esc_url( $app ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( 'Zapisz się: ' . $it['name'] . ', ' . $when . ' (aplikacja klubowa, nowa karta)' ) . '">Zapisz się</a>';
+				echo kbm_class_book_link( $it['name'], array( $it ), $it['name'] . ', ' . ( $days[ $it['day'] ] ?? '' ) . ' ' . $it['start'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 				echo '</div>';
 			}
 		}
@@ -406,13 +440,15 @@ add_shortcode( 'kbm_schedule', function () {
 	if ( $about ) {
 		echo '<div class="kbm-schedule__about">';
 		foreach ( $about as $name => $it ) {
-			$when = array();
+			$when  = array();
+			$slots = array();
 			foreach ( $items as $x ) {
 				if ( $x['name'] === $name ) {
+					$slots[] = $x;
 					$when[] = mb_strtolower( $days[ $x['day'] ] ?? '' ) . ' ' . $x['start'];
 				}
 			}
-			echo '<div class="kbm-schedule__about-item"><h3>' . esc_html( $name ) . '</h3><p class="kbm-schedule__when">' . esc_html( implode( ' · ', array_unique( $when ) ) . ( $it['level'] ? ' · ' . $it['level'] : '' ) ) . '</p><p>' . esc_html( $it['desc'] ) . '</p><a class="kbm-class__book" href="' . esc_url( $app ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( 'Zapisz się: ' . $name . ' (aplikacja klubowa, nowa karta)' ) . '">Zapisz się</a></div>';
+			echo '<div class="kbm-schedule__about-item"><h3>' . esc_html( $name ) . '</h3><p class="kbm-schedule__when">' . esc_html( implode( ' · ', array_unique( $when ) ) . ( $it['level'] ? ' · ' . $it['level'] : '' ) ) . '</p><p>' . esc_html( $it['desc'] ) . '</p>' . kbm_class_book_link( $name, $slots, $name ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		}
 		echo '</div>';
 	}

@@ -359,3 +359,28 @@ document.addEventListener('DOMContentLoaded', function () {
 	window.addEventListener('pageshow', function () { d.open = false; sync(); });
 	window.addEventListener('resize', function () { if (window.innerWidth > 1024 && d.open) { d.open = false; sync(); } });
 })();
+
+/* "Zapisz się": open the club app on the week of the nearest date of that class (skips past hours, days before the start date and days without classes). */
+(function () {
+	var g = document.querySelector('[data-kbm-closed]');
+	if (!g) { return; }
+	var closed = g.getAttribute('data-kbm-closed').split(','), now = new Date();
+	function two(n) { return ('0' + n).slice(-2); }
+	var time = two(now.getHours()) + ':' + two(now.getMinutes());
+	document.querySelectorAll('[data-kbm-book]').forEach(function (a) {
+		var slots = a.getAttribute('data-kbm-book').split(',').map(function (s) { return s.split('|'); });
+		for (var i = 0; i < 60; i++) {
+			var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+			var ymd = d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+			var hit = closed.indexOf(ymd) < 0 && slots.some(function (s) {
+				return +s[0] === (d.getDay() || 7) && ymd >= s[2] && (i > 0 || s[1] > time);
+			});
+			if (hit) {
+				var u = new URL(a.href);
+				u.searchParams.set('t', ymd);
+				a.href = u.toString();
+				return;
+			}
+		}
+	});
+})();
