@@ -19,6 +19,11 @@ add_action( 'send_headers', function () {
 	header( 'X-Frame-Options: SAMEORIGIN' );
 	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
+	/* No embedding in foreign frames, no <base> hijack, no plugins (Flash/Java). Scripts stay unrestricted on purpose: Woo, Stripe and Google need them. */
+	header( "Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'", false );
+	if ( function_exists( 'header_remove' ) ) {
+		header_remove( 'X-Powered-By' );
+	}
 	if ( is_ssl() ) {
 		header( 'Strict-Transport-Security: max-age=31536000; includeSubDomains' );
 	}
@@ -69,34 +74,12 @@ function kbm_client_ip() {
 	return $remote;
 }
 
-/**
- * Diagnostics for the CDN header chain (no addresses stored): run with ?kbm_ipdiag=1 on /wp-json/kbm/v1/health.
- * Shows how many X-Forwarded-For entries arrive and whether a probe value sent by the client survives,
- * so the choice in kbm_client_ip() can be checked on production.
- */
-function kbm_ip_diag_record() {
-	$xff   = array_map( 'trim', explode( ',', (string) ( $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '' ) ) );
-	$probe = '8.8.4.4';
-	$row   = array(
-		't'          => gmdate( 'c' ),
-		'xff_n'      => count( array_filter( $xff ) ),
-		'probe_pos'  => array_search( $probe, $xff, true ),
-		'xreal'      => isset( $_SERVER['HTTP_X_REAL_IP'] ) ? ( $_SERVER['HTTP_X_REAL_IP'] === $probe ? 'probe' : 'set' ) : 'none',
-		'cf'         => isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? 'set' : 'none',
-		'xreal_last' => isset( $_SERVER['HTTP_X_REAL_IP'] ) && end( $xff ) === $_SERVER['HTTP_X_REAL_IP'],
-		'picked'     => kbm_client_ip() === $probe ? 'probe' : 'other',
-		'remote_priv' => ! filter_var( $_SERVER['REMOTE_ADDR'] ?? '', FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ),
-	);
-	$log   = (array) get_option( 'kbm_ip_diag', array() );
-	$log[] = $row;
-	update_option( 'kbm_ip_diag', array_slice( $log, -6 ), false );
-}
-add_filter( 'rest_pre_dispatch', function ( $res, $server, $req ) {
-	if ( '/kbm/v1/health' === $req->get_route() && $req->get_param( 'kbm_ipdiag' ) ) {
-		kbm_ip_diag_record();
+/* The ?kbm_ipdiag probe was removed in 1.0.155 after the IP chain was verified; drop its stored log. */
+add_action( 'admin_init', function () {
+	if ( false !== get_option( 'kbm_ip_diag', false ) ) {
+		delete_option( 'kbm_ip_diag' );
 	}
-	return $res;
-}, 10, 3 );
+} );
 
 /* One-shot: clear lockouts recorded under the shared CDN address by older versions. */
 add_action( 'init', function () {

@@ -541,6 +541,9 @@ html body :is(.is-dark,.is-coal) :is(.kbm-consult__card,.kbm-ticket__body,.kbm-s
  .kbm-consent__btns [data-consent-action="accept"]{grid-column:auto!important;order:0!important}
  .kbm-consent__btns .kbm-btn{min-height:40px;padding:.55em .4em;font-size:.78rem;flex:none}
 }
+/* 320-360 px: three buttons must fit inside the box (was 14 px wider than the screen) */
+@media (max-width:600px){.kbm-consent__box{box-sizing:border-box;max-width:100%;min-width:0}.kbm-consent__btns{grid-template-columns:repeat(3,minmax(0,1fr))!important}.kbm-consent__btns .kbm-btn{min-width:0;white-space:normal;line-height:1.2;overflow-wrap:anywhere}}
+@media (max-width:360px){.kbm-consent__btns{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kbm-consent__btns [data-consent-action="accept"]{grid-column:1/-1!important;order:-1!important}}
 del .woocommerce-Price-amount,del .woocommerce-Price-amount bdi{color:#6b6458}
 .kbm-price__was,del:has(.woocommerce-Price-amount){opacity:1!important;color:#6b6458}
 

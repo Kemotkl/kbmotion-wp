@@ -930,7 +930,6 @@ function kbm_write_status() {
 			'log'     => get_option( 'kbm_chat_log', array() ),
 			'today'   => get_option( 'kbm_chat_day', array() ),
 		),
-		'ip_diag'     => get_option( 'kbm_ip_diag', array() ),
 		'order_attribution' => get_option( 'woocommerce_feature_order_attribution_enabled' ),
 		'sec_htaccess' => get_option( 'kbm_sec_htaccess' ),
 		'invoices'    => array(
