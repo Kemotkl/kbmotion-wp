@@ -388,6 +388,8 @@ add_shortcode( 'kbm_schedule', function () {
 				if ( $it['trainer'] || $it['level'] ) {
 					echo '<span class="kbm-class__meta">' . esc_html( trim( $it['trainer'] . ( $it['trainer'] && $it['level'] ? ' · ' : '' ) . $it['level'] ) ) . '</span>';
 				}
+				$when = ( $days[ $it['day'] ] ?? '' ) . ' ' . $it['start'];
+				echo '<a class="kbm-class__book" href="' . esc_url( $app ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( 'Zapisz się: ' . $it['name'] . ', ' . $when . ' (aplikacja klubowa, nowa karta)' ) . '">Zapisz się</a>';
 				echo '</div>';
 			}
 		}
@@ -410,7 +412,7 @@ add_shortcode( 'kbm_schedule', function () {
 					$when[] = mb_strtolower( $days[ $x['day'] ] ?? '' ) . ' ' . $x['start'];
 				}
 			}
-			echo '<div class="kbm-schedule__about-item"><h3>' . esc_html( $name ) . '</h3><p class="kbm-schedule__when">' . esc_html( implode( ' · ', array_unique( $when ) ) . ( $it['level'] ? ' · ' . $it['level'] : '' ) ) . '</p><p>' . esc_html( $it['desc'] ) . '</p></div>';
+			echo '<div class="kbm-schedule__about-item"><h3>' . esc_html( $name ) . '</h3><p class="kbm-schedule__when">' . esc_html( implode( ' · ', array_unique( $when ) ) . ( $it['level'] ? ' · ' . $it['level'] : '' ) ) . '</p><p>' . esc_html( $it['desc'] ) . '</p><a class="kbm-class__book" href="' . esc_url( $app ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( 'Zapisz się: ' . $name . ' (aplikacja klubowa, nowa karta)' ) . '">Zapisz się</a></div>';
 		}
 		echo '</div>';
 	}

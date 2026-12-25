@@ -563,3 +563,22 @@ del .woocommerce-Price-amount,del .woocommerce-Price-amount bdi{color:#6b6458}
 .is-featured .kbm-price__pick>span{color:#bdb7ad}
 .kbm-price__select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:600;padding:13px 40px 13px 14px;border:1.5px solid #d9d2c5;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2385662a' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 12px center/22px;-webkit-appearance:none;appearance:none;color:var(--kbm-text);cursor:pointer}
 .kbm-price__select:focus{outline:0;border-color:var(--kbm-gold);box-shadow:0 0 0 4px rgba(200,161,90,.18)}
+
+/* "Zapisz się" next to every class, opens the club app (1.0.153) */
+.kbm-class__book{display:inline-flex;align-items:center;justify-content:center;justify-self:start;box-sizing:border-box;min-height:38px;margin-top:6px;padding:.4em 1.1em;border-radius:999px;background:var(--kbm-gold);color:#111!important;font-size:.85rem;font-weight:800;line-height:1.2;text-decoration:none!important;white-space:nowrap;transition:background .2s}
+.kbm-class__book:hover{background:var(--kbm-gold-2)}
+.kbm-class__book:focus-visible{outline:3px solid var(--kbm-gold-2);outline-offset:3px}
+.kbm-schedule__about-item{display:flex;flex-direction:column;align-items:flex-start}
+.kbm-schedule__about-item .kbm-class__book{margin-top:auto}
+.kbm-schedule__about-item p:last-of-type{margin-bottom:14px}
+@media (min-width:1024px){.kbm-class__book{justify-self:stretch}.kbm-schedule__about-item .kbm-class__book{align-self:flex-start}}
+@media (max-width:1023px){
+.kbm-class{grid-template-columns:auto minmax(0,1fr) auto}
+.kbm-class__book{min-height:44px;margin-top:0}
+.kbm-class .kbm-class__book{grid-column:3;grid-row:1/span 2;align-self:center}
+}
+@media (max-width:520px){
+.kbm-class{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.kbm-class .kbm-class__book{grid-column:2;grid-row:1}
+.kbm-class__name,.kbm-class__meta{grid-column:1/-1}
+}
