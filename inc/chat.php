@@ -57,7 +57,7 @@ function kbm_knowledge() {
 		$days = kbm_days();
 		$rows = array();
 		foreach ( $sched as $s ) {
-			$rows[] = '- ' . $days[ $s['day'] ] . ' ' . $s['start'] . '–' . $s['end'] . ' ' . $s['name'] . ( $s['trainer'] ? ' (' . $s['trainer'] . ')' : '' );
+			$rows[] = '- ' . $days[ $s['day'] ] . ' ' . $s['start'] . '–' . $s['end'] . ' ' . $s['name'] . ( $s['trainer'] ? ' (' . $s['trainer'] . ')' : '' ) . ( kbm_class_from_label( $s ) ? ', start od ' . kbm_class_from_label( $s ) : '' );
 		}
 		$k[] = "GRAFIK ZAJĘĆ GRUPOWYCH:\n" . implode( "\n", $rows );
 	} else {

@@ -318,15 +318,15 @@ document.addEventListener('DOMContentLoaded', function () {
 	});
 })();
 
-/* After the new timetable starts, drop the "running now / from 4 January" marks even on a cached page. */
+/* Once a class has started, drop its "running now / from <date>" mark even on a cached page. */
 (function () {
-	var l = document.querySelector('[data-kbm-until]');
-	if (!l) { return; }
 	var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-	if (t < l.getAttribute('data-kbm-until')) { return; }
-	l.remove();
-	document.querySelectorAll('.kbm-class__badge').forEach(function (b) { b.remove(); });
-	document.querySelectorAll('.kbm-class.is-now,.kbm-class.is-soon').forEach(function (c) { c.classList.remove('is-now', 'is-soon'); });
+	document.querySelectorAll('[data-kbm-until]').forEach(function (m) {
+		if (t < m.getAttribute('data-kbm-until')) { return; }
+		var c = m.closest('.kbm-class');
+		if (c) { c.classList.remove('is-now', 'is-soon'); }
+		m.remove();
+	});
 })();
 
 /* Wejściówka card: gym / group class choice updates price and description (Tomasz 17.12.2026). */

@@ -307,7 +307,24 @@ function kbm_get_schedule() {
 
 /* Classes that already run before the new timetable starts (Tomasz 16.12.2026): day|start|name. */
 function kbm_classes_running_now() {
-	return array( '1|18:00|Kondycja: wytrzymałość i siła', '4|18:00|Kondycja: wytrzymałość i siła' );
+	return array( '1|18:30|Kondycja: wytrzymałość i siła', '4|18:30|Kondycja: wytrzymałość i siła' );
+}
+
+/* First date of a class (Y-m-d); empty = already running. */
+function kbm_class_from( $it ) {
+	$key = $it['day'] . '|' . $it['start'] . '|' . $it['name'];
+	if ( in_array( $key, kbm_classes_running_now(), true ) ) {
+		return '';
+	}
+	$late = kbm_classes_from_dates();
+	return $late[ $key ] ?? ( defined( 'KBM_CLASSES_FROM' ) ? KBM_CLASSES_FROM : '' );
+}
+
+/* First date as text ("19 stycznia") while it is still ahead, otherwise ''. */
+function kbm_class_from_label( $it ) {
+	$months = array( 1 => 'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia' );
+	$from   = kbm_class_from( $it );
+	return $from && wp_date( 'Y-m-d' ) < $from ? (int) substr( $from, 8, 2 ) . ' ' . $months[ (int) substr( $from, 5, 2 ) ] : '';
 }
 
 /* Class type ids in the club app (kbmotionapp.pl, table class_types): the booking link opens the app schedule filtered to that class. */
@@ -334,11 +351,9 @@ function kbm_class_book_url( $name ) {
 
 /** data-kbm-book = "day|start,day|start"; kbm.js adds the week of the nearest date to the link (client side, so cached pages stay correct). */
 function kbm_class_book_link( $name, $slots, $label ) {
-	$from = defined( 'KBM_CLASSES_FROM' ) ? KBM_CLASSES_FROM : '';
 	$data = array();
 	foreach ( $slots as $s ) {
-		$now    = in_array( $s['day'] . '|' . $s['start'] . '|' . $name, kbm_classes_running_now(), true );
-		$data[] = $s['day'] . '|' . $s['start'] . '|' . ( $now ? '' : $from );
+		$data[] = $s['day'] . '|' . $s['start'] . '|' . kbm_class_from( $s );
 	}
 	return '<a class="kbm-class__book" href="' . esc_url( kbm_class_book_url( $name ) ) . '" data-kbm-book="' . esc_attr( implode( ',', $data ) ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( 'Zapisz się: ' . $label . ' (aplikacja klubowa, nowa karta)' ) . '">Zapisz się</a>';
 }
@@ -355,8 +370,13 @@ function kbm_schedule_info() {
 	};
 	echo '<div class="kbm-schedule__info">';
 	echo '<p class="kbm-schedule__info-main">';
-	if ( $from && $today < $from ) {
-		echo '<span class="kbm-schedule__legend" data-kbm-until="' . esc_attr( $from ) . '"><span class="kbm-class__badge is-now">Już teraz</span> te zajęcia odbywają się już teraz. <span class="kbm-class__badge is-soon">Od ' . esc_html( $fmt( $from ) ) . '</span> pozostałe startują ' . esc_html( $fmt( $from ) . ' ' . substr( $from, 0, 4 ) ) . ', zapisy w aplikacji klubowej.</span> ';
+	$last = max( array_merge( array( $from ), array_values( kbm_classes_from_dates() ) ) );
+	if ( $last && $today < $last ) {
+		echo '<span class="kbm-schedule__legend" data-kbm-until="' . esc_attr( $last ) . '">';
+		if ( $from && $today < $from ) {
+			echo '<span data-kbm-until="' . esc_attr( $from ) . '"><span class="kbm-class__badge is-now">Już teraz</span> te zajęcia odbywają się już teraz. </span>';
+		}
+		echo 'Zajęcia z oznaczeniem <span class="kbm-class__badge is-soon">Od…</span> startują w podanym dniu, zapisy w aplikacji klubowej.</span> ';
 	}
 	echo 'Wszystkie zajęcia prowadzimy w mini grupach, więc trener ma czas dla każdej osoby na sali.</p>';
 	if ( function_exists( 'kbm_pl_holidays' ) ) {
@@ -391,8 +411,6 @@ add_shortcode( 'kbm_schedule', function () {
 	}
 	$from       = defined( 'KBM_CLASSES_FROM' ) ? KBM_CLASSES_FROM : '';
 	$pre        = $from && ( function_exists( 'wp_date' ) ? wp_date( 'Y-m-d' ) : gmdate( 'Y-m-d' ) ) < $from;
-	$mon        = array( 1 => 'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia' );
-	$from_label = $from ? (int) substr( $from, 8, 2 ) . ' ' . $mon[ (int) substr( $from, 5, 2 ) ] : '';
 	ob_start();
 	kbm_schedule_info();
 	$info = ob_get_clean();
@@ -414,10 +432,13 @@ add_shortcode( 'kbm_schedule', function () {
 			foreach ( $by[ $n ] as $it ) {
 				$badge = '';
 				$cls   = 'kbm-class';
-				if ( $pre ) { // before the new timetable starts: mark what already runs (Tomasz 16.12.2026).
-					$now   = in_array( $it['day'] . '|' . $it['start'] . '|' . $it['name'], kbm_classes_running_now(), true );
-					$cls  .= $now ? ' is-now' : ' is-soon';
-					$badge = $now ? '<span class="kbm-class__badge is-now">Już teraz</span>' : '<span class="kbm-class__badge is-soon">Od ' . esc_html( $from_label ) . '</span>';
+				$soon  = kbm_class_from_label( $it );
+				if ( $soon ) { // not started yet: show its own first date (Tomasz 26.12.2026).
+					$cls  .= ' is-soon';
+					$badge = '<span class="kbm-class__badge is-soon" data-kbm-until="' . esc_attr( kbm_class_from( $it ) ) . '">Od ' . esc_html( $soon ) . '</span>';
+				} elseif ( $pre && '' === kbm_class_from( $it ) ) { // before the new timetable starts: mark what already runs (Tomasz 16.12.2026).
+					$cls  .= ' is-now';
+					$badge = '<span class="kbm-class__badge is-now" data-kbm-until="' . esc_attr( $from ) . '">Już teraz</span>';
 				}
 				echo '<div class="' . esc_attr( $cls ) . '"><span class="kbm-class__time">' . esc_html( $it['start'] . ( $it['end'] ? '–' . $it['end'] : '' ) ) . '</span><strong class="kbm-class__name">' . esc_html( $it['name'] ) . ( $badge ? ' ' . $badge : '' ) . '</strong>';
 				if ( $it['trainer'] || $it['level'] ) {

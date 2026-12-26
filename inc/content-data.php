@@ -232,11 +232,11 @@ function kbm_posts_data() {
 }
 
 /**
- * Weekly group-class schedule (Tomasz 15.12.2026, valid from 4.01.2027).
+ * Weekly group-class schedule (Tomasz 15.12.2026, valid from 4.01.2027; hours and start dates changed 26.12.2026, see kbm_classes_from_dates).
  * Rows: day (1 = Monday), start, end, name, trainer. One description per class name (kbm_class_descriptions).
  * Changing this list: bump KBM_CLASSES_REV so the installer replaces the kbm_class posts.
  */
-define( 'KBM_CLASSES_REV', '2027-01b' ); // 19.12.2026: names as in kbmotionapp.pl (Tomasz).
+define( 'KBM_CLASSES_REV', '2027-01c' ); // 26.12.2026: Agata 18:30 and 19:40 (Tomasz), same as kbmotionapp.pl.
 define( 'KBM_CLASSES_FROM', '2027-01-04' );
 
 function kbm_classes_data() {
@@ -245,8 +245,8 @@ function kbm_classes_data() {
 	$g  = 'Agata Kublicka';
 	$ua = 'Ula Mydłowska / Aleksander Przychodzeń';
 	return array(
-		array( 1, '18:00', '18:55', 'Kondycja: wytrzymałość i siła', $g ),
-		array( 1, '19:15', '20:10', 'Stretching i mobilność', $g ),
+		array( 1, '18:30', '19:25', 'Kondycja: wytrzymałość i siła', $g ),
+		array( 1, '19:40', '20:35', 'Stretching i mobilność', $g ),
 		array( 1, '19:15', '20:10', 'Motoryka sportowa', $a ),
 		array( 1, '20:15', '21:10', 'Mobilność sportowca', $a ),
 		array( 2, '07:00', '07:55', 'Motoryka: rakiety i golf', $a ),
@@ -260,10 +260,21 @@ function kbm_classes_data() {
 		array( 3, '19:15', '20:10', 'Core i mobilność', $a ),
 		array( 4, '07:00', '07:55', 'Kondycja: siła', $a ),
 		array( 4, '08:00', '08:55', 'Motoryka: gry zespołowe', $a ),
-		array( 4, '18:00', '18:55', 'Kondycja: wytrzymałość i siła', $g ),
-		array( 4, '19:15', '20:10', 'Stretching i mobilność', $g ),
+		array( 4, '18:30', '19:25', 'Kondycja: wytrzymałość i siła', $g ),
+		array( 4, '19:40', '20:35', 'Stretching i mobilność', $g ),
 		array( 5, '07:00', '07:55', 'Kondycja: wytrzymałość', $a ),
 		array( 5, '08:15', '09:10', 'Reset i mobilność', $a ),
+	);
+}
+
+/* Classes that start later than KBM_CLASSES_FROM (Tomasz 26.12.2026): day|start|name => first date. */
+function kbm_classes_from_dates() {
+	return array(
+		'1|19:15|Motoryka sportowa'   => '2027-01-18',
+		'1|20:15|Mobilność sportowca' => '2027-01-18',
+		'2|17:15|Siła i technika'     => '2027-01-19',
+		'2|18:30|Pośladki i core'     => '2027-01-19',
+		'2|19:45|Core i mobilność'    => '2027-01-19',
 	);
 }
 

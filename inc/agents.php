@@ -181,7 +181,7 @@ function kbm_ag_schedule() {
 	$days = kbm_days();
 	$out  = array();
 	foreach ( $items as $s ) {
-		$out[] = array_filter( array( 'day' => $days[ $s['day'] ] ?? '', 'start' => $s['start'], 'end' => $s['end'], 'name' => $s['name'], 'trainer' => $s['trainer'], 'level' => $s['level'] ) );
+		$out[] = array_filter( array( 'day' => $days[ $s['day'] ] ?? '', 'start' => $s['start'], 'end' => $s['end'], 'name' => $s['name'], 'trainer' => $s['trainer'], 'level' => $s['level'], 'starts_from' => kbm_class_from_label( $s ) ? kbm_class_from( $s ) : '' ) );
 	}
 	return array( 'classes' => $out, 'booking_url' => $app );
 }
@@ -385,7 +385,7 @@ function kbm_mcp_call( $name, $args ) {
 			$d  = kbm_ag_schedule();
 			$md = '';
 			foreach ( $d['classes'] as $c ) {
-				$md .= '- ' . implode( ' ', array_filter( array( $c['day'] ?? '', ( $c['start'] ?? '' ) . '–' . ( $c['end'] ?? '' ), $c['name'] ?? '', ! empty( $c['trainer'] ) ? '(' . $c['trainer'] . ')' : '' ) ) ) . "\n";
+				$md .= '- ' . implode( ' ', array_filter( array( $c['day'] ?? '', ( $c['start'] ?? '' ) . '–' . ( $c['end'] ?? '' ), $c['name'] ?? '', ! empty( $c['trainer'] ) ? '(' . $c['trainer'] . ')' : '', ! empty( $c['starts_from'] ) ? 'od ' . $c['starts_from'] : '' ) ) ) . "\n";
 			}
 			return array( $d, ( $md ?: ( $d['note'] ?? '' ) ) . "\nZapisy: " . $d['booking_url'] );
 		case 'get_faq':
