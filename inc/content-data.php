@@ -236,14 +236,13 @@ function kbm_posts_data() {
  * Rows: day (1 = Monday), start, end, name, trainer. One description per class name (kbm_class_descriptions).
  * Changing this list: bump KBM_CLASSES_REV so the installer replaces the kbm_class posts.
  */
-define( 'KBM_CLASSES_REV', '2027-01c' ); // 26.12.2026: Agata 18:30 and 19:40 (Tomasz), same as kbmotionapp.pl.
+define( 'KBM_CLASSES_REV', '2027-01d' ); // 26.12.2026: hours and trainers as in kbmotionapp.pl (Tomasz).
 define( 'KBM_CLASSES_FROM', '2027-01-04' );
 
 function kbm_classes_data() {
 	$a  = 'Aleksander Przychodzeń';
 	$u  = 'Ula Mydłowska';
 	$g  = 'Agata Kublicka';
-	$ua = 'Ula Mydłowska / Aleksander Przychodzeń';
 	return array(
 		array( 1, '18:30', '19:25', 'Kondycja: wytrzymałość i siła', $g ),
 		array( 1, '19:40', '20:35', 'Stretching i mobilność', $g ),
@@ -254,8 +253,8 @@ function kbm_classes_data() {
 		array( 2, '17:15', '18:10', 'Siła i technika', $u ),
 		array( 2, '18:30', '19:25', 'Pośladki i core', $u ),
 		array( 2, '19:45', '20:40', 'Core i mobilność', $u ),
-		array( 3, '07:00', '07:55', 'Kondycja: baza tlenowa', $ua ),
-		array( 3, '08:00', '08:55', 'YOGALATES', $ua ),
+		array( 3, '07:00', '07:55', 'Kondycja: baza tlenowa', $u ),
+		array( 3, '08:00', '08:55', 'YOGALATES', $u ),
 		array( 3, '18:00', '18:55', 'Siła i sylwetka', $a ),
 		array( 3, '19:15', '20:10', 'Core i mobilność', $a ),
 		array( 4, '07:00', '07:55', 'Kondycja: siła', $a ),
