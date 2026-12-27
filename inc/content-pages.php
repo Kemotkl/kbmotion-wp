@@ -168,7 +168,7 @@ function kbm_pages_content() {
 		'is-dark'
 	);
 	$t .= kbm_section(
-		kbm_html( '<div class="kbm-split"><div><div id="rezerwacja"></div><p class="kbm-eyebrow">Rezerwacja trenera</p><h2>Zarezerwuj trening</h2><p class="kbm-lead">Wybierz trenera i porę, a my oddzwonimy z konkretnym terminem. Zwykle odpowiadamy w ciągu kilku godzin.</p><p>Wolisz od razu zapłacić? <a href="' . esc_url( kbm_app_url( 'app/treningi' ) ) . '">Kup trening online</a>.</p>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div>' ) . kbm_sc( '[kbm_form type="trainer"]' ) . kbm_html( '</div></div>' )
+		kbm_html( '<div class="kbm-split"><div><div id="rezerwacja"></div><p class="kbm-eyebrow">Rezerwacja trenera</p><h2>Zarezerwuj trening</h2><p class="kbm-lead">Wybierz trenera i porę, a my oddzwonimy z konkretnym terminem.</p><p>Wolisz od razu zapłacić? <a href="' . esc_url( kbm_app_url( 'app/treningi' ) ) . '">Kup trening online</a>.</p>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div>' ) . kbm_sc( '[kbm_form type="trainer"]' ) . kbm_html( '</div></div>' )
 	);
 	$t .= kbm_section(
 		kbm_head( 'Zespół', 'Nasi trenerzy' ) . kbm_sc( '[kbm_trainers]' ),
@@ -287,7 +287,7 @@ function kbm_pages_content() {
 
 	/* ---------------- MINI GRUPY (Tomasz 19.12.2026: own sign-up form) ---------------- */
 	$mg  = kbm_section(
-		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Treningi w mini grupach · 75 zł / osoba</p><h1>Zapis do mini grupy</h1><p class="kbm-lead">Trenuj z trenerem w grupie 3–4 osób. Przyjdź ze znajomymi albo zapisz się sam(a), a my dobierzemy Ci grupę. Jakość treningu personalnego, za mniejsze pieniądze.</p><ul class="kbm-checklist"><li>Grupy 3–4 osobowe, trener ma czas dla każdego</li><li>75 zł za trening od osoby (trening 1:1 to 150–200 zł)</li><li>Prowadzi trener klubowy, trenera dobiera klub</li><li>Nie masz ekipy? Zbierzemy grupę za Ciebie</li><li>Oddzwonimy w ciągu jednego dnia roboczego</li></ul>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div id="zapis"><h2 style="font-size:1.6rem">Formularz zapisu</h2>' ) . kbm_sc( '[kbm_form type="mini"]' ) . kbm_html( '</div></div>' ),
+		kbm_html( '<div class="kbm-split" style="align-items:start"><div><p class="kbm-eyebrow">Treningi w mini grupach · 75 zł / osoba</p><h1>Zapis do mini grupy</h1><p class="kbm-lead">Trenuj z trenerem w grupie 3–4 osób. Przyjdź ze znajomymi albo zapisz się sam(a), a my dobierzemy Ci grupę. Jakość treningu personalnego, za mniejsze pieniądze.</p><ul class="kbm-checklist"><li>Grupy 3–4 osobowe, trener ma czas dla każdego</li><li>75 zł za trening od osoby (trening 1:1 to 150–200 zł)</li><li>Prowadzi trener klubowy, trenera dobiera klub</li><li>Nie masz ekipy? Zbierzemy grupę za Ciebie</li></ul>' ) . kbm_sc( '[kbm_call variant="inline"]' ) . kbm_html( '</div><div id="zapis"><h2 style="font-size:1.6rem">Formularz zapisu</h2>' ) . kbm_sc( '[kbm_form type="mini"]' ) . kbm_html( '</div></div>' ),
 		'',
 		'wide'
 	);

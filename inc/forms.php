@@ -236,7 +236,7 @@ function kbm_handle_form( array $in ) {
 	if ( ! $sent ) {
 		return array( true, 'Zgłoszenie zapisaliśmy, ale wysyłka e-maila się opóźnia. Skontaktujemy się z Tobą.' );
 	}
-	return array( true, 'mini' === $type ? 'Dziękujemy! Zadzwonimy w ciągu jednego dnia roboczego, żeby ustalić skład grupy i termin.' : ( 'trial' === $type || 'trainer' === $type ? 'Dziękujemy! Zadzwonimy lub napiszemy, aby potwierdzić termin.' : 'Dziękujemy! Wiadomość dotarła. Odezwiemy się najszybciej, jak to możliwe.' ) );
+	return array( true, 'mini' === $type ? 'Dziękujemy! Zadzwonimy, żeby ustalić skład grupy i termin.' : ( 'trial' === $type || 'trainer' === $type ? 'Dziękujemy! Zadzwonimy lub napiszemy, aby potwierdzić termin.' : 'Dziękujemy! Wiadomość dotarła. Odezwiemy się najszybciej, jak to możliwe.' ) );
 }
 
 /* REST endpoint used by JS. */

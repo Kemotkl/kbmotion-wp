@@ -21,7 +21,7 @@ function kbm_faq_data() {
 			array( 'Kto prowadzi treningi?', 'Trener klubowy KB Motion. Trenera dobiera klub, dopasowując go do celu grupy i dostępnych terminów.' ),
 			array( 'Czy mini grupa jest dla początkujących?', 'Tak. Trener pokazuje każde ćwiczenie i dobiera obciążenie do każdej osoby, więc w jednej grupie mogą trenować osoby na różnym poziomie.' ),
 			array( 'Czym mini grupa różni się od zajęć grupowych?', 'Zajęcia grupowe mają stały grafik i zapisy w aplikacji. Mini grupa to 3–4 osoby, które trenują razem w terminie ustalonym dla nich, z planem dopasowanym do wspólnego celu.' ),
-			array( 'Jak wygląda zapis?', 'Wypełnij formularz na tej stronie. Zadzwonimy w ciągu jednego dnia roboczego, ustalimy skład grupy, dni i godzinę pierwszego treningu.' ),
+			array( 'Jak wygląda zapis?', 'Wypełnij formularz na tej stronie. Zadzwonimy, ustalimy skład grupy, dni i godzinę pierwszego treningu.' ),
 		),
 		'treningi' => array(
 			array( 'Jak zacząć współpracę z trenerem?', 'Masz dwie możliwości. Konsultacja stacjonarna z trenerem w studiu jest bezpłatna. Konsultacja razem z pierwszym treningiem wdrożeniowym (ok. 70 minut) kosztuje 99 zł, a z Kartą Nasz Wrocław 49 zł: poznamy Twoje cele, sprawdzimy technikę i ułożymy plan.' ),
