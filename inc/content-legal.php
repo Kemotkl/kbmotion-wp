@@ -155,7 +155,7 @@ function kbm_legal_pages() {
 	) );
 	$s .= '<h2>§6. Realizacja zamówienia</h2>' . kbm_ol( array(
 		'Karnety aktywowane są od wskazanej daty rozpoczęcia, nie później niż w ciągu 1 dnia roboczego od zaksięgowania płatności, jeżeli data rozpoczęcia już minęła.',
-		'Termin treningu personalnego Sprzedawca uzgadnia z Klientem telefonicznie lub e-mailowo w ciągu 1 dnia roboczego od zaksięgowania płatności.',
+		'Termin treningu personalnego Sprzedawca uzgadnia z Klientem telefonicznie lub e-mailowo niezwłocznie po zaksięgowaniu płatności.',
 		'Towary bufetu wydawane są wyłącznie w Studiu, w godzinach jego otwarcia, po okazaniu numeru zamówienia. Sklep nie prowadzi wysyłki towarów.',
 	) );
 	$s .= '<h2>§7. Prawo odstąpienia od umowy</h2>' . kbm_ol( array(
