@@ -157,7 +157,7 @@ function kbm_pages_content() {
 		. kbm_html( '<div class="kbm-features"><div class="kbm-feature kbm-reveal"><h3>Redukcja tkanki tłuszczowej</h3><p>Trening i nawyki, które da się utrzymać. Bez głodówek i cudownych diet.</p></div><div class="kbm-feature kbm-reveal"><h3>Siła i sylwetka</h3><p>Progresja oparta na technice. Wiesz, co robisz i dlaczego.</p></div><div class="kbm-feature kbm-reveal"><h3>Przygotowanie motoryczne</h3><p>Szybkość, moc i sprawność dla sportowców amatorów i zawodników.</p></div><div class="kbm-feature kbm-reveal"><h3>Zdrowy kręgosłup</h3><p>Mobilność, stabilizacja i bezpieczny powrót do ruchu po przerwie lub kontuzji.</p></div></div>' )
 	);
 	$t .= kbm_section(
-		kbm_html( '<div id="pakiety"></div>' ) . kbm_head( 'Cennik', 'Wybierz, jak chcesz zacząć', 'Cena treningu zależy od trenera. Trening dla dwóch osób kosztuje 250 zł, a trening rodzica z dzieckiem (7–15 lat) 200 zł. Płacisz online, a termin ustalamy telefonicznie w ciągu jednego dnia roboczego.', true )
+		kbm_html( '<div id="pakiety"></div>' ) . kbm_head( 'Cennik', 'Wybierz, jak chcesz zacząć', 'Cena treningu zależy od trenera. Trening dla dwóch osób kosztuje 250 zł, a trening rodzica z dzieckiem (7–15 lat) 200 zł. Płacisz online, a termin ustalamy telefonicznie.', true )
 		. kbm_sc( '[kbm_pricing cat="treningi-personalne"]' ),
 		'is-sand'
 	);

@@ -210,7 +210,7 @@ add_action( 'woocommerce_review_order_before_payment', function () {
 		echo '<div class="kbm-checkout-note"><strong>Co dalej?</strong> Po opłaceniu aktywujemy karnet w systemie klubowym od wybranej daty i potwierdzimy to e-mailem.</div>';
 	}
 	if ( kbm_cart_has_cat( 'treningi-personalne' ) ) {
-		echo '<div class="kbm-checkout-note"><strong>Termin treningu</strong> ustalimy telefonicznie lub mailowo w ciągu jednego dnia roboczego. Przy pakietach potrzebny jest aktywny karnet.</div>';
+		echo '<div class="kbm-checkout-note"><strong>Termin treningu</strong> ustalimy telefonicznie lub mailowo. Przy pakietach potrzebny jest aktywny karnet.</div>';
 	}
 	if ( kbm_cart_has_cat( 'bufet' ) ) {
 		echo '<div class="kbm-checkout-note"><strong>Odbiór w studiu:</strong> produkty z bufetu odbierzesz w KB Motion, ' . esc_html( kbm_opt( 'street' ) ) . ', w godzinach otwarcia.</div>';
@@ -277,7 +277,7 @@ add_action( 'woocommerce_email_before_order_table', function ( $order, $sent_to_
 		echo '<p>Dziękujemy za zakup karnetu w KB Motion! Aktywujemy go od wybranej daty (zwykle tego samego dnia) i potwierdzimy to e-mailem.</p>';
 	}
 	if ( kbm_order_has_cat( $order, 'treningi-personalne' ) ) {
-		echo '<p>Odezwiemy się w ciągu jednego dnia roboczego, aby ustalić termin treningu.</p>';
+		echo '<p>Odezwiemy się, aby ustalić termin treningu.</p>';
 	}
 	if ( kbm_order_has_cat( $order, 'bufet' ) ) {
 		echo '<p>Produkty z bufetu odbierzesz w studiu przy ' . esc_html( kbm_opt( 'street' ) ) . '.</p>';

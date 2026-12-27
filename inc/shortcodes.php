@@ -555,7 +555,7 @@ add_shortcode( 'kbm_call', function ( $atts ) {
 	$faq  = 'faq' === $atts['variant'];
 	$text = 'Odbieramy osobiście: Piotr i Tomasz, trenerzy KB Motion. Pomożemy dobrać karnet, trenera albo podpowiemy, od czego zacząć.';
 	if ( $faq ) {
-		$text .= ' Wolisz napisać? <a href="' . esc_url( kbm_url( 'kontakt' ) ) . '">Wyślij wiadomość</a>, odpowiemy zwykle w ciągu jednego dnia roboczego.';
+		$text .= ' Wolisz napisać? <a href="' . esc_url( kbm_url( 'kontakt' ) ) . '">Wyślij wiadomość</a>.';
 	}
 	return '<div class="kbm-call kbm-reveal"><div class="kbm-call__txt"><p class="kbm-eyebrow">' . ( $faq ? 'Masz inne pytanie?' : 'Masz pytania?' ) . '</p><h2>Śmiało dzwoń</h2><p>' . $text . '</p></div>' . $tels . '</div>';
 } );
