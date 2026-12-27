@@ -126,7 +126,7 @@ function kbm_legal_pages() {
 	$pages['regulamin-studia'] = array( 'Regulamin studia', $r, '', 'Regulamin studia treningowego KB Motion we Wrocławiu: zasady korzystania, treningi personalne, zajęcia grupowe, karnety, bezpieczeństwo.', 'Regulamin studia | KB Motion' );
 
 	/* ---------- Regulamin sklepu internetowego ---------- */
-	$s  = '<p>Regulamin określa zasady zakupów w sklepie internetowym KB Motion dostępnym pod adresem tej strony (dalej „Sklep”). Obowiązuje od dnia 15.11.2026.</p>';
+	$s  = '<p>Regulamin określa zasady zakupów w sklepie internetowym KB Motion dostępnym pod adresem tej strony (dalej „Sklep”). Obowiązuje od dnia 27.12.2026.</p>';
 	$s .= '<h2>§1. Sprzedawca</h2>' . kbm_ol( array(
 		'Sprzedawcą jest ' . $org . ' (dalej „Sprzedawca”).',
 		'Kontakt ze Sprzedawcą: e-mail ' . $mail . ', adres studia: ul. Nyska 61A, 50-505 Wrocław.',
